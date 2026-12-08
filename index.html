@@ -125,7 +125,7 @@ body.onlywarn .awrow.ok{display:none}
 </style>
 
 <div class="wrap">
-<header><h1>Ads Set Batch <span class="ver" title="เวอร์ชันของเครื่องมือ · ถ้าไม่ตรงกับที่ประกาศในทีม ให้กด Ctrl+Shift+R (Mac: ⌘+Shift+R)">v2026.12.08b</span></h1><button class="btn ghost help-btn" id="helpBtn" type="button" aria-haspopup="dialog">? วิธีใช้</button><span class="spec">เรนเดอร์ Ads 4 ไซซ์ (Feed · Square · Story · Landscape) ทีละหลาย AW จาก Google Sheet · ทำงานในเบราว์เซอร์ทั้งหมด</span></header>
+<header><h1>Ads Set Batch <span class="ver" title="เวอร์ชันของเครื่องมือ · ถ้าไม่ตรงกับที่ประกาศในทีม ให้กด Ctrl+Shift+R (Mac: ⌘+Shift+R)">v2026.12.08c</span></h1><button class="btn ghost help-btn" id="helpBtn" type="button" aria-haspopup="dialog">? วิธีใช้</button><span class="spec">เรนเดอร์ Ads 4 ไซซ์ (Feed · Square · Story · Landscape) ทีละหลาย AW จาก Google Sheet · ทำงานในเบราว์เซอร์ทั้งหมด</span></header>
 <dialog id="help" class="help" aria-labelledby="helpT"><h2 id="helpT">วิธีใช้ Ads Set Batch</h2>
 <ol>
 <li><b>หน้าเว็บอ่านคอลัมน์จากชื่อหัวตาราง ไม่ใช่ตัวอักษร A-Z</b> สลับหรือย้ายคอลัมน์ใน Sheet ได้ แต่ห้ามเปลี่ยนชื่อหัวตารางเหล่านี้: AW No., MKT Status, Campaign Name, Logo Brand, Product Name, Layout Price Tag, Badge, Date, Logo Color และหัวย่อยใต้ Price Tag / Badge: ตัวเลือก, ตัวเลข %, ราคาพิเศษ, ราคาปกติ, Code, เงื่อนไข</li>
@@ -181,7 +181,7 @@ body.onlywarn .awrow.ok{display:none}
 <section class="panel" aria-labelledby="h3d">
 <h2 id="h3d"><span class="n">3</span>Settings<span class="stat" id="st3"></span></h2>
 
-<div class="f"><label for="gBot">สีจุดล่าง (ใช้เมื่อ Sheet ไม่ได้ระบุ #HEX)</label><div class="pick"><input type="color" id="gBot" value="#c4acea"><input type="text" id="gBotHex" value="#c4acea" maxlength="7" aria-label="รหัสสีจุดล่าง"><button class="btn ghost" id="gApply" type="button" title="อัปเดต Preview ด้วยสีนี้">✓ ใช้สีนี้</button></div><p class="hint" id="gHint" hidden>เปลี่ยนสีแล้ว กด ✓ ใช้สีนี้ เพื่ออัปเดต Preview</p></div>
+<div class="f"><label for="gBot">สีจุดล่าง Gradient (อ่านจากคอลัมน์ #HEX ใน Sheet ให้อัตโนมัติ · ใช้กับทุก AW)</label><div class="pick"><input type="color" id="gBot" value="#c4acea"><input type="text" id="gBotHex" value="#c4acea" maxlength="7" aria-label="รหัสสีจุดล่าง"><button class="btn ghost" id="gApply" type="button" title="อัปเดต Preview ด้วยสีนี้">✓ ใช้สีนี้</button></div><p class="hint" id="gSrc" hidden></p><p class="hint" id="gHint" hidden>เปลี่ยนสีแล้ว กด ✓ ใช้สีนี้ เพื่ออัปเดต Preview</p></div>
 <div class="f"><span class="lab">โลโก้แบรนด์ · ไซซ์ Landscape (ทุก AW)</span><button class="btn ghost" id="landFlip" type="button" aria-pressed="false" title="สลับโลโก้แบรนด์ขาว↔ดำ ทุก AW · ปุ่มทึบ = สลับอยู่">⇄ Logo Color</button></div>
 <div class="f"><span class="lab">Product name · ไซซ์ Feed · Square · Story (ทุก AW)</span><button class="btn ghost" id="pnFlip" type="button" aria-pressed="false" title="สลับสี Product name ดำ↔ขาว ทุก AW · ปุ่มทึบ = สลับอยู่">⇄ Name Color</button></div>
 <button class="btn go" id="goBtn" type="button">✓ Generate preview</button>
@@ -235,7 +235,7 @@ const nh=s=>String(s||"").normalize("NFKC").toLowerCase().replace(/[\s\n]+/g,"")
 const HEAD=[ // [key, test on the column's own name]
   ["mktS",h=>h==="mktstatus"],["gpS",h=>h==="gpstatus"],["mkt",h=>h==="mkt"],["aw",h=>/^aw(no\.?)?$/.test(h)],["sku",h=>h==="sku"],
   ["camp",h=>/^campaign(name)?$/.test(h)],["brand",h=>/^logobrand$|^brand$/.test(h)],["model",h=>/^productname$|^product$/.test(h)],
-  ["date",h=>/^date$|^วันที่/.test(h)],["tone",h=>/^logocolou?r$/.test(h)],["hex",h=>/^#?hex/.test(h)],["campLogo",h=>/^logocampaign$/.test(h)],
+  ["date",h=>/^date$|^วันที่/.test(h)],["tone",h=>/^logocolou?r$/.test(h)],["hex",h=>/^#?hex|gradient/.test(h)],["campLogo",h=>/^logocampaign$/.test(h)],
   ["code",h=>h==="code"],["cond",h=>h==="เงื่อนไข"],["size",h=>h==="size"||h==="ขนาด"]
 ];
 const SUB={"ตัวเลือก":["tag","badge"],"ตัวเลข%":["tagPct","bPct"],"ราคาพิเศษ":["tagPrice","bPrice"],"ราคาปกติ":["tagReg","bReg"],"code":["code",null],"เงื่อนไข":["cond",null]};
@@ -323,7 +323,7 @@ function toRows(grid){
     else{S.badgeOn=true;S.badgeType=/ลดสูงสุด/.test(bd)?"max":/ส่วนลด/.test(bd)?"disc":"price";S.bPct=num(g("bPct"));S.bPrice=num(g("bPrice"));S.bReg=num(g("bReg"))}
     S.date=g("date");
     S.tone=/^w/i.test(g("tone"))?"w":"b";
-    {const h=g("hex").trim().replace(/^#?/,"#");S.gBot=/^#[0-9a-f]{6}$/i.test(h)?h.toLowerCase():"";} // Sheet #HEX first, else the colour in step 3
+    {const h=g("hex").trim().replace(/^#?/,"#");S.hex=/^#[0-9a-f]{6}$/i.test(h)?h.toLowerCase():"";} // #HEX Gradient: setData puts the first row's colour into step 3, used by every AW
     S.notes=notes;out.push(S);
   }
   return out;
@@ -332,6 +332,9 @@ function setData(grid,src){
   CLEARED=false;LAST_GRID=grid;LAST_LABEL=src;
   const d=detectCols(grid);C=d.map;COLINFO=d.info;
   ROWS=toRows(grid);
+  {const hx=(ROWS.find(r=>r.hex)||{}).hex,nd=new Set(ROWS.map(r=>r.hex).filter(Boolean)).size; // one colour for every AW: first row with a #HEX
+   if(hx){SET.gBot=hx;$("gBot").value=$("gBotHex").value=hx;gPend(false)}
+   $("gSrc").hidden=!hx;$("gSrc").textContent=hx?`สีจาก Sheet: ${hx} (แถวแรกที่มีค่า #HEX) · ใช้กับทุก AW`+(nd>1?` · Sheet มี ${nd} สี ใช้สีแรกเท่านั้น`:""):"";}
   const done=ROWS.filter(r=>r.done).length;
   const how=COLINFO.how==="header"?"อ่านคอลัมน์จากชื่อหัวตาราง":COLINFO.how==="saved"?"ไม่พบหัวตาราง ใช้ลำดับคอลัมน์จากครั้งก่อน (ควรคัดลอกรวมหัวตาราง)":"ไม่พบหัวตาราง ใช้ลำดับคอลัมน์มาตรฐาน (ควรคัดลอกรวมหัวตาราง)";
   $("dataInfo").textContent=(ROWS.length?`${src}: พบ ${ROWS.length} AW (Done ${done}) · ${how}`:`${src}: ไม่พบแถว AW · ${how}`)+(COLINFO.missing.length?` · ไม่พบคอลัมน์: ${COLINFO.missing.join(", ")}`:"");
@@ -466,8 +469,8 @@ document.addEventListener("drop",e=>{e.preventDefault();if(e.target!==drop&&e.da
 let pickT;$("awPick").addEventListener("input",e=>{SET.pick=e.target.value;clearTimeout(pickT);pickT=setTimeout(()=>{saveLocal();renderAll()},350)});
 /* HEX colour: picking a colour only marks it pending; ✓ ใช้สีนี้ re-renders (many AW = slow) */
 const gPend=on=>{$("gApply").classList.toggle("pend",on);$("gHint").hidden=!on};
-$("gBot").oninput=e=>{SET.gBot=e.target.value;$("gBotHex").value=SET.gBot;saveLocal();gPend(true)};
-$("gBotHex").oninput=e=>{let v=e.target.value.trim();if(!v.startsWith("#"))v="#"+v;if(/^#[0-9a-f]{6}$/i.test(v)){SET.gBot=v.toLowerCase();$("gBot").value=SET.gBot;saveLocal();gPend(true)}};
+$("gBot").oninput=e=>{$("gSrc").hidden=true;SET.gBot=e.target.value;$("gBotHex").value=SET.gBot;saveLocal();gPend(true)};
+$("gBotHex").oninput=e=>{let v=e.target.value.trim();if(!v.startsWith("#"))v="#"+v;if(/^#[0-9a-f]{6}$/i.test(v)){$("gSrc").hidden=true;SET.gBot=v.toLowerCase();$("gBot").value=SET.gBot;saveLocal();gPend(true)}};
 $("gBotHex").onkeydown=e=>{if(e.key==="Enter")$("gApply").click()};
 $("gApply").onclick=()=>{gPend(false);renderAll()};
 /* Landscape brand logo: flip white<->black for every AW, re-render Landscape only */
