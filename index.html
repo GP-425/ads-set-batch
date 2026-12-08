@@ -119,21 +119,13 @@ body.onlywarn .awrow.ok{display:none}
 .awrow.over{outline:3px dashed var(--acc);outline-offset:-3px}
 .awhead .dl{min-height:36px;padding:4px 12px;font-size:13px}
 .empty.restore{display:flex;flex-direction:column;align-items:center;gap:6px}.restore b{color:var(--fg)}.restore .rinfo{font-size:12.5px}.restore small{font-weight:400;opacity:.75;margin-left:4px}.restore .rhint{font-size:12.5px;margin-top:6px}
-.dlgTip{font-size:13px;margin:8px 0 0;line-height:1.8;background:var(--panel);color:var(--fg);padding:8px 12px;border-radius:10px}#dlgName{font:inherit;font-size:13px;width:280px;max-width:100%;padding:3px 8px;border:1px solid var(--line);border-radius:6px;background:var(--field);color:var(--fg)}#dlgCopy{padding:3px 10px;font-size:13px}
-.btn.drvbtn{background:#d6e6ff;color:#0b3d91}.btn.drvbtn:hover:not(:disabled){background:#c3d9ff}#drv{width:min(560px,92vw);border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--fg);padding:18px}
 .mrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 6px}.mrow .lab{min-width:0}.btn.dlbtn.dl1{padding:3px 12px;font-size:12px;min-height:0}
 .btn.rold{background:#fff1c2;color:#5c4200;margin-top:8px}.btn.rold:hover:not(:disabled){background:#ffe7a0}.btn.rold:disabled{opacity:.5;cursor:default}
 .awhead .hint2{font-size:12px;color:var(--mut);width:100%;margin:-4px 0 0}
 </style>
 
 <div class="wrap">
-<header><h1>Ads Set Batch <span class="ver" title="เวอร์ชันของเครื่องมือ · ถ้าไม่ตรงกับที่ประกาศในทีม ให้กด Ctrl+Shift+R (Mac: ⌘+Shift+R)">v2026.12.08</span></h1><button class="btn ghost help-btn" id="helpBtn" type="button" aria-haspopup="dialog">? วิธีใช้</button><span class="spec">เรนเดอร์ Ads 4 ไซซ์ (Feed · Square · Story · Landscape) ทีละหลาย AW จาก Google Sheet · ทำงานในเบราว์เซอร์ทั้งหมด</span></header>
-<dialog id="drv" aria-labelledby="drvT"><h2 id="drvT" style="margin:0 0 6px;font-size:18px">Export to Google Drive</h2>
-<p style="margin:0 0 10px;font-size:13px;color:var(--mut)">ใช้การเชื่อมต่อ Google Drive ของบัญชีคุณเอง · รูปจะอยู่ใน <b>โฟลเดอร์ปลายทาง › ชื่อแคมเปญ › aw01_brand_feed.jpg</b> · ส่งซ้ำ ไฟล์เดิมจะไม่ถูกลบ (จะมีไฟล์ชื่อซ้ำ)</p>
-<label for="drvUrl" style="font-size:13px;font-weight:600">ลิงก์โฟลเดอร์ Drive ปลายทาง</label>
-<input id="drvUrl" type="url" placeholder="https://drive.google.com/drive/folders/… (เว้นว่าง = My Drive)" style="width:100%;margin:4px 0 10px;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--fg)">
-<div id="drvLog" aria-live="polite" style="max-height:220px;overflow:auto;font-size:12.5px;line-height:1.7;margin-bottom:10px"></div>
-<div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" id="drvClose" type="button">ปิด</button><button class="btn drvbtn" id="drvGo" type="button">อัปโหลด</button></div></dialog>
+<header><h1>Ads Set Batch <span class="ver" title="เวอร์ชันของเครื่องมือ · ถ้าไม่ตรงกับที่ประกาศในทีม ให้กด Ctrl+Shift+R (Mac: ⌘+Shift+R)">v2026.12.08b</span></h1><button class="btn ghost help-btn" id="helpBtn" type="button" aria-haspopup="dialog">? วิธีใช้</button><span class="spec">เรนเดอร์ Ads 4 ไซซ์ (Feed · Square · Story · Landscape) ทีละหลาย AW จาก Google Sheet · ทำงานในเบราว์เซอร์ทั้งหมด</span></header>
 <dialog id="help" class="help" aria-labelledby="helpT"><h2 id="helpT">วิธีใช้ Ads Set Batch</h2>
 <ol>
 <li><b>หน้าเว็บอ่านคอลัมน์จากชื่อหัวตาราง ไม่ใช่ตัวอักษร A-Z</b> สลับหรือย้ายคอลัมน์ใน Sheet ได้ แต่ห้ามเปลี่ยนชื่อหัวตารางเหล่านี้: AW No., MKT Status, Campaign Name, Logo Brand, Product Name, Layout Price Tag, Badge, Date, Logo Color และหัวย่อยใต้ Price Tag / Badge: ตัวเลือก, ตัวเลข %, ราคาพิเศษ, ราคาปกติ, Code, เงื่อนไข</li>
@@ -141,12 +133,12 @@ body.onlywarn .awrow.ok{display:none}
 <li>ถ้าใต้ช่องข้อมูลขึ้น <b>"ไม่พบคอลัมน์: …"</b> ให้ตรวจชื่อหัวตารางใน Sheet ว่าสะกดตรงกับข้อ 1</li>
 <li>ตั้งชื่อไฟล์รูป: สินค้า <code>aw-1</code> · พื้นหลัง <code>bg-payday</code> · โลโก้แคมเปญ <code>logo-payday</code></li>
 <li><b>1 AW = 1 ชุด 4 ไซซ์</b> ใช้ข้อมูล รูปสินค้า พื้นหลัง และโลโก้แคมเปญชุดเดียวกัน · คอลัมน์ <b>Size</b> = <code>All-Size</code> (หรือเว้นว่าง) ออกครบ 4 ไซซ์ ถ้าใส่ชื่อไซซ์ เช่น <code>Feed</code> หรือ <code>Story, Square</code> จะออกเฉพาะไซซ์นั้น</li>
-<li>ZIP แยกโฟลเดอร์ตามแคมเปญ: <code>Double Day/</code> (ขึ้นต้นตัวพิมพ์ใหญ่ทุกคำ) ข้างในมี <code>aw01_tomtoc_feed.jpg</code> <code>…_square.jpg</code> <code>…_story.jpg</code> <code>…_landscape.jpg</code> ของทุก AW</li>
+<li><b>Export all</b> ได้ ZIP แยกโฟลเดอร์ตามแคมเปญ แล้วแยกโฟลเดอร์ย่อยตาม AW: <code>Double Day/aw01/</code> (ชื่อแคมเปญขึ้นต้นตัวพิมพ์ใหญ่ทุกคำ) ข้างในมี <code>aw01_tomtoc_feed.jpg</code> <code>…_square.jpg</code> <code>…_story.jpg</code> <code>…_landscape.jpg</code> · <b>Download Set</b> ได้ ZIP ที่มีโฟลเดอร์ <code>aw01/</code> โฟลเดอร์เดียว (ไม่มีโฟลเดอร์แคมเปญ)</li>
 <li><b>Restore Files</b> ระบบบันทึกงานล่าสุดไว้ในเบราว์เซอร์นี้ให้อัตโนมัติ (ข้อมูล Sheet รูป และการตั้งค่า) เปิดหน้าใหม่แล้วกดปุ่ม Restore Files ในกรอบ Preview เพื่อทำต่อ · เก็บได้ 1 งานล่าสุด · ถ้าไม่กู้คืนแต่ใส่ข้อมูลงานใหม่ งานเดิมจะถูกแทนที่ · อยากเริ่มงานใหม่ให้รีเฟรชหน้า · เปิดจากเครื่องหรือเบราว์เซอร์อื่นจะไม่มีงานนี้</li>
 <li>ถ้าไม่ได้พิมพ์เลข AW จะเรนเดอร์เฉพาะแถวที่ MKT และ GP เป็น Done</li>
 <li>แก้ Sheet แล้วกด <b>↻ Reload sheet</b> (ถ้าใช้วิธีวาง ต้องคัดลอกมาวางใหม่ก่อน)</li>
 <li>รูปสินค้าตั้งชื่อไม่ตรง ลากรูปไปวางที่แถว AW นั้นได้เลย</li>
-<li>กดรูปเพื่อดูขนาดใหญ่ ใช้ปุ่ม ← → หรือลูกศรบนคีย์บอร์ดเลื่อนดูรูปถัดไป · ปุ่ม <b>Download</b> ที่หัวแถวโหลดเฉพาะ AW นั้น · ปุ่ม <b>Export all</b> ด้านบนโหลดทุก AW</li>
+<li>กดรูปเพื่อดูขนาดใหญ่ ใช้ปุ่ม ← → หรือลูกศรบนคีย์บอร์ดเลื่อนดูรูปถัดไป · ปุ่ม <b>Download Set</b> ที่หัวแถวโหลดเฉพาะ AW นั้น · ปุ่ม <b>Download</b> ใต้รูปโหลดทีละรูป · ปุ่ม <b>Export all</b> ด้านบนโหลดทุก AW</li>
 </ol>
 <div class="x"><span></span><button class="btn" id="helpClose" type="button">ปิด</button></div></dialog>
 
@@ -198,7 +190,7 @@ body.onlywarn .awrow.ok{display:none}
 </div>
 <main class="pv">
 <div class="bar">
-<button class="btn dlbtn" id="zipBtn" type="button" disabled title="ดาวน์โหลด ZIP ทุก AW ในหน้านี้ (1 โฟลเดอร์ต่อแคมเปญ)">Export all</button><button class="btn drvbtn" id="drvBtn" type="button" title="ส่งรูปทุก AW เข้าโฟลเดอร์ Google Drive (ไม่ต้องดาวน์โหลด)">Export to Google Drive</button>
+<button class="btn dlbtn" id="zipBtn" type="button" disabled title="ดาวน์โหลด ZIP ทุก AW ในหน้านี้ (โฟลเดอร์แคมเปญ › โฟลเดอร์ AW)">Export all</button>
 <progress id="prog" max="1" value="0" hidden></progress>
 <span id="msg" role="status">กำลังโหลดฟอนต์และชิ้นงาน…</span>
 <span class="grow"></span>
@@ -211,7 +203,7 @@ body.onlywarn .awrow.ok{display:none}
 
 </div>
 
-<dialog id="dlg" aria-label="ดูภาพขนาดใหญ่"><div class="nav"><button class="btn ghost" id="dlgPrev" type="button" aria-label="ภาพก่อนหน้า">←</button><span id="dlgCap"></span><button class="btn ghost" id="dlgNext" type="button" aria-label="ภาพถัดไป">→</button></div><img id="dlgImg" alt=""><p class="dlgTip" id="dlgTip" hidden>บัญชีนี้ดาวน์โหลดผ่านปุ่มไม่ได้ · <b>คลิกขวาที่รูป › Save image as</b> (มือถือ: กดค้างที่รูป › บันทึกรูป) แล้วตั้งชื่อไฟล์ตามนี้ <input id="dlgName" readonly aria-label="ชื่อไฟล์ที่ต้องตั้ง"> <button class="btn ghost" id="dlgCopy" type="button">คัดลอกชื่อ</button></p><div class="x"><button class="btn" id="dlgSave" type="button">บันทึก JPEG</button><button class="btn ghost" id="dlgClose" type="button">ปิด</button></div></dialog>
+<dialog id="dlg" aria-label="ดูภาพขนาดใหญ่"><div class="nav"><button class="btn ghost" id="dlgPrev" type="button" aria-label="ภาพก่อนหน้า">←</button><span id="dlgCap"></span><button class="btn ghost" id="dlgNext" type="button" aria-label="ภาพถัดไป">→</button></div><img id="dlgImg" alt=""><div class="x"><button class="btn" id="dlgSave" type="button">บันทึก JPEG</button><button class="btn ghost" id="dlgClose" type="button">ปิด</button></div></dialog>
 <dialog id="ask" class="help" aria-labelledby="askT"><h2 id="askT">เริ่มงานใหม่?</h2><p>จะล้างข้อมูลจาก Sheet รูปทั้งหมด และตัวอย่างทั้งหมดในหน้านี้ ไฟล์ที่ดาวน์โหลดไปแล้วไม่หาย</p><div class="x"><button class="btn ghost" id="askNo" type="button">ยกเลิก</button><button class="btn danger" id="askYes" type="button">ล้างทั้งหมด</button></div></dialog>
 
 <script>
@@ -804,11 +796,12 @@ async function renderOne(S,size){
   const blob=await finishJpeg(await new Promise(r=>cv.toBlob(r,"image/jpeg",1)));
   return {blob,notes};
 }
-/* Folder: Campaign Name (every word capitalised) · File: aw-no_Logo brand_size.jpg (e.g. Double Day/aw01_tomtoc_feed.jpg) */
+/* Export all: Campaign Name (every word capitalised) / aw-no / file · Download Set: aw-no / file · File: aw-no_Logo brand_size.jpg (e.g. Double Day/aw01/aw01_tomtoc_feed.jpg) */
 const safe=t=>String(t||"").replace(/[\\/:*?"<>|\u0000-\u001f]+/g,"").replace(/\s+/g," ").trim();
 const titleCase=t=>String(t).replace(/(^|\s)(\S)/g,(m,a,b)=>a+b.toUpperCase());
 const campName=S=>titleCase(safe(S.campRaw))||"Campaign";
 const setName=S=>`aw${pad2(S.aw)}_${safe(S.brandRaw)||S.brand||"brand"}`;
+const awDir=S=>`aw${pad2(S.aw)}`;
 const fileName=(S,size)=>`${setName(S)}_${SIZES[size].file}.jpg`;
 
 /* ---------------- cards + batch render ---------------- */
@@ -853,8 +846,8 @@ async function doRenderAll(){
   for(const S of rows){
     const cur=prodFor(S);
     const st=el("span",{className:"rowst"});
-    const dl=el("button",{className:"btn dlbtn dl",type:"button",textContent:"Download",title:`ดาวน์โหลดเฉพาะ AW${pad2(S.aw)} (ทุกไซซ์ของ AW นี้)`,disabled:true});
-    dl.onclick=()=>zipSave(Object.values(OUT).filter(o=>o.S.aw===S.aw),`${campName(S)}_${setName(S)}.zip`);
+    const dl=el("button",{className:"btn dlbtn dl",type:"button",textContent:"Download Set",title:`ดาวน์โหลดเฉพาะ AW${pad2(S.aw)} (ทุกไซซ์ของ AW นี้ ในโฟลเดอร์ ${awDir(S)})`,disabled:true});
+    dl.onclick=()=>zipSave(Object.values(OUT).filter(o=>o.S.aw===S.aw),`${campName(S)}_${setName(S)}.zip`,false);
     const head=el("div",{className:"awhead"},el("h3",{},el("b",{textContent:`AW${pad2(S.aw)}`}),el("span",{textContent:" "+(S.brandRaw||S.brand||"ไม่มี Logo brand")}),el("small",{textContent:S.model?" · "+S.model:""})),st,dl,
       cur?"":el("p",{className:"hint2",textContent:"ยังไม่มีรูปสินค้า · ลากรูปมาวางที่แถวนี้ได้เลย"}));
     const set=el("div",{className:"set"});
@@ -921,28 +914,17 @@ async function saveFile(name,blob,key){
   const dl=window.claude&&await window.claude.use("downloads").catch(()=>null);
   if(dl){
     try{await dl.save({filename:name,data:blob});say("บันทึก "+name+" แล้ว")}
-    catch(e){const c=e&&e.code;if(c==="declined")say("ยกเลิกการบันทึกแล้ว");else if(c==="rate_limited")say("มีหน้าต่างบันทึกเปิดอยู่ รอสักครู่แล้วกดใหม่");else noDownload(key)}
+    catch(e){const c=e&&e.code;if(c==="declined")say("ยกเลิกการบันทึกแล้ว");else if(c==="rate_limited")say("มีหน้าต่างบันทึกเปิดอยู่ รอสักครู่แล้วกดใหม่");else say("บันทึกไม่สำเร็จ ลองกดใหม่อีกครั้ง",true)}
     return;
   }
   if(!window.claude){ // opened as a normal website (GitHub Pages): the browser saves the file directly
     const a=el("a",{href:URL.createObjectURL(blob),download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);say("บันทึก "+name+" แล้ว");return;
   }
-  noDownload(key);
+  say("บัญชีนี้ดาวน์โหลดจากหน้านี้ไม่ได้ · ใช้เว็บของทีม gp-425.github.io/ads-set-batch แทน",true);
 }
-/* Free accounts outside the owner's organization cannot use the download button: open the full-size image instead,
-   so the viewer can save it with the browser's own "Save image as" and type the file name shown under it */
-let NO_DL=false;
-function noDownload(key){
-  NO_DL=true;
-  const k=key&&OUT[key]?key:DLG.find(x=>OUT[x]);
-  if($("dlg").open&&dlgAt>=0&&OUT[DLG[dlgAt]])showBig(DLG[dlgAt]);else if(k)showBig(k);
-  say("บัญชีนี้ดาวน์โหลดผ่านปุ่มไม่ได้ · เปิดรูปขนาดเต็มให้แล้ว คลิกขวาที่รูป › Save image as แล้วตั้งชื่อตามช่องใต้รูป · ใช้ ← → ไปรูปถัดไป",true);
-}
-$("dlgCopy").onclick=()=>{const i=$("dlgName");(navigator.clipboard?navigator.clipboard.writeText(i.value):Promise.reject()).then(()=>say("คัดลอกชื่อไฟล์แล้ว: "+i.value)).catch(()=>{i.focus();i.select();say("เลือกชื่อไฟล์ให้แล้ว กด Ctrl+C (Mac: ⌘+C) เพื่อคัดลอก")})};
-$("dlgName").onfocus=e=>e.target.select();
-async function zipSave(outs,zipName){
+async function zipSave(outs,zipName,withCamp=true){ // withCamp=false (Download Set): no campaign folder
   const list=outs.sort((a,b)=>a.S.aw-b.S.aw||SIZE_KEYS.indexOf(a.size)-SIZE_KEYS.indexOf(b.size))
-    .map(o=>({name:`${campName(o.S)}/${fileName(o.S,o.size)}`,blob:o.blob}));
+    .map(o=>({name:`${withCamp?campName(o.S)+"/":""}${awDir(o.S)}/${fileName(o.S,o.size)}`,blob:o.blob}));
   if(!list.length)return;
   say("กำลังรวมไฟล์ ZIP…");
   await saveFile(zipName,await makeZip(list),outs[0].S.aw+"|"+outs[0].size);
@@ -970,8 +952,7 @@ const DLG=[];let dlgAt=-1;
 function showBig(key){
   const o=OUT[key];if(!o)return;dlgAt=DLG.indexOf(key);
   const nm=fileName(o.S,o.size);$("dlgImg").src=o.url;$("dlgImg").alt=nm;$("dlgCap").textContent=`${nm}  (${dlgAt+1}/${DLG.length})`;
-  $("dlgName").value=nm;$("dlgTip").hidden=!NO_DL;
-  $("dlgSave").onclick=()=>saveFile(nm,o.blob,key);if(!$("dlg").open)$("dlg").showModal();
+    $("dlgSave").onclick=()=>saveFile(nm,o.blob,key);if(!$("dlg").open)$("dlg").showModal();
 }
 const stepBig=d=>{if(!DLG.length)return;let i=dlgAt;for(let n=0;n<DLG.length;n++){i=(i+d+DLG.length)%DLG.length;if(OUT[DLG[i]])return showBig(DLG[i])}};
 $("dlgPrev").onclick=()=>stepBig(-1);$("dlgNext").onclick=()=>stepBig(1);
@@ -1068,63 +1049,6 @@ async function doRestore(){
   if(!m.started||!m.grid)say(`กู้คืนงานล่าสุดแล้ว · ${m.aws} AW · ${FILES.length} รูป`+(bad?` · เปิดรูปไม่ได้ ${bad} ไฟล์`:""));
 }
 
-/* ---------------- Export to Google Drive: send all artwork to Google Drive (viewer's own Google connection) ----------------
-   Free accounts cannot use the download button (claude.ai limits downloads to the owner's organization).
-   This sends the same JPEG files into a Drive folder instead: <parent folder>/<Campaign Name>/aw01_brand_feed.jpg … */
-const DRV="Google Drive";
-const drvLog=(t,err)=>{const p=el("div",{textContent:t});if(err)p.style.color="#e5484d";$("drvLog").append(p);$("drvLog").scrollTop=1e9};
-const drvParse=p=>{if(typeof p==="string"){try{return JSON.parse(p)}catch(e){return p}}return p};
-function drvFindId(p){p=drvParse(p);if(!p||typeof p!=="object")return null;if(typeof p.id==="string")return p.id;
-  for(const v of Object.values(p)){const r=Array.isArray(v)?v.map(drvFindId).find(Boolean):drvFindId(v);if(r)return r}return null}
-function drvFiles(p){p=drvParse(p);if(!p||typeof p!=="object")return[];if(Array.isArray(p.files))return p.files;
-  for(const v of Object.values(p)){if(v&&typeof v==="object"){const r=drvFiles(v);if(r.length)return r}}return[]}
-const drvParent=u=>{u=String(u||"").trim();if(!u)return"root";const m=u.match(/\/folders\/([\w-]+)/)||u.match(/[?&]id=([\w-]+)/);return m?m[1]:(/^[\w-]{10,}$/.test(u)?u:null)};
-const drvQ=s=>String(s).replace(/\\/g,"\\\\").replace(/'/g,"\\'");
-const b64=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]);r.onerror=()=>no(r.error);r.readAsDataURL(blob)});
-const drvErr=e=>{const c=e&&e.code;return c==="server_not_connected"?"บัญชีนี้ยังไม่ได้เชื่อม Google Drive กับ Claude (ตั้งค่าได้ที่ claude.ai › Settings › Connectors)":
-  c==="not_granted"||c==="declined"?"ไม่ได้รับอนุญาตให้ใช้ Google Drive":c==="unavailable"?"หน้านี้ใช้ Google Drive ไม่ได้ในบัญชีนี้":
-  `ไม่สำเร็จ (${c||"error"}${e&&e.message?": "+e.message:""})`};
-$("drvBtn").onclick=()=>{
-  if(!Object.keys(OUT).length){say("ยังไม่มีรูป · กด Generate preview ก่อน",true);return}
-  try{$("drvUrl").value=localStorage.getItem("adsbatch_drive")||""}catch(e){}
-  $("drvLog").textContent="";$("drvGo").disabled=false;$("drv").showModal();
-};
-$("drvClose").onclick=()=>$("drv").close();
-$("drvGo").onclick=async()=>{
-  const pid=drvParent($("drvUrl").value);
-  if(!pid){drvLog("ลิงก์โฟลเดอร์ไม่ถูกต้อง ต้องเป็นลิงก์ drive.google.com/drive/folders/…",true);return}
-  try{localStorage.setItem("adsbatch_drive",$("drvUrl").value.trim())}catch(e){}
-  $("drvGo").disabled=true;$("drvLog").textContent="";
-  const mcp=window.claude&&await window.claude.use("mcp").catch(()=>null);
-  if(!mcp){drvLog(drvErr({code:"unavailable"}),true);$("drvGo").disabled=false;return}
-  const outs=Object.values(OUT).sort((a,b)=>a.S.aw-b.S.aw||SIZE_KEYS.indexOf(a.size)-SIZE_KEYS.indexOf(b.size));
-  const groups={};outs.forEach(o=>(groups[campName(o.S)]??=[]).push(o));
-  let ok=0,bad=0;const links=[];
-  for(const [camp,list] of Object.entries(groups)){
-    let fid=null;
-    try{
-      drvLog(`หาโฟลเดอร์ "${camp}"…`);
-      const r=await mcp.callTool(DRV,"search_files",{query:`title = '${drvQ(camp)}' and mimeType = 'application/vnd.google-apps.folder' and parentId = '${pid}' and trashed = false`,excludeContentSnippets:true,pageSize:5},{cache:false});
-      fid=(drvFiles(r.payload)[0]||{}).id||null;
-      if(!fid){const c=await mcp.callTool(DRV,"create_file",{title:camp,contentMimeType:"application/vnd.google-apps.folder",parentId:pid});fid=drvFindId(c.payload);drvLog(`สร้างโฟลเดอร์ "${camp}" แล้ว`)}
-      else drvLog(`ใช้โฟลเดอร์ "${camp}" ที่มีอยู่แล้ว`);
-      if(!fid)throw {code:"shape",message:"อ่าน id โฟลเดอร์ไม่ได้"};
-      links.push([camp,fid]);
-    }catch(e){drvLog(`โฟลเดอร์ "${camp}": ${drvErr(e)}`,true);bad+=list.length;continue}
-    for(const o of list){
-      const nm=fileName(o.S,o.size);
-      try{
-        await mcp.callTool(DRV,"create_file",{title:nm,parentId:fid,base64Content:await b64(o.blob),contentMimeType:"image/jpeg",disableConversionToGoogleType:true});
-        ok++;drvLog(`✓ ${camp}/${nm}`);
-      }catch(e){bad++;drvLog(`✗ ${nm}: ${drvErr(e)}`,true);if(e&&(e.code==="server_not_connected"||e.code==="not_granted"||e.code==="declined"))break}
-    }
-  }
-  drvLog(`เสร็จแล้ว · อัปโหลด ${ok} ไฟล์`+(bad?` · ไม่สำเร็จ ${bad} ไฟล์`:""),!!bad);
-  links.forEach(([c,id])=>{const a=el("a",{href:"https://drive.google.com/drive/folders/"+encodeURIComponent(id),target:"_blank",rel:"noopener",textContent:`เปิดโฟลเดอร์ ${c} ใน Drive ↗`});const d=el("div");d.append(a);$("drvLog").append(d)});
-  say(`ส่งเข้า Google Drive ${ok} ไฟล์`+(bad?` · ไม่สำเร็จ ${bad}`:""),!!bad);
-  $("drvGo").disabled=false;
-};
-
 /* ---------------- boot ---------------- */
 (async function(){
   try{const [a,m]=await Promise.all([fetch("assets.json").then(r=>r.json()),fetch("manifest.json").then(r=>r.json())]);A=a;A.brands=m.brands.map(b=>({id:b.id,name:b.name}))}
@@ -1137,7 +1061,7 @@ $("drvGo").onclick=async()=>{
   SET.onlyDone=true;SET.showGrad=true; // fixed since the step 3 checkboxes were removed
   $("awPick").value=SET.pick||"";$("gBot").value=$("gBotHex").value=SET.gBot;
   syncImgUI();
-  if(!window.claude){$("drvBtn").hidden=true;const lk=$("srcTabs").querySelector('[data-v="link"]');if(lk)lk.hidden=true} // website: no claude.ai connectors
+  if(!window.claude){const lk=$("srcTabs").querySelector('[data-v="link"]');if(lk)lk.hidden=true} // website: no claude.ai connectors
   doRenderAll();checkSaved();
 })();
 </script>
