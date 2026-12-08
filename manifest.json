@@ -1,7 +1,7 @@
 {
  "title": "425 Asset Files",
- "updated": "2026-12-04",
- "note": "ไฟล์ zip เก็บเป็นข้อความ base64 (zip/*.zip.b64.txt) ถอด base64 แล้วจะได้ไฟล์ .zip; .ai ต้นฉบับอยู่ใน zip l425ai และ brandai; Logo Brand_White/Black.ai เรียง artboard ตามค่า artboard ใน brands (1-27 โลโก้แบรนด์, 28-35 โลโก้กลุ่มสินค้า \"รวมเคส\" group=collection); โลโก้แบรนด์ SVG ครอปพอดีขอบโลโก้; ไฟล์นี้คือรายชื่อหลัก แก้ที่ 425 Asset Files ก่อนแล้วค่อย copy_file ไปเครื่องมืออื่น",
+ "updated": "2026-12-08",
+ "note": "ไฟล์ zip เก็บเป็นข้อความ base64 (zip/*.zip.b64.txt) ถอด base64 แล้วจะได้ไฟล์ .zip; .ai ต้นฉบับอยู่ใน zip l425ai และ brandai; Logo Brand_White/Black.ai เรียง artboard ตามค่า artboard ใน brands (1-27 โลโก้แบรนด์, 28-36 โลโก้กลุ่มสินค้า \"รวมเคส\" group=collection); โลโก้แบรนด์ SVG ครอปพอดีขอบโลโก้; ไฟล์นี้คือรายชื่อหลัก แก้ที่ 425 Asset Files ก่อนแล้วค่อย copy_file ไปเครื่องมืออื่น",
  "logos425": [
   {
    "file": "Logo_425_Corner",
@@ -285,6 +285,14 @@
    "group": "collection",
    "white": "logos/brand/white/rk-samsung.svg",
    "black": "logos/brand/black/rk-samsung.svg"
+  },
+  {
+   "id": "rk-ipad",
+   "name": "รวมเคส iPad",
+   "artboard": 36,
+   "group": "collection",
+   "white": "logos/brand/white/rk-ipad.svg",
+   "black": "logos/brand/black/rk-ipad.svg"
   }
  ],
  "fonts": [
