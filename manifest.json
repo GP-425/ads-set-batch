@@ -1,0 +1,427 @@
+{
+ "title": "425 Asset Files",
+ "updated": "2026-12-04",
+ "note": "ไฟล์ zip เก็บเป็นข้อความ base64 (zip/*.zip.b64.txt) ถอด base64 แล้วจะได้ไฟล์ .zip; .ai ต้นฉบับอยู่ใน zip l425ai และ brandai; Logo Brand_White/Black.ai เรียง artboard ตามค่า artboard ใน brands (1-27 โลโก้แบรนด์, 28-35 โลโก้กลุ่มสินค้า \"รวมเคส\" group=collection); โลโก้แบรนด์ SVG ครอปพอดีขอบโลโก้; ไฟล์นี้คือรายชื่อหลัก แก้ที่ 425 Asset Files ก่อนแล้วค่อย copy_file ไปเครื่องมืออื่น",
+ "logos425": [
+  {
+   "file": "Logo_425_Corner",
+   "name": "425 Corner",
+   "use": "ใช้งานทั่วไป มีเว็บไซต์ 425degree.com",
+   "svg": "logos/425/Logo_425_Corner.svg",
+   "ai": "ai/Logo_425_Corner.ai.pdf"
+  },
+  {
+   "file": "Logo_425_NewArrival",
+   "name": "425 New Arrival",
+   "use": "สินค้าใหม่",
+   "svg": "logos/425/Logo_425_NewArrival.svg",
+   "ai": "ai/Logo_425_NewArrival.ai.pdf"
+  },
+  {
+   "file": "Logo_425_Promotion",
+   "name": "425 Promotion",
+   "use": "โปรโมชั่น / ลดราคา",
+   "svg": "logos/425/Logo_425_Promotion.svg",
+   "ai": "ai/Logo_425_Promotion.ai.pdf"
+  },
+  {
+   "file": "Logo_425_Audio",
+   "name": "425 Audio",
+   "use": "สินค้ากลุ่มเครื่องเสียง",
+   "svg": "logos/425/Logo_425_Audio.svg",
+   "ai": "ai/Logo_425_Audio.ai.pdf"
+  }
+ ],
+ "brands": [
+  {
+   "id": "aulumu",
+   "name": "AULUMU",
+   "artboard": 1,
+   "white": "logos/brand/white/aulumu.svg",
+   "black": "logos/brand/black/aulumu.svg"
+  },
+  {
+   "id": "benks",
+   "name": "Benks",
+   "artboard": 2,
+   "white": "logos/brand/white/benks.svg",
+   "black": "logos/brand/black/benks.svg"
+  },
+  {
+   "id": "case-mate",
+   "name": "Case-Mate",
+   "artboard": 3,
+   "white": "logos/brand/white/case-mate.svg",
+   "black": "logos/brand/black/case-mate.svg"
+  },
+  {
+   "id": "425-collective",
+   "name": "425 Collective",
+   "artboard": 4,
+   "white": "logos/brand/white/425-collective.svg",
+   "black": "logos/brand/black/425-collective.svg"
+  },
+  {
+   "id": "edifier",
+   "name": "Edifier",
+   "artboard": 5,
+   "white": "logos/brand/white/edifier.svg",
+   "black": "logos/brand/black/edifier.svg"
+  },
+  {
+   "id": "flaunt",
+   "name": "Flaunt",
+   "artboard": 6,
+   "white": "logos/brand/white/flaunt.svg",
+   "black": "logos/brand/black/flaunt.svg"
+  },
+  {
+   "id": "fiil",
+   "name": "FIIL",
+   "artboard": 7,
+   "white": "logos/brand/white/fiil.svg",
+   "black": "logos/brand/black/fiil.svg"
+  },
+  {
+   "id": "havit",
+   "name": "Havit",
+   "artboard": 8,
+   "white": "logos/brand/white/havit.svg",
+   "black": "logos/brand/black/havit.svg"
+  },
+  {
+   "id": "hifuture",
+   "name": "HiFuture",
+   "artboard": 9,
+   "white": "logos/brand/white/hifuture.svg",
+   "black": "logos/brand/black/hifuture.svg"
+  },
+  {
+   "id": "iface",
+   "name": "iFace",
+   "artboard": 10,
+   "white": "logos/brand/white/iface.svg",
+   "black": "logos/brand/black/iface.svg"
+  },
+  {
+   "id": "kate-spade",
+   "name": "kate spade new york",
+   "artboard": 11,
+   "white": "logos/brand/white/kate-spade.svg",
+   "black": "logos/brand/black/kate-spade.svg"
+  },
+  {
+   "id": "luxely",
+   "name": "Luxely",
+   "artboard": 12,
+   "white": "logos/brand/white/luxely.svg",
+   "black": "logos/brand/black/luxely.svg"
+  },
+  {
+   "id": "lolliclip",
+   "name": "LolliClip",
+   "artboard": 13,
+   "white": "logos/brand/white/lolliclip.svg",
+   "black": "logos/brand/black/lolliclip.svg"
+  },
+  {
+   "id": "luna-ring-gen2",
+   "name": "LUNA Ring Gen 2",
+   "artboard": 14,
+   "white": "logos/brand/white/luna-ring-gen2.svg",
+   "black": "logos/brand/black/luna-ring-gen2.svg"
+  },
+  {
+   "id": "moft",
+   "name": "MOFT",
+   "artboard": 15,
+   "white": "logos/brand/white/moft.svg",
+   "black": "logos/brand/black/moft.svg"
+  },
+  {
+   "id": "mageasy",
+   "name": "MAGEASY",
+   "artboard": 16,
+   "white": "logos/brand/white/mageasy.svg",
+   "black": "logos/brand/black/mageasy.svg"
+  },
+  {
+   "id": "niid",
+   "name": "NIID",
+   "artboard": 17,
+   "white": "logos/brand/white/niid.svg",
+   "black": "logos/brand/black/niid.svg"
+  },
+  {
+   "id": "national-geographic",
+   "name": "National Geographic",
+   "artboard": 18,
+   "white": "logos/brand/white/national-geographic.svg",
+   "black": "logos/brand/black/national-geographic.svg"
+  },
+  {
+   "id": "noise",
+   "name": "NOISE",
+   "artboard": 19,
+   "white": "logos/brand/white/noise.svg",
+   "black": "logos/brand/black/noise.svg"
+  },
+  {
+   "id": "pelican",
+   "name": "Pelican",
+   "artboard": 20,
+   "white": "logos/brand/white/pelican.svg",
+   "black": "logos/brand/black/pelican.svg"
+  },
+  {
+   "id": "pisen",
+   "name": "PISEN",
+   "artboard": 21,
+   "white": "logos/brand/white/pisen.svg",
+   "black": "logos/brand/black/pisen.svg"
+  },
+  {
+   "id": "qcy",
+   "name": "QCY",
+   "artboard": 22,
+   "white": "logos/brand/white/qcy.svg",
+   "black": "logos/brand/black/qcy.svg"
+  },
+  {
+   "id": "soup",
+   "name": "SOUP",
+   "artboard": 23,
+   "white": "logos/brand/white/soup.svg",
+   "black": "logos/brand/black/soup.svg"
+  },
+  {
+   "id": "shokz",
+   "name": "Shokz",
+   "artboard": 24,
+   "white": "logos/brand/white/shokz.svg",
+   "black": "logos/brand/black/shokz.svg"
+  },
+  {
+   "id": "tomtoc",
+   "name": "tomtoc",
+   "artboard": 25,
+   "white": "logos/brand/white/tomtoc.svg",
+   "black": "logos/brand/black/tomtoc.svg"
+  },
+  {
+   "id": "uag",
+   "name": "UAG",
+   "artboard": 26,
+   "white": "logos/brand/white/uag.svg",
+   "black": "logos/brand/black/uag.svg"
+  },
+  {
+   "id": "zugu",
+   "name": "ZUGU",
+   "artboard": 27,
+   "white": "logos/brand/white/zugu.svg",
+   "black": "logos/brand/black/zugu.svg"
+  },
+  {
+   "id": "rk-iphone18",
+   "name": "รวมเคส iPhone 18",
+   "artboard": 28,
+   "group": "collection",
+   "white": "logos/brand/white/rk-iphone18.svg",
+   "black": "logos/brand/black/rk-iphone18.svg"
+  },
+  {
+   "id": "rk-iphone18-pretty",
+   "name": "รวมเคสสวย iPhone 18",
+   "artboard": 29,
+   "group": "collection",
+   "white": "logos/brand/white/rk-iphone18-pretty.svg",
+   "black": "logos/brand/black/rk-iphone18-pretty.svg"
+  },
+  {
+   "id": "rk-iphone18-cool",
+   "name": "รวมเคสเท่ iPhone 18",
+   "artboard": 30,
+   "group": "collection",
+   "white": "logos/brand/white/rk-iphone18-cool.svg",
+   "black": "logos/brand/black/rk-iphone18-cool.svg"
+  },
+  {
+   "id": "rk-iphone18-clear-nonyellow",
+   "name": "รวมเคสใสไม่เหลือง iPhone 18",
+   "artboard": 31,
+   "group": "collection",
+   "white": "logos/brand/white/rk-iphone18-clear-nonyellow.svg",
+   "black": "logos/brand/black/rk-iphone18-clear-nonyellow.svg"
+  },
+  {
+   "id": "rk-iphone18-clear",
+   "name": "รวมเคสใส iPhone 18",
+   "artboard": 32,
+   "group": "collection",
+   "white": "logos/brand/white/rk-iphone18-clear.svg",
+   "black": "logos/brand/black/rk-iphone18-clear.svg"
+  },
+  {
+   "id": "rk-iphone-duo",
+   "name": "รวมเคส iPhone Duo",
+   "artboard": 33,
+   "group": "collection",
+   "white": "logos/brand/white/rk-iphone-duo.svg",
+   "black": "logos/brand/black/rk-iphone-duo.svg"
+  },
+  {
+   "id": "rk-iphone",
+   "name": "รวมเคส iPhone",
+   "artboard": 34,
+   "group": "collection",
+   "white": "logos/brand/white/rk-iphone.svg",
+   "black": "logos/brand/black/rk-iphone.svg"
+  },
+  {
+   "id": "rk-samsung",
+   "name": "รวมเคส Samsung",
+   "artboard": 35,
+   "group": "collection",
+   "white": "logos/brand/white/rk-samsung.svg",
+   "black": "logos/brand/black/rk-samsung.svg"
+  }
+ ],
+ "fonts": [
+  {
+   "file": "fonts/FCIconic-Thin.otf",
+   "label": "Thin",
+   "weight": 100,
+   "italic": false
+  },
+  {
+   "file": "fonts/FCIconic-ThinItalic.otf",
+   "label": "Thin Italic",
+   "weight": 100,
+   "italic": true
+  },
+  {
+   "file": "fonts/FCIconic-ExtraLight.otf",
+   "label": "ExtraLight",
+   "weight": 200,
+   "italic": false
+  },
+  {
+   "file": "fonts/FCIconic-ExtraLightItalic.otf",
+   "label": "ExtraLight Italic",
+   "weight": 200,
+   "italic": true
+  },
+  {
+   "file": "fonts/FCIconic-Light.otf",
+   "label": "Light",
+   "weight": 300,
+   "italic": false
+  },
+  {
+   "file": "fonts/FCIconic-LightItalic.otf",
+   "label": "Light Italic",
+   "weight": 300,
+   "italic": true
+  },
+  {
+   "file": "fonts/FCIconic-Regular.otf",
+   "label": "Regular",
+   "weight": 400,
+   "italic": false
+  },
+  {
+   "file": "fonts/FCIconic-Italic.otf",
+   "label": "Regular Italic",
+   "weight": 400,
+   "italic": true
+  },
+  {
+   "file": "fonts/FCIconic-Medium.otf",
+   "label": "Medium",
+   "weight": 500,
+   "italic": false
+  },
+  {
+   "file": "fonts/FCIconic-MediumItalic.otf",
+   "label": "Medium Italic",
+   "weight": 500,
+   "italic": true
+  },
+  {
+   "file": "fonts/FCIconic-SemiBold.otf",
+   "label": "SemiBold",
+   "weight": 600,
+   "italic": false
+  },
+  {
+   "file": "fonts/FCIconic-SemiBoldItalic.otf",
+   "label": "SemiBold Italic",
+   "weight": 600,
+   "italic": true
+  },
+  {
+   "file": "fonts/FCIconic-Bold.otf",
+   "label": "Bold",
+   "weight": 700,
+   "italic": false
+  },
+  {
+   "file": "fonts/FCIconic-BoldItalic.otf",
+   "label": "Bold Italic",
+   "weight": 700,
+   "italic": true
+  },
+  {
+   "file": "fonts/FCIconic-ExtraBold.otf",
+   "label": "ExtraBold",
+   "weight": 800,
+   "italic": false
+  },
+  {
+   "file": "fonts/FCIconic-ExtraBoldItalic.otf",
+   "label": "ExtraBold Italic",
+   "weight": 800,
+   "italic": true
+  },
+  {
+   "file": "fonts/FCIconic-Black.otf",
+   "label": "Black",
+   "weight": 900,
+   "italic": false
+  },
+  {
+   "file": "fonts/FCIconic-BlackItalic.otf",
+   "label": "Black Italic",
+   "weight": 900,
+   "italic": true
+  }
+ ],
+ "zips": {
+  "l425svg": {
+   "name": "Logo_425_all-svg.zip",
+   "file": "zip/Logo_425_all-svg.zip.b64.txt",
+   "encoding": "base64"
+  },
+  "l425ai": {
+   "name": "Logo_425_original-ai.zip",
+   "file": "zip/Logo_425_original-ai.zip.b64.txt",
+   "encoding": "base64"
+  },
+  "brandsvg": {
+   "name": "425-brand-logos-svg.zip",
+   "file": "zip/425-brand-logos-svg.zip.b64.txt",
+   "encoding": "base64"
+  },
+  "brandai": {
+   "name": "Logo_Brand_original-ai.zip",
+   "file": "zip/Logo_Brand_original-ai.zip.b64.txt",
+   "encoding": "base64"
+  },
+  "font": {
+   "name": "FC-Iconic-OTF.zip",
+   "file": "zip/FC-Iconic-OTF.zip.b64.txt",
+   "encoding": "base64"
+  }
+ }
+}

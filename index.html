@@ -1,0 +1,1144 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Ads Set Batch - Team Free Account</title>
+<style>
+:root{
+  --bg:#efeeea;--panel:#ffffff;--fg:#1b1b1d;--mut:#6b6a70;--line:#dcdad4;
+  --acc:#fcb733;--acc-ink:#1b1b1d;--ok:#1f8a4c;--warn:#c2410c;--field:#f7f6f3;
+  --ui:"FC Iconic","Noto Sans Thai",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161618;--panel:#202024;--fg:#ececef;--mut:#9c9ba3;--line:#34343a;--acc:#fcb733;--acc-ink:#1b1b1d;--ok:#4ade80;--warn:#fb923c;--field:#28282d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#161618;--panel:#202024;--fg:#ececef;--mut:#9c9ba3;--line:#34343a;--acc:#fcb733;--acc-ink:#1b1b1d;--ok:#4ade80;--warn:#fb923c;--field:#28282d;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 var(--ui)}
+.wrap{max-width:1680px;margin:0 auto;padding-block:16px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:14px}
+h1{font-size:24px;margin:0;font-weight:800}
+h2{font-size:16px;margin:0 0 8px;font-weight:800;display:flex;align-items:center;gap:8px}
+h2 .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--fg);color:var(--bg);font-size:13px;flex:none}
+.spec{color:var(--mut);font-size:13px}
+/* App shell: Header on top, then 2 panes that scroll on their own.
+   Sidebar (.steps, 30%) = steps 1-3 · Main (.pv, 70%) = Toolbar (.bar) + Preview cards.
+   overscroll-behavior:contain stops a scroll in one pane from moving the other or the page. */
+.layout{display:grid;grid-template-columns:minmax(300px,3fr) minmax(0,7fr);gap:16px;align-items:start}
+.steps{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-content:start}
+@media (min-width:981px){
+  html,body{height:100%;overflow:hidden}
+  .wrap{height:100vh;display:flex;flex-direction:column;padding-block:12px}
+  header{flex:none}
+  .layout{flex:1;min-height:0;align-items:stretch}
+  .steps,.pv{height:100%;overflow-y:auto;overscroll-behavior:contain;padding-right:4px;padding-bottom:16px}
+  .pv .bar{top:0}
+}
+@media (max-width:980px){.layout{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:8px;flex-wrap:wrap}
+.seg button{font:inherit;font-size:13px;border:0;background:var(--field);color:var(--fg);padding:6px 12px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+textarea,input[type=text],select{width:100%;font:inherit;color:var(--fg);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:7px 10px;min-width:0}
+textarea{font-size:13px;min-height:96px;resize:vertical}
+input[type=file]{font:inherit;font-size:13px;max-width:100%;color:var(--mut)}
+.hint{font-size:12.5px;color:var(--mut);margin:4px 0 8px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:9px 16px;cursor:pointer;background:var(--acc);color:var(--acc-ink)}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line);font-weight:400}
+.btn:disabled{opacity:.45;cursor:default}
+.drop{border:2px dashed var(--line);border-radius:10px;padding:18px 12px;text-align:center;color:var(--mut);font-size:14px;cursor:pointer;background:var(--field)}
+.drop.over{border-color:var(--acc);color:var(--fg)}
+.f{display:grid;gap:4px;margin:8px 0}
+.f label,.lab{font-size:13px;color:var(--mut)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row>.f{flex:1 1 140px;min-width:0}
+.sw{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;margin:6px 0}
+.sw input{width:18px;height:18px;accent-color:var(--acc)}
+.pick{display:flex;gap:6px;align-items:center}.pick input[type=color]{width:40px;height:36px;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--field);flex:none;cursor:pointer}
+.imgs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:12px}
+.chip{background:var(--field);border:1px solid var(--line);border-radius:999px;padding:2px 9px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip.u{border-color:var(--warn);color:var(--warn)}
+.pick .btn{flex:none;padding:7px 12px;font-size:13px}.btn.pend{background:var(--acc);color:var(--acc-ink);border-color:transparent;font-weight:700}
+#landFlip[aria-pressed=true],#pnFlip[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%}.grp>b{width:100%;font-size:12px;font-weight:600;color:var(--mut);margin-top:4px}
+.chip{display:inline-flex;align-items:center;gap:2px;padding-right:3px}.chip>span{overflow:hidden;text-overflow:ellipsis}
+.chip .rm{font:inherit;font-size:16px;line-height:1;border:0;background:none;color:var(--mut);cursor:pointer;padding:2px 6px;border-radius:999px;flex:none}
+.chip .rm:hover,.chip .rm:focus-visible{color:#fff;background:var(--warn)}
+.imgs .clr{font:inherit;font-size:12px;border:1px solid var(--line);background:none;color:var(--warn);border-radius:999px;padding:2px 10px;cursor:pointer}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:14px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:5}
+.bar .grow{flex:1}
+#msg{font-size:13.5px;color:var(--mut);min-width:0}
+progress{width:140px;accent-color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0;display:flex;flex-direction:column}
+.card.off{opacity:.55}
+.thumb{aspect-ratio:var(--ar,4/5);background:#b5b5b5;display:block;width:100%;border:0;padding:0;cursor:zoom-in;position:relative}
+/* Preview: one row per AW, 4 sizes at equal height (columns sized by aspect ratio) */
+.awrow{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:14px}
+.awhead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-bottom:10px}
+.awhead h3{margin:0;font-size:17px;font-weight:800;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.awhead h3 span{font-weight:700}.awhead h3 small{font-weight:400;color:var(--mut);font-size:13px}
+.awhead select{width:auto;max-width:220px;font-size:13px;padding:5px 8px}
+.rowst{font-size:12.5px;color:var(--ok)}.rowst.bad{color:var(--warn)}
+.set{display:grid;grid-template-columns:.8fr 1fr .5625fr 1.911fr;gap:10px;align-items:start}
+.set .card{border-radius:8px}
+.set .thumb{aspect-ratio:var(--ar)}
+.set .meta{padding:6px 8px 8px;gap:2px}
+.set .lab{font-size:12px;color:var(--mut)}
+.card.skip .thumb{display:grid;place-items:center;background:var(--field);border:1px dashed var(--line);cursor:default;color:var(--mut);font-size:12px;text-align:center;padding:6px}
+@media (max-width:760px){.set{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.meta{padding:8px 10px 10px;display:grid;grid-template-columns:minmax(0,1fr);gap:6px;font-size:13px}
+.meta .t{display:flex;gap:6px;align-items:baseline}
+.meta .t b{font-size:15px}
+.meta .t span{color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meta select{font-size:12.5px;padding:4px 6px}
+.warn{color:var(--warn);font-size:12px;margin:0;padding-left:16px}
+.okk{color:var(--ok);font-size:12px}
+.empty{padding:40px 16px;text-align:center;color:var(--mut);background:var(--panel);border:1px dashed var(--line);border-radius:12px}
+dialog{border:0;padding:0;background:transparent;max-width:min(92vw,720px)}
+dialog img{max-height:80vh;object-fit:contain}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog img{width:100%;height:auto;display:block;border-radius:8px}
+dialog .x{display:flex;justify-content:space-between;gap:8px;margin-top:8px}
+.rules{margin-bottom:14px}.rules summary{cursor:pointer}.rules ol{margin:10px 0 0;padding-left:20px;display:grid;gap:6px;font-size:14px}
+code{font-size:12px;background:var(--field);padding:1px 5px;border-radius:5px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+/* UX: 44px controls, step status, help/confirm dialogs, row tools */
+.btn{min-height:44px}select,input[type=text]{min-height:40px}
+header{align-items:center}.help-btn{order:2;margin-left:auto;padding:6px 14px}
+h2 .stat{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--warn)}h2 .stat.ok{color:var(--ok)}
+.btn.danger{background:#e5484d;color:#fff}
+.btn.soft{background:#e9e8e4;color:#2b2b2e;font-weight:400}.btn.soft:hover{background:#dfded9}
+.btn.dlbtn{background:#c8f0d2;color:#0b5a2a;font-weight:400;padding-inline:22px}.btn.dlbtn:not(:disabled):hover{background:#b3e8c1}
+.btn.go{width:100%;margin-top:10px}
+.pv .bar{background:var(--bg);border:0;border-radius:0;padding:4px 0 10px}
+.btn.flt[aria-pressed=true]{background:#fdebdc;border-color:var(--warn);color:var(--warn);font-weight:700}
+dialog.help{background:var(--panel);color:var(--fg);border-radius:12px;padding:18px 20px;max-width:min(92vw,640px)}
+dialog.help h2{font-size:18px}dialog.help ol{padding-left:20px;display:grid;gap:8px;font-size:14px}
+dialog .nav{display:flex;align-items:center;gap:8px;margin-bottom:8px;color:#fff;font-size:13px}dialog .nav span{flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+dialog .nav .btn{color:#fff;border-color:rgba(255,255,255,.4)}
+.flt{font-size:14px}
+body.onlywarn .awrow.ok{display:none}
+.awrow.over{outline:3px dashed var(--acc);outline-offset:-3px}
+.awhead .dl{min-height:36px;padding:4px 12px;font-size:13px}
+.empty.restore{display:flex;flex-direction:column;align-items:center;gap:6px}.restore b{color:var(--fg)}.restore .rinfo{font-size:12.5px}.restore small{font-weight:400;opacity:.75;margin-left:4px}.restore .rhint{font-size:12.5px;margin-top:6px}
+.dlgTip{font-size:13px;margin:8px 0 0;line-height:1.8;background:var(--panel);color:var(--fg);padding:8px 12px;border-radius:10px}#dlgName{font:inherit;font-size:13px;width:280px;max-width:100%;padding:3px 8px;border:1px solid var(--line);border-radius:6px;background:var(--field);color:var(--fg)}#dlgCopy{padding:3px 10px;font-size:13px}
+.btn.drvbtn{background:#d6e6ff;color:#0b3d91}.btn.drvbtn:hover:not(:disabled){background:#c3d9ff}#drv{width:min(560px,92vw);border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--fg);padding:18px}
+.mrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 6px}.mrow .lab{min-width:0}.btn.dlbtn.dl1{padding:3px 12px;font-size:12px;min-height:0}
+.btn.rold{background:#fff1c2;color:#5c4200;margin-top:8px}.btn.rold:hover:not(:disabled){background:#ffe7a0}.btn.rold:disabled{opacity:.5;cursor:default}
+.awhead .hint2{font-size:12px;color:var(--mut);width:100%;margin:-4px 0 0}
+</style>
+
+<div class="wrap">
+<header><h1>Ads Set Batch</h1><button class="btn ghost help-btn" id="helpBtn" type="button" aria-haspopup="dialog">? วิธีใช้</button><span class="spec">เรนเดอร์ Ads 4 ไซซ์ (Feed · Square · Story · Landscape) ทีละหลาย AW จาก Google Sheet · ทำงานในเบราว์เซอร์ทั้งหมด</span></header>
+<dialog id="drv" aria-labelledby="drvT"><h2 id="drvT" style="margin:0 0 6px;font-size:18px">Export to Google Drive</h2>
+<p style="margin:0 0 10px;font-size:13px;color:var(--mut)">ใช้การเชื่อมต่อ Google Drive ของบัญชีคุณเอง · รูปจะอยู่ใน <b>โฟลเดอร์ปลายทาง › ชื่อแคมเปญ › aw01_brand_feed.jpg</b> · ส่งซ้ำ ไฟล์เดิมจะไม่ถูกลบ (จะมีไฟล์ชื่อซ้ำ)</p>
+<label for="drvUrl" style="font-size:13px;font-weight:600">ลิงก์โฟลเดอร์ Drive ปลายทาง</label>
+<input id="drvUrl" type="url" placeholder="https://drive.google.com/drive/folders/… (เว้นว่าง = My Drive)" style="width:100%;margin:4px 0 10px;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--fg)">
+<div id="drvLog" aria-live="polite" style="max-height:220px;overflow:auto;font-size:12.5px;line-height:1.7;margin-bottom:10px"></div>
+<div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" id="drvClose" type="button">ปิด</button><button class="btn drvbtn" id="drvGo" type="button">อัปโหลด</button></div></dialog>
+<dialog id="help" class="help" aria-labelledby="helpT"><h2 id="helpT">วิธีใช้ Ads Set Batch</h2>
+<ol>
+<li><b>หน้าเว็บอ่านคอลัมน์จากชื่อหัวตาราง ไม่ใช่ตัวอักษร A-Z</b> สลับหรือย้ายคอลัมน์ใน Sheet ได้ แต่ห้ามเปลี่ยนชื่อหัวตารางเหล่านี้: AW No., MKT Status, Campaign Name, Logo Brand, Product Name, Layout Price Tag, Badge, Date, Logo Color และหัวย่อยใต้ Price Tag / Badge: ตัวเลือก, ตัวเลข %, ราคาพิเศษ, ราคาปกติ, Code, เงื่อนไข</li>
+<li><b>คัดลอกรวมหัวตารางเสมอ</b> (คลิกมุมซ้ายบนของ Sheet เพื่อเลือกทั้งชีต) ถ้าไม่มีหัวตาราง หน้าเว็บจะเดาลำดับคอลัมน์และขึ้นข้อความสีส้มเตือน</li>
+<li>ถ้าใต้ช่องข้อมูลขึ้น <b>"ไม่พบคอลัมน์: …"</b> ให้ตรวจชื่อหัวตารางใน Sheet ว่าสะกดตรงกับข้อ 1</li>
+<li>ตั้งชื่อไฟล์รูป: สินค้า <code>aw-1</code> · พื้นหลัง <code>bg-payday</code> · โลโก้แคมเปญ <code>logo-payday</code></li>
+<li><b>1 AW = 1 ชุด 4 ไซซ์</b> ใช้ข้อมูล รูปสินค้า พื้นหลัง และโลโก้แคมเปญชุดเดียวกัน · คอลัมน์ <b>Size</b> = <code>All-Size</code> (หรือเว้นว่าง) ออกครบ 4 ไซซ์ ถ้าใส่ชื่อไซซ์ เช่น <code>Feed</code> หรือ <code>Story, Square</code> จะออกเฉพาะไซซ์นั้น</li>
+<li>ZIP แยกโฟลเดอร์ตามแคมเปญ: <code>Double Day/</code> (ขึ้นต้นตัวพิมพ์ใหญ่ทุกคำ) ข้างในมี <code>aw01_tomtoc_feed.jpg</code> <code>…_square.jpg</code> <code>…_story.jpg</code> <code>…_landscape.jpg</code> ของทุก AW</li>
+<li><b>Restore Files</b> ระบบบันทึกงานล่าสุดไว้ในเบราว์เซอร์นี้ให้อัตโนมัติ (ข้อมูล Sheet รูป และการตั้งค่า) เปิดหน้าใหม่แล้วกดปุ่ม Restore Files ในกรอบ Preview เพื่อทำต่อ · เก็บได้ 1 งานล่าสุด · ถ้าไม่กู้คืนแต่ใส่ข้อมูลงานใหม่ งานเดิมจะถูกแทนที่ · อยากเริ่มงานใหม่ให้รีเฟรชหน้า · เปิดจากเครื่องหรือเบราว์เซอร์อื่นจะไม่มีงานนี้</li>
+<li>ถ้าไม่ได้พิมพ์เลข AW จะเรนเดอร์เฉพาะแถวที่ MKT และ GP เป็น Done</li>
+<li>แก้ Sheet แล้วกด <b>↻ Reload sheet</b> (ถ้าใช้วิธีวาง ต้องคัดลอกมาวางใหม่ก่อน)</li>
+<li>รูปสินค้าตั้งชื่อไม่ตรง ลากรูปไปวางที่แถว AW นั้นได้เลย</li>
+<li>กดรูปเพื่อดูขนาดใหญ่ ใช้ปุ่ม ← → หรือลูกศรบนคีย์บอร์ดเลื่อนดูรูปถัดไป · ปุ่ม <b>Download</b> ที่หัวแถวโหลดเฉพาะ AW นั้น · ปุ่ม <b>Export all</b> ด้านบนโหลดทุก AW</li>
+</ol>
+<div class="x"><span></span><button class="btn" id="helpClose" type="button">ปิด</button></div></dialog>
+
+<div class="layout">
+<div class="steps">
+<section class="panel" aria-labelledby="h1d">
+<h2 id="h1d"><span class="n">1</span>Brief<span class="stat" id="st1"></span></h2>
+<div class="seg" id="srcTabs" role="group" aria-label="วิธีใส่ข้อมูล">
+<button type="button" data-v="paste" aria-pressed="true">วางจาก Sheet</button><button type="button" data-v="csv" aria-pressed="false">ไฟล์ CSV</button><button type="button" data-v="link" aria-pressed="false">ลิงก์ Sheet</button>
+</div>
+<div data-src="paste">
+<p class="hint">ใน Google Sheet คลิกช่องสี่เหลี่ยมมุมซ้ายบน (เลือกทั้งชีต) กด Ctrl+C แล้ววางลงช่องนี้ครั้งเดียว ระบบจำไว้ให้ วางใหม่เมื่อข้อมูลใน Sheet เปลี่ยน</p>
+<textarea id="paste" aria-label="วางแถวจาก Google Sheet" placeholder="วางข้อมูลจาก Google Sheet ที่นี่"></textarea>
+</div>
+<div data-src="csv" hidden>
+<p class="hint">ใน Google Sheet เลือก ไฟล์ › ดาวน์โหลด › CSV แล้วเลือกไฟล์ที่ได้</p>
+<input type="file" id="csvFile" accept=".csv,text/csv">
+</div>
+<div data-src="link" hidden>
+<p class="hint">วางลิงก์ Sheet ระบบจะขออนุญาตใช้ Google Sheets ที่เชื่อมไว้กับ Claude ของคุณ ถ้าโหลดไม่ได้ ให้ใช้วิธีวางหรือ CSV แทน</p>
+<div class="row"><div class="f"><input type="text" id="sheetUrl" aria-label="ลิงก์ Google Sheet" placeholder="https://docs.google.com/spreadsheets/d/…"></div><button class="btn soft" type="button" id="loadLink" title="โหลดข้อมูลจากลิงก์ Sheet">Load</button></div>
+</div>
+<p class="hint" id="dataInfo"></p>
+<div class="f"><label for="awPick"><b style="color:var(--fg)">เลือก AW ที่จะเรนเดอร์</b></label><input type="text" id="awPick" placeholder="เช่น 1, 3-4 · เว้นว่าง = ทุกแถวที่ Done" inputmode="numeric" autocomplete="off"></div>
+<div class="row" style="margin-top:4px"><button class="btn soft" id="refresh" type="button" title="อ่านข้อมูลจากลิงก์ Sheet ใหม่ แล้วเรนเดอร์ใหม่ทั้งหมด">↻ Reload sheet</button></div>
+</section>
+
+<section class="panel" aria-labelledby="h2d">
+<h2 id="h2d"><span class="n">2</span>Images<span class="stat" id="st2"></span></h2>
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="เลือกหรือลากรูปมาวาง">ลากรูปทั้งหมดมาวางที่นี่ หรือคลิกเพื่อเลือก<br><small>รูปสินค้า · พื้นหลัง · โลโก้แคมเปญ</small></div>
+<input type="file" id="imgFiles" accept="image/*" multiple hidden>
+<p class="hint">ตั้งชื่อไฟล์แบบนี้: รูปสินค้า <code>aw-1</code> · พื้นหลัง <code>bg-payday</code> · โลโก้แคมเปญ <code>logo-payday</code></p>
+<div class="row">
+<div class="f"><label for="bgSel">พื้นหลัง (ทุก AW)</label><select id="bgSel"></select></div>
+<div class="f"><label for="campSel">โลโก้แคมเปญ (ทุก AW)</label><select id="campSel"></select></div>
+</div>
+<div class="imgs" id="imgList"></div>
+</section>
+
+<section class="panel" aria-labelledby="h3d">
+<h2 id="h3d"><span class="n">3</span>Settings<span class="stat" id="st3"></span></h2>
+
+<div class="f"><label for="gBot">สีจุดล่าง (ใช้เมื่อ Sheet ไม่ได้ระบุ #HEX)</label><div class="pick"><input type="color" id="gBot" value="#c4acea"><input type="text" id="gBotHex" value="#c4acea" maxlength="7" aria-label="รหัสสีจุดล่าง"><button class="btn ghost" id="gApply" type="button" title="อัปเดต Preview ด้วยสีนี้">✓ ใช้สีนี้</button></div><p class="hint" id="gHint" hidden>เปลี่ยนสีแล้ว กด ✓ ใช้สีนี้ เพื่ออัปเดต Preview</p></div>
+<div class="f"><span class="lab">โลโก้แบรนด์ · ไซซ์ Landscape (ทุก AW)</span><button class="btn ghost" id="landFlip" type="button" aria-pressed="false" title="สลับโลโก้แบรนด์ขาว↔ดำ ทุก AW · ปุ่มทึบ = สลับอยู่">⇄ Logo Color</button></div>
+<div class="f"><span class="lab">Product name · ไซซ์ Feed · Square · Story (ทุก AW)</span><button class="btn ghost" id="pnFlip" type="button" aria-pressed="false" title="สลับสี Product name ดำ↔ขาว ทุก AW · ปุ่มทึบ = สลับอยู่">⇄ Name Color</button></div>
+<button class="btn go" id="goBtn" type="button">✓ Generate preview</button>
+<p class="hint" id="goHint">ตรวจขั้นที่ 1–3 แล้วกดปุ่มนี้เพื่อเริ่ม Preview · หลังจากนั้นแก้อะไร Preview จะอัปเดตเอง (ยกเว้นสี HEX ต้องกด ✓ ใช้สีนี้)</p>
+</section>
+</div>
+<main class="pv">
+<div class="bar">
+<button class="btn dlbtn" id="zipBtn" type="button" disabled title="ดาวน์โหลด ZIP ทุก AW ในหน้านี้ (1 โฟลเดอร์ต่อแคมเปญ)">Export all</button><button class="btn drvbtn" id="drvBtn" type="button" title="ส่งรูปทุก AW เข้าโฟลเดอร์ Google Drive (ไม่ต้องดาวน์โหลด)">Export to Google Drive</button>
+<progress id="prog" max="1" value="0" hidden></progress>
+<span id="msg" role="status">กำลังโหลดฟอนต์และชิ้นงาน…</span>
+<span class="grow"></span>
+<button class="btn ghost flt" id="onlyWarn" type="button" aria-pressed="false" title="แสดงเฉพาะ AW ที่มีปัญหา">Needs review</button>
+</div>
+
+<div id="cards"></div>
+</main>
+</div>
+
+</div>
+
+<dialog id="dlg" aria-label="ดูภาพขนาดใหญ่"><div class="nav"><button class="btn ghost" id="dlgPrev" type="button" aria-label="ภาพก่อนหน้า">←</button><span id="dlgCap"></span><button class="btn ghost" id="dlgNext" type="button" aria-label="ภาพถัดไป">→</button></div><img id="dlgImg" alt=""><p class="dlgTip" id="dlgTip" hidden>บัญชีนี้ดาวน์โหลดผ่านปุ่มไม่ได้ · <b>คลิกขวาที่รูป › Save image as</b> (มือถือ: กดค้างที่รูป › บันทึกรูป) แล้วตั้งชื่อไฟล์ตามนี้ <input id="dlgName" readonly aria-label="ชื่อไฟล์ที่ต้องตั้ง"> <button class="btn ghost" id="dlgCopy" type="button">คัดลอกชื่อ</button></p><div class="x"><button class="btn" id="dlgSave" type="button">บันทึก JPEG</button><button class="btn ghost" id="dlgClose" type="button">ปิด</button></div></dialog>
+<dialog id="ask" class="help" aria-labelledby="askT"><h2 id="askT">เริ่มงานใหม่?</h2><p>จะล้างข้อมูลจาก Sheet รูปทั้งหมด และตัวอย่างทั้งหมดในหน้านี้ ไฟล์ที่ดาวน์โหลดไปแล้วไม่หาย</p><div class="x"><button class="btn ghost" id="askNo" type="button">ยกเลิก</button><button class="btn danger" id="askYes" type="button">ล้างทั้งหมด</button></div></dialog>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const say=(t,err)=>{const m=$("msg");m.textContent=t;m.style.color=err?"#e5484d":""};
+const FONT='"FC Iconic"';
+const IMG={};let A=null;
+const FILES=[];            // {name, img, url, kind:'prod'|'bg'|'camp'}
+let ROWS=[];               // parsed AW rows
+const OUT={};              // aw -> {blob,url,notes}
+const OVR={};              // aw -> chosen product file name (manual override)
+const SET={size:"1080x1350",onlyDone:true,showGrad:true,gBot:"#c4acea",bg:"",camp:"",pick:""};
+function parsePick(t){const set=new Set();String(t||"").split(/[,\s]+/).forEach(p=>{const m=p.match(/^(?:aw)?0*(\d+)(?:-(?:aw)?0*(\d+))?$/i);if(!m)return;let a=+m[1],b=m[2]?+m[2]:a;if(b<a)[a,b]=[b,a];for(let i=a;i<=b&&i-a<500;i++)set.add(i)});return set.size?set:null}
+
+/* ---------------- helpers ---------------- */
+const urlImg=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});
+const svgImg=s=>urlImg("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s));
+const num=v=>String(v??"").trim().replace(/[,\s]/g,"").replace(/\.-$/,"").replace(/%$/,"");
+const money=v=>{const n=num(v);return /^\d+$/.test(n)?Number(n).toLocaleString("en-US"):String(v??"").trim()};
+const pad2=n=>String(n).padStart(2,"0");
+const el=(tag,props={},...kids)=>{const e=document.createElement(tag);Object.assign(e,props);kids.forEach(k=>e.append(k));return e};
+
+/* ---------------- Sheet parsing ---------------- */
+/* Columns are found by their HEADER NAMES, not by letter, so moving a column in the Sheet does not break rendering.
+   Header row 1 holds the column names (merged group "Layout Price Tag" / "Badge" spans its sub-columns);
+   header row 2 holds the sub-names under each group (ตัวเลือก, ตัวเลข %, ราคาพิเศษ, ราคาปกติ, Code, เงื่อนไข). */
+const nh=s=>String(s||"").normalize("NFKC").toLowerCase().replace(/[\s\n]+/g,"");
+const HEAD=[ // [key, test on the column's own name]
+  ["mktS",h=>h==="mktstatus"],["gpS",h=>h==="gpstatus"],["mkt",h=>h==="mkt"],["aw",h=>/^aw(no\.?)?$/.test(h)],["sku",h=>h==="sku"],
+  ["camp",h=>/^campaign(name)?$/.test(h)],["brand",h=>/^logobrand$|^brand$/.test(h)],["model",h=>/^productname$|^product$/.test(h)],
+  ["date",h=>/^date$|^วันที่/.test(h)],["tone",h=>/^logocolou?r$/.test(h)],["hex",h=>/^#?hex/.test(h)],["campLogo",h=>/^logocampaign$/.test(h)],
+  ["code",h=>h==="code"],["cond",h=>h==="เงื่อนไข"],["size",h=>h==="size"||h==="ขนาด"]
+];
+const SUB={"ตัวเลือก":["tag","badge"],"ตัวเลข%":["tagPct","bPct"],"ราคาพิเศษ":["tagPrice","bPrice"],"ราคาปกติ":["tagReg","bReg"],"code":["code",null],"เงื่อนไข":["cond",null]};
+const NEED={aw:"AW No.",mktS:"MKT Status",camp:"Campaign Name",brand:"Logo Brand",model:"Product Name",tag:"Layout Price Tag › ตัวเลือก",badge:"Badge › ตัวเลือก",date:"Date",tone:"Logo Color"};
+/* Fallback when no header row was pasted: last header map seen in this browser, else the 12.12 Sheet order */
+const COLS_DEFAULT={mkt:0,size:1,aw:2,sku:3,camp:5,brand:6,model:7,tag:8,tagPct:9,tagPrice:10,tagReg:11,code:12,cond:13,badge:14,bPct:15,bPrice:16,bReg:17,date:18,mktS:19,gpS:20,tone:21,hex:22};
+let C=COLS_DEFAULT,COLINFO={how:"default",missing:[]};
+function detectCols(grid){
+  const hi=grid.slice(0,10).findIndex(r=>(r||[]).some(c=>/^aw(no\.?)?$/.test(nh(c))));
+  if(hi>=0){
+    const top=grid[hi]||[],sub=grid[hi+1]||[],n=Math.max(top.length,sub.length),map={};let group=null;
+    for(let c=0;c<n;c++){
+      const h=nh(top[c]),sh=nh(sub[c]);
+      if(h){group=/pricetag/.test(h)?0:/^badge/.test(h)?1:null}
+      const key=group!==null&&SUB[sh]?SUB[sh][group]:null;
+      if(key){if(!(key in map))map[key]=c;continue}
+      if(!h)continue;
+      const hit=HEAD.find(([k,t])=>t(h));if(hit&&!(hit[0] in map))map[hit[0]]=c;
+    }
+    const missing=Object.keys(NEED).filter(k=>!(k in map)).map(k=>NEED[k]);
+    try{localStorage.setItem("adsbatch_cols",JSON.stringify(map))}catch(e){}
+    return {map,info:{how:"header",missing}};
+  }
+  let saved=null;try{saved=JSON.parse(localStorage.getItem("adsbatch_cols")||"null")}catch(e){}
+  return saved?{map:saved,info:{how:"saved",missing:[]}}:{map:COLS_DEFAULT,info:{how:"default",missing:[]}};
+}
+function parseCSV(t){
+  const rows=[];let row=[],f="",q=false;
+  for(let i=0;i<t.length;i++){const ch=t[i];
+    if(q){if(ch==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=ch}
+    else if(ch==='"')q=true;
+    else if(ch===","){row.push(f);f=""}
+    else if(ch==="\n"||ch==="\r"){if(ch==="\r"&&t[i+1]==="\n")i++;row.push(f);rows.push(row);row=[];f=""}
+    else f+=ch}
+  if(f!==""||row.length){row.push(f);rows.push(row)}
+  return rows;
+}
+function parseTSV(t){ // Sheets wraps cells with newlines in quotes
+  const rows=[];let row=[],f="",q=false,start=true;
+  for(let i=0;i<t.length;i++){const ch=t[i];
+    if(q){if(ch==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=ch;continue}
+    if(ch==='"'&&start){q=true;start=false;continue}
+    start=false;
+    if(ch==="\t"){row.push(f);f="";start=true}
+    else if(ch==="\n"||ch==="\r"){if(ch==="\r"&&t[i+1]==="\n")i++;row.push(f);rows.push(row);row=[];f="";start=true}
+    else f+=ch}
+  if(f!==""||row.length){row.push(f);rows.push(row)}
+  return rows;
+}
+const TAGS=[[/ลดสูงสุด/,1],[/ส่วนลด/,2],[/เริ่มต้น/,3],[/เพียง/,6],[/พิเศษ/,4],[/code\s*-?\s*limit/i,5,true],[/code/i,5,false]];
+function toRows(grid){
+  // Accept a grid that starts at column A (normal) or at column B (when MKT column was not copied)
+  const out=[];
+  for(const r0 of grid){
+    if(!r0||!r0.some(c=>String(c).trim()))continue;
+    let r=r0.map(c=>String(c??"").trim());
+    if(COLINFO.how!=="header"&&!/^\d+$/.test(r[C.aw]||"")&&/^\d+$/.test(r[0]||"")&&(r[2]==="Done"||r[2]==="Wait"||r.length===20))r=[""].concat(r);
+    const aw=r[C.aw]||"";if(!/^\d+$/.test(aw))continue; // header or empty row
+    const g=k=>C[k]===undefined?"":(r[C[k]]??"");
+    const notes=[];const S={aw:Number(aw),sku:g("sku"),mktS:g("mktS"),gpS:g("gpS")};
+    S.done=(S.mktS==="Done"); // GP Status is no longer read
+    S.campRaw=g("camp");S.camp=S.campRaw.toUpperCase();
+    /* Size: All-Size or empty = all 4; otherwise only the sizes named (Feed, Square, Story, Landscape; several allowed) */
+    const sz=g("size").toLowerCase();
+    if(!sz||/all/.test(sz))S.sizes=[...SIZE_KEYS];
+    else{S.sizes=SIZE_KEYS.filter(k=>({feed:/feed|4\s*[:x]\s*5/,square:/square|1\s*[:x]\s*1/,story:/stor|9\s*[:x]\s*16/,landscape:/land|1\.91|16\s*[:x]\s*9/})[k].test(sz));
+      if(!S.sizes.length){S.sizes=[...SIZE_KEYS];notes.push(`ไม่รู้จัก Size "${g("size")}" จึงเรนเดอร์ครบ 4 ไซซ์`)}}
+    S.brandRaw=g("brand");
+    /* Logo Brand: short names in BRAND_ALIAS, then ignore case/spaces/dashes/symbols (casemate = Case-Mate), then a unique prefix of 3+ letters */
+    const BRAND_ALIAS={natgeo:"national-geographic"};
+    const nk=s=>String(s||"").normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu,"");const b=nk(S.brandRaw);
+    let hit=b&&A.brands.find(x=>x.id===BRAND_ALIAS[b]||nk(x.id)===b||nk(x.name)===b);
+    if(!hit&&b.length>=3){const c=A.brands.filter(x=>[x.id,x.name].some(y=>{y=nk(y);return y.startsWith(b)||b.startsWith(y)}));if(c.length===1)hit=c[0]}
+    S.brand=hit?hit.id:"";if(S.brandRaw&&!hit)notes.push(`ไม่พบโลโก้แบรนด์ "${S.brandRaw}" ใน 425 Asset Files`);if(!S.brandRaw)notes.push("ยังไม่ได้ใส่ Logo Brand");
+    S.model=g("model");
+    const tg=g("tag");const T=TAGS.find(([re])=>re.test(tg));
+    if(T){S.layout=T[1];if(T[1]===5)S.limitOn=T[2];
+      S["v"+S.layout]=num(S.layout<=2||S.layout===5?g("tagPct"):g("tagPrice"));
+      if(S.layout===4)S.reg4=num(g("tagReg"));
+      S.code=g("code");S.cond=g("cond");
+    } else if(/^no[\s\-_]*need$/i.test(tg)){S.layout=0; // "No-Need" = intentionally no Price Tag, no warning
+    } else {S.layout=0;notes.push("ยังไม่ได้เลือก Layout Price Tag");}
+    const bd=g("badge");
+    if(!bd||/ไม่ใช้/.test(bd))S.badgeOn=false;
+    else{S.badgeOn=true;S.badgeType=/ลดสูงสุด/.test(bd)?"max":/ส่วนลด/.test(bd)?"disc":"price";S.bPct=num(g("bPct"));S.bPrice=num(g("bPrice"));S.bReg=num(g("bReg"))}
+    S.date=g("date");
+    S.tone=/^w/i.test(g("tone"))?"w":"b";
+    {const h=g("hex").trim().replace(/^#?/,"#");S.gBot=/^#[0-9a-f]{6}$/i.test(h)?h.toLowerCase():"";} // Sheet #HEX first, else the colour in step 3
+    S.notes=notes;out.push(S);
+  }
+  return out;
+}
+function setData(grid,src){
+  CLEARED=false;LAST_GRID=grid;LAST_LABEL=src;
+  const d=detectCols(grid);C=d.map;COLINFO=d.info;
+  ROWS=toRows(grid);
+  const done=ROWS.filter(r=>r.done).length;
+  const how=COLINFO.how==="header"?"อ่านคอลัมน์จากชื่อหัวตาราง":COLINFO.how==="saved"?"ไม่พบหัวตาราง ใช้ลำดับคอลัมน์จากครั้งก่อน (ควรคัดลอกรวมหัวตาราง)":"ไม่พบหัวตาราง ใช้ลำดับคอลัมน์มาตรฐาน (ควรคัดลอกรวมหัวตาราง)";
+  $("dataInfo").textContent=(ROWS.length?`${src}: พบ ${ROWS.length} AW (Done ${done}) · ${how}`:`${src}: ไม่พบแถว AW · ${how}`)+(COLINFO.missing.length?` · ไม่พบคอลัมน์: ${COLINFO.missing.join(", ")}`:"");
+  $("dataInfo").style.color=COLINFO.how==="header"&&!COLINFO.missing.length?"":"var(--warn)";
+  saveLocal();renderAll();
+}
+
+/* Source tabs */
+$("srcTabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{
+  $("srcTabs").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  document.querySelectorAll("[data-src]").forEach(d=>d.hidden=d.dataset.src!==b.dataset.v);
+});
+let pasteT;$("paste").addEventListener("input",e=>{clearTimeout(pasteT);pasteT=setTimeout(()=>{const t=e.target.value;if(t.trim()){SRC="paste";setData(t.includes("\t")?parseTSV(t):parseCSV(t),"ข้อมูลที่วาง")}},250)});
+$("csvFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;SRC="csv";setData(parseCSV(await f.text()),f.name)});
+let SRC="";
+async function loadFromLink(){
+  const u=$("sheetUrl").value.trim();const m=u.match(/\/d\/([a-zA-Z0-9_-]+)/);
+  if(!m){say("ลิงก์ไม่ถูกต้อง ต้องเป็นลิงก์ docs.google.com/spreadsheets/d/…");return}
+  const id=m[1],gid=(u.match(/[#&?]gid=(\d+)/)||[])[1];
+  say("กำลังโหลดจาก Google Sheets…");
+  try{
+    const mcp=window.claude&&await window.claude.use("mcp").catch(()=>null);
+    if(!mcp)throw {code:"unavailable"};
+    let range="A1:AZ400";
+    if(gid){try{const r=await mcp.callTool("Google Sheets","get_spreadsheet",{spreadsheetId:id,fields:["sheets.properties.sheetId","sheets.properties.title"]});
+      const p=typeof r.payload==="string"?JSON.parse(r.payload):r.payload;const sh=((p&&(p.content||p).sheets)||[]).find(s=>String(s.properties.sheetId)===gid);
+      if(sh)range=`'${sh.properties.title.replace(/'/g,"''")}'!A1:AZ400`;}catch(e){}}
+    const r=await mcp.callTool("Google Sheets","get_values",{spreadsheetId:id,range},{cache:false});
+    let p=r.payload;if(typeof p==="string")p=JSON.parse(p);
+    const vals=p&&(p.values||(p.content&&p.content.values));
+    if(!vals)throw {code:"shape"};
+    SRC="link";try{localStorage.setItem("adsbatch_url",u)}catch(e){}
+    setData(vals,"Google Sheet ("+new Date().toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit"})+")");say("โหลดข้อมูลจาก Sheet แล้ว");return true;
+  }catch(e){
+    const c=e&&e.code;
+    say(c==="server_not_connected"||c==="unavailable"?"บัญชีนี้ยังไม่ได้เชื่อม Google Sheets กับ Claude ให้ใช้วิธีวางจาก Sheet หรือไฟล์ CSV แทน":
+        c==="not_granted"||c==="declined"?"ไม่ได้รับอนุญาตให้อ่าน Sheet ให้ใช้วิธีวางหรือ CSV แทน":"โหลด Sheet ไม่สำเร็จ ตรวจสิทธิ์การเข้าถึง หรือใช้วิธีวางหรือ CSV แทน");
+  }
+  return false;
+}
+$("loadLink").onclick=loadFromLink;
+/* One "เริ่มงานใหม่" button replaces the three Reset buttons; it asks first */
+$("askNo").onclick=()=>$("ask").close();
+$("askYes").onclick=()=>{
+  $("ask").close();gen++;clearTimeout(renderT);
+  SRC="";SET.pick="";ROWS=[];LAST_GRID=null;FRESH=true;
+  $("paste").value="";$("csvFile").value="";$("sheetUrl").value="";$("awPick").value="";$("dataInfo").textContent="";$("dataInfo").style.color="";
+  try{localStorage.removeItem("adsbatch_url")}catch(e){}
+  STARTED=false;$("st3").textContent="";$("st3").className="stat";$("onlyWarn").setAttribute("aria-pressed","false");document.body.classList.remove("onlywarn");
+  removeFile(null);saveLocal();CLEARED=false;doRenderAll();say("เริ่มงานใหม่แล้ว ใส่ข้อมูลจาก Sheet ในขั้นที่ 1");checkSaved();
+};
+$("refresh").onclick=async()=>{
+  CLEARED="";
+  const u=$("sheetUrl").value.trim();
+  if(u){say("กำลังอ่าน Sheet ใหม่…");await loadFromLink();return}
+  const t=$("paste").value;
+  if(SRC==="csv"){renderAll();say("ข้อมูลมาจากไฟล์ CSV ให้ดาวน์โหลด CSV ใหม่จาก Sheet แล้วเลือกไฟล์อีกครั้ง");return}
+  if(t.trim()){setData(t.includes("\t")?parseTSV(t):parseCSV(t),"ข้อมูลที่วาง");say("เรนเดอร์ใหม่จากข้อมูลที่วางไว้ ถ้าแก้ Sheet แล้ว ให้คัดลอกจาก Sheet มาวางใหม่ หรือใช้แท็บลิงก์ Sheet");return}
+  say("ยังไม่มีข้อมูล ใส่ลิงก์ Sheet หรือวางข้อมูลในขั้นที่ 1 ก่อน");
+};
+
+/* ---------------- images ---------------- */
+function classify(name){
+  const n=name.toLowerCase();
+  if(/^(bg|background)|พื้นหลัง/.test(n))return "bg";
+  if(/campaign|logo|แคมเปญ/.test(n))return "camp";
+  return "prod";
+}
+function awOf(name){
+  const n=name.replace(/\.[a-z0-9]+$/i,"");
+  let m=n.match(/aw[\s_\-.]*0*(\d+)/i);if(m)return Number(m[1]);
+  m=n.match(/^0*(\d{1,3})(?!\d)/);if(m)return Number(m[1]);
+  return null;
+}
+async function addFiles(list){
+  CLEARED=false;
+  const jobs=[...list].filter(f=>/^image\//.test(f.type)||/\.(png|jpe?g|webp|svg)$/i.test(f.name)).map(async f=>{
+    const url=URL.createObjectURL(f);
+    try{const img=await urlImg(url);const old=FILES.findIndex(x=>x.name===f.name);const rec={name:f.name,img,url,kind:classify(f.name),file:f};
+      if(old>=0)FILES[old]=rec;else FILES.push(rec)}catch(e){say("เปิดรูป "+f.name+" ไม่ได้")}
+  });
+  await Promise.all(jobs);
+  if(!SET.bg||!FILES.some(f=>f.name===SET.bg)){const b=FILES.find(f=>f.kind==="bg");SET.bg=b?b.name:""}
+  if(!SET.camp||!FILES.some(f=>f.name===SET.camp)){const c=FILES.find(f=>f.kind==="camp");SET.camp=c?c.name:""}
+  syncImgUI();renderAll();
+}
+function prodFor(S){
+  if(OVR[S.aw]!==undefined)return FILES.find(f=>f.name===OVR[S.aw])||null;
+  const prods=FILES.filter(f=>f.kind==="prod");
+  let f=prods.find(x=>awOf(x.name)===S.aw);
+  if(!f&&S.sku)f=prods.find(x=>x.name.toLowerCase().includes(S.sku.toLowerCase()));
+  return f||null;
+}
+let STARTED=false; // Preview starts only after "Generate preview" in step 3, then stays live
+let CLEARED=false; // true after Reset Files: preview stays empty until new images or new Sheet data
+function removeFile(name){ // name=null removes all images
+  for(let i=FILES.length-1;i>=0;i--){const f=FILES[i];if(name!==null&&f.name!==name)continue;if(f.url)URL.revokeObjectURL(f.url);FILES.splice(i,1)}
+  Object.keys(OVR).forEach(k=>{if(name===null||OVR[k]===name)delete OVR[k]});
+  if(!FILES.some(f=>f.name===SET.bg)){const b=FILES.find(f=>f.kind==="bg");SET.bg=b?b.name:""}
+  if(!FILES.some(f=>f.name===SET.camp)){const c=FILES.find(f=>f.kind==="camp");SET.camp=c?c.name:""}
+  say(name===null?"ล้างรูปทั้งหมดแล้ว":"ลบ "+name+" แล้ว");
+  syncImgUI();renderAll();
+}
+function syncImgUI(){
+  const opt=(sel,cur)=>{sel.innerHTML="";sel.append(el("option",{value:"",textContent:"— เลือกรูป —"}));FILES.forEach(f=>sel.append(el("option",{value:f.name,textContent:f.name,selected:f.name===cur})))};
+  opt($("bgSel"),SET.bg);opt($("campSel"),SET.camp);
+  const used=new Set(ROWS.map(prodFor).filter(Boolean).map(f=>f.name));used.add(SET.bg);used.add(SET.camp);
+  $("imgList").innerHTML="";
+  const chip=f=>{
+    const rm=el("button",{type:"button",className:"rm",textContent:"×",title:"ลบรูปนี้"});rm.setAttribute("aria-label","ลบรูป "+f.name);rm.onclick=()=>removeFile(f.name);
+    return el("span",{className:"chip"+(used.has(f.name)?"":" u"),title:used.has(f.name)?"ใช้แล้ว":"ยังไม่ได้จับคู่กับ AW ใด"},el("span",{textContent:f.name}),rm);
+  };
+  const nat=(a,b)=>{const x=awOf(a.name),y=awOf(b.name);if(x!==y)return (x??1e9)-(y??1e9);return a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:"base"})};
+  [["bg","พื้นหลัง (BG)"],["camp","โลโก้แคมเปญ"],["prod","รูปสินค้า (AW)"]].forEach(([k,label])=>{
+    const list=FILES.filter(f=>f.kind===k).sort(nat);if(!list.length)return;
+    $("imgList").append(el("div",{className:"grp"},el("b",{textContent:`${label} · ${list.length} ไฟล์`}),...list.map(chip)));
+  });
+}
+$("bgSel").onchange=e=>{SET.bg=e.target.value;renderAll()};
+$("campSel").onchange=e=>{SET.camp=e.target.value;renderAll()};
+const drop=$("drop");
+drop.onclick=()=>$("imgFiles").click();
+drop.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("imgFiles").click()}};
+$("imgFiles").onchange=e=>{addFiles(e.target.files);e.target.value=""};
+["dragenter","dragover"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add("over")}));
+["dragleave","drop"].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove("over")}));
+drop.addEventListener("drop",e=>addFiles(e.dataTransfer.files));
+document.addEventListener("dragover",e=>e.preventDefault());
+document.addEventListener("drop",e=>{e.preventDefault();if(e.target!==drop&&e.dataTransfer.files.length)addFiles(e.dataTransfer.files)});
+
+/* ---------------- settings ---------------- */
+let pickT;$("awPick").addEventListener("input",e=>{SET.pick=e.target.value;clearTimeout(pickT);pickT=setTimeout(()=>{saveLocal();renderAll()},350)});
+/* HEX colour: picking a colour only marks it pending; ✓ ใช้สีนี้ re-renders (many AW = slow) */
+const gPend=on=>{$("gApply").classList.toggle("pend",on);$("gHint").hidden=!on};
+$("gBot").oninput=e=>{SET.gBot=e.target.value;$("gBotHex").value=SET.gBot;saveLocal();gPend(true)};
+$("gBotHex").oninput=e=>{let v=e.target.value.trim();if(!v.startsWith("#"))v="#"+v;if(/^#[0-9a-f]{6}$/i.test(v)){SET.gBot=v.toLowerCase();$("gBot").value=SET.gBot;saveLocal();gPend(true)}};
+$("gBotHex").onkeydown=e=>{if(e.key==="Enter")$("gApply").click()};
+$("gApply").onclick=()=>{gPend(false);renderAll()};
+/* Landscape brand logo: flip white<->black for every AW, re-render Landscape only */
+$("landFlip").onclick=()=>{SET.landFlip=!SET.landFlip;$("landFlip").setAttribute("aria-pressed",String(SET.landFlip));saveSoon();reRenderSize("landscape")};
+/* Product name colour: flip black<->white for every AW, re-render Feed / Square / Story only */
+$("pnFlip").onclick=()=>{SET.pnFlip=!SET.pnFlip;$("pnFlip").setAttribute("aria-pressed",String(SET.pnFlip));saveSoon();reRenderSize(["feed","square","story"])};
+function saveLocal(){saveSoon();try{localStorage.setItem("adsbatch",JSON.stringify({SET:{onlyDone:SET.onlyDone,showGrad:SET.showGrad,gBot:SET.gBot,pick:SET.pick},paste:$("paste").value}))}catch(e){}}
+
+/* ================= RENDER ENGINE =================
+   Each size is a layout config. Add a new key to SIZES (box geometry + draw function) to support more sizes. */
+let ctx=null,notes=[];
+const font=(w,s)=>`${w} ${s}px ${FONT}`;
+function W(t,w,s){ctx.font=font(w,s);ctx.textAlign="left";return ctx.measureText(t).width}
+function ink(t,w,s){ctx.font=font(w,s);ctx.textAlign="left";const m=ctx.measureText(t);return {l:m.actualBoundingBoxLeft,r:m.actualBoundingBoxRight,a:m.actualBoundingBoxAscent,d:m.actualBoundingBoxDescent,w:m.width}}
+function fit(t,w,start,step,ok){let s=start;while(s>step&&!ok(s))s=Math.round((s-step)*100)/100;return s}
+function text(t,w,s,x,y,color,align="left"){ctx.font=font(w,s);ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline="alphabetic";ctx.fillText(t,x,y)}
+function contain(img,b){const r=Math.min(b.w/img.width,b.h/img.height),w=img.width*r,h=img.height*r;ctx.drawImage(img,b.x+(b.w-w)/2,b.y+(b.h-h)/2,w,h)}
+function cover(img,W0,H0){const r=Math.max(W0/img.width,H0/img.height),w=img.width*r,h=img.height*r;ctx.drawImage(img,(W0-w)/2,(H0-h)/2,w,h)}
+function line(x1,x2,y,lw,c){ctx.strokeStyle=c;ctx.lineWidth=lw;ctx.beginPath();ctx.moveTo(x1,y);ctx.lineTo(x2,y);ctx.stroke()}
+const warn=t=>notes.push(t);
+
+/* ---- 1080x1350 (Guideline Ads set_Facebook.ai, 1 pt = 1 px) ---- */
+const BOX45={
+  camp:{x:50,y:50,w:150,h:110},brand:{x:296.4,y:50,w:486.2,h:109.9},model:{x:240.5,y:176.9,w:600,h:55},
+  prod:{x:50.6,y:241,w:980,h:700},ribbon:{x:346.9,y:958.6,w:386.3,h:64.8},tag:{x:40,y:1038.6,w:1000,h:190},date:{x:87.7,y:1289.9,w:550,h:33}
+};
+function tagSimple(label,n,dash,coupon){
+  const cw=33.3,gap=12.7,lab=label+" ";
+  const wl=W(lab,700,120),wn=W(n,700,182),wd=dash?W(".-",700,95):0;
+  const total=cw+gap+wl+wn+wd,x0=(1000-total)/2;
+  ctx.drawImage(coupon,x0,69.6,cw,71.4);
+  text(lab,700,120,x0+cw+gap,140.9,"#000000");
+  text(n,700,182,x0+cw+gap+wl,153.9,"#ff0000");
+  if(dash)text(".-",700,95,x0+cw+gap+wl+wn,153.9,"#ff0000");
+  return {x0,total};
+}
+function tag4(price,reg){
+  const cw=33.3,gap=16.8,wp=W("พิเศษ",700,97),regL="จากปกติ ",wr0=W(regL,400,39),wr1=W(reg,400,39),wr=wr0+wr1;
+  const L=Math.max(cw+gap+wp,wr),wn=W(price,700,182),wd=W(".-",700,95);
+  const total=L+27.4+wn+wd,x0=(1000-total)/2,R=x0+L;
+  ctx.drawImage(IMG.cbaht,R-wp-gap-cw,41.1,cw,71.4);
+  text("พิเศษ",700,97,R-wp,112.3,"#000000");
+  text(regL+reg,400,39,R-wr,158.1,"#000000");
+  line(R-wr1-2,R+3,143.5,4,"#ff0000");
+  text(price,700,182,R+27.4,158.1,"#ff0000");
+  text(".-",700,95,R+27.4+wn,158.1,"#ff0000");
+  return {x0,total};
+}
+function tag5(S,pct,code,cond){
+  ctx.drawImage(IMG.t5left,15,38,180,96);
+  ctx.drawImage(IMG.t5code,511,46,470,84);
+  if(S.limitOn)ctx.drawImage(IMG.t5limit,690,4,245,32);
+  const t=pct+"%",room=511.3-188.9-30,cx=(188.9+511.3)/2;
+  const ps=fit(t,800,145,1,s=>{const k=ink(t,800,s);return k.l+k.r<=room});
+  const i=ink(t,800,ps);text(t,800,ps,cx-(i.l+i.r)/2+i.l,129.8,"#ff0000");
+  const maxC=980.5-660.9-24;const cs=fit(code,800,52,0.5,s=>{const k=ink(code,800,s);return k.l+k.r<=maxC});
+  const k=ink(code,800,cs),cy=(46.1+129.7)/2;
+  text(code,800,cs,820.7-(k.l+k.r)/2+k.l,cy+(k.a-k.d)/2,"#000000");
+  if(!code)warn("Price Tag แบบ Code ยังไม่มีโค้ด");
+  const ds=fit(cond,500,25,0.5,s=>W(cond,500,s)<=980);
+  text(cond,500,ds,500,170.9,"#231f20","center");
+  return {x0:19.4,total:961};
+}
+/* Price Tag for Feed / Square / Story: same 1000x190 artwork, Square is drawn at k=0.8 (800x152) */
+function drawTag(S,box=BOX45.tag,k=1){
+  if(!S.layout)return;
+  ctx.save();ctx.translate(box.x,box.y);ctx.scale(k,k);
+  let g;const v=String(S["v"+S.layout]??"").trim();
+  if(!v)warn("Price Tag ยังไม่มีตัวเลข");
+  if(S.layout===1)g=tagSimple("ลดสูงสุด",v+"%",false,IMG.cpct);
+  else if(S.layout===2)g=tagSimple("ส่วนลด",v+"%",false,IMG.cpct);
+  else if(S.layout===3)g=tagSimple("เริ่มต้น",money(v),true,IMG.cbaht);
+  else if(S.layout===6)g=tagSimple("เพียง",money(v),true,IMG.cbaht);
+  else if(S.layout===4){g=tag4(money(v),money(S.reg4));if(!S.reg4)warn("Price Tag ราคาพิเศษ ยังไม่มีราคาปกติ")}
+  else g=tag5(S,v,String(S.code||""),String(S.cond||""));
+  ctx.restore();
+  if(!(g.x0>=0&&g.x0+g.total<=1000))warn(`Price Tag กว้าง ${(g.total*k).toFixed(0)} px เกินกล่อง ${(1000*k).toFixed(0)} px ให้ตัวเลขสั้นลง`);
+}
+function render45(S,R){
+  const B=BOX45;
+  ctx.fillStyle="#b5b5b5";ctx.fillRect(0,0,1080,1350);
+  if(R.bg)cover(R.bg,1080,1350);
+  if(SET.showGrad){const g=ctx.createLinearGradient(0,1000,0,1350);g.addColorStop(0,"#ffffff");g.addColorStop(1,S.gBot||SET.gBot);ctx.fillStyle=g;ctx.fillRect(0,990,1080,360)}
+  ctx.drawImage(IMG.shadow,0,0,1080,1350);
+  if(R.prod)contain(R.prod,B.prod);
+  if(R.camp)contain(R.camp,B.camp);
+  if(R.brand)contain(R.brand,B.brand);
+  ctx.drawImage(IMG.overlay,0,0,1080,1350);
+  ctx.drawImage(IMG.cal,47,1288,33,37);
+  const m=String(S.model||"");
+  const ms=fit(m,700,35,1,s=>{const k=ink(m,700,s);return k.l+k.r<=B.model.w&&k.a+k.d<=B.model.h});
+  text(m,700,ms,540.5,B.model.y+B.model.h/2+0.414*ms,PN(),"center");
+  if(S.badgeOn){
+    const bt=IMG["badge_"+S.badgeType]?S.badgeType:"price";
+    ctx.drawImage(IMG["badge_"+bt],50.1,839,200,204);
+    if(bt!=="price"){
+      const t=String(S.bPct??"").trim()+"%",cx=150.1;if(!S.bPct)warn("Badge ยังไม่มีตัวเลข %");
+      const ps=fit(t,700,75,1,s=>{const k=ink(t,700,s);return k.l+k.r<=170});
+      const k=ink(t,700,ps);text(t,700,ps,cx-(k.l+k.r)/2+k.l,983.7,"#ffb932");
+    } else {
+      const p=money(S.bPrice),r=money(S.bReg),cx=150.1;if(!S.bPrice)warn("Badge ยังไม่มีราคาพิเศษ");
+      const ps=fit(p,700,60,1,s=>W(p,700,s)+W(".-",700,21*s/60)<=180);const ds=21*ps/60;
+      const wp=W(p,700,ps),wd=W(".-",700,ds),x=cx-(wp+wd)/2;
+      text(p,700,ps,x,971.3,"#fcb733");text(".-",700,ds,x+wp,971.3,"#fcb733");
+      const rl="จากปกติ ",w0=W(rl,400,14),w1=W(r,400,14),rx=cx-(w0+w1)/2;
+      text(rl+r,400,14,rx,995.8,"#ffffff");line(rx+w0-1,rx+w0+w1+1,991,1.3,"#ff0000");
+    }
+  }
+  const c=String(S.camp||""),maxW=B.ribbon.w-64;
+  const cs=fit(c,800,42,0.5,s=>{const k=ink(c,800,s);return k.l+k.r<=maxW});
+  text(c,800,cs,540,991+0.319*cs,"#ffffff","center");
+  drawTag(S);
+  const d=String(S.date||"");
+  const dss=fit(d,600,25,0.5,s=>W(d,600,s)<=B.date.w);
+  text(d,600,dss,B.date.x,B.date.y+B.date.h/2+0.54*dss,"#000000");
+}
+/* ---- shared pieces for Square / Story / Landscape (Guideline Ads set_All.ai, artboards 09-46) ----
+   Template pieces are cropped from the Feed overlay (2x WebP) and placed per size, so all sizes share one artwork. */
+const PC={logo:[900,0,180,160],rib:[333,958,414,66],rem:[44,1254,238,36],ico:[700,1250,333,84]}; // feed px
+function piece(n,x,y,k){const p=PC[n];ctx.drawImage(IMG.overlay,p[0]*2,p[1]*2,p[2]*2,p[3]*2,x,y,p[2]*k,p[3]*k)}
+function shadowAt(cx,y,kx,ky){ctx.drawImage(IMG.shadow,0,2472,2160,112,cx-540*kx,y,1080*kx,56*ky)}
+const GSTOP=[0,.13,.33,.5,.65,.77,.87,.94,.99,1,1]; // white -> bottom color, measured from the .ai gradient
+function grad(S,x,y0,w,y1){
+  const c=(S.gBot||SET.gBot).replace("#",""),R=parseInt(c.slice(0,2),16),G=parseInt(c.slice(2,4),16),B=parseInt(c.slice(4,6),16);
+  const g=ctx.createLinearGradient(0,y0,0,y1);
+  GSTOP.forEach((f,i)=>g.addColorStop(i/10,`rgb(${Math.round(255+(R-255)*f)},${Math.round(255+(G-255)*f)},${Math.round(255+(B-255)*f)})`));
+  ctx.fillStyle=g;ctx.fillRect(x,y0,w,y1-y0);
+}
+/* Badge: same artwork as Feed (200x204); Landscape uses k=0.8 (160x163.2) */
+function drawBadge(S,x,y,k){
+  if(!S.badgeOn)return;
+  ctx.save();ctx.translate(x-50.1*k,y-839*k);ctx.scale(k,k);
+  const bt=IMG["badge_"+S.badgeType]?S.badgeType:"price";
+  ctx.drawImage(IMG["badge_"+bt],50.1,839,200,204);
+  const cx=150.1;
+  if(bt!=="price"){
+    const t=String(S.bPct??"").trim()+"%";if(!S.bPct)warn("Badge ยังไม่มีตัวเลข %");
+    const ps=fit(t,700,75,1,s=>{const q=ink(t,700,s);return q.l+q.r<=170});
+    const q=ink(t,700,ps);text(t,700,ps,cx-(q.l+q.r)/2+q.l,983.7,"#ffb932");
+  } else {
+    const p=money(S.bPrice),r=money(S.bReg);if(!S.bPrice)warn("Badge ยังไม่มีราคาพิเศษ");
+    const ps=fit(p,700,60,1,s=>W(p,700,s)+W(".-",700,21*s/60)<=180);const ds=21*ps/60;
+    const wp=W(p,700,ps),wd=W(".-",700,ds),x0=cx-(wp+wd)/2;
+    text(p,700,ps,x0,971.3,"#fcb733");text(".-",700,ds,x0+wp,971.3,"#fcb733");
+    const rl="จากปกติ ",w0=W(rl,400,14),w1=W(r,400,14),rx=cx-(w0+w1)/2;
+    text(rl+r,400,14,rx,995.8,"#ffffff");line(rx+w0-1,rx+w0+w1+1,991,1.3,"#ff0000");
+  }
+  ctx.restore();
+}
+const PN=()=>SET.pnFlip?"#ffffff":"#000000"; // Product name colour for Feed / Square / Story (Swap Product Name Color)
+function modelText(S,b,start,col=PN()){
+  const m=String(S.model||"");
+  const ms=fit(m,700,start,1,s=>{const q=ink(m,700,s);return q.l+q.r<=b.w&&q.a+q.d<=b.h});
+  text(m,700,ms,b.x+b.w/2,b.y+b.h/2+0.414*ms,col,"center");
+}
+function dateText(S,b,start,align){
+  const d=String(S.date||"");
+  const ds=fit(d,600,start,1,s=>W(d,600,s)<=b.w);
+  text(d,600,ds,align==="center"?b.x+b.w/2:b.x,b.y+b.h/2+0.54*ds,"#000000",align||"left");
+}
+function campText(S,cx,base,start,maxW){ // base = baseline at .319*size below the ribbon centre line
+  const c=String(S.camp||"");
+  const cs=fit(c,800,start,1,s=>{const q=ink(c,800,s);return q.l+q.r<=maxW});
+  text(c,800,cs,cx,base+0.319*cs,"#ffffff","center");
+}
+
+/* ---- Square 1040x1040 (artboards 09 / 12 / 13 / 14-19) ---- */
+const BOXSQ={
+  camp:{x:50,y:50,w:150,h:110},brand:{x:335,y:50,w:370,h:85},model:{x:276.9,y:142,w:486.2,h:44.6},
+  prod:{x:150.2,y:191.6,w:740,h:520},ribbon:{x:356.2,y:714.1,w:325.6,h:54.6},tag:{x:119,y:782.5,w:800,h:152},
+  date:{x:83.6,y:984.8,w:550,h:33},icons:{x:677.9,y:950.2,w:312.1,h:71},badge:{x:50.1,y:595.3,w:200,h:204}
+};
+function renderSQ(S,R){
+  const B=BOXSQ,kr=0.8429,ki=0.9642;
+  ctx.fillStyle="#b5b5b5";ctx.fillRect(0,0,1040,1040);
+  if(R.bg)cover(R.bg,1040,1040);
+  grad(S,0,741,1040,1040);
+  shadowAt(521,929,ki,ki);
+  /* no Product name: product box grows up to the campaign-logo base (y 160), bottom stays at 711.6 */
+  if(R.prod)contain(R.prod,String(S.model||"").trim()?B.prod:{x:150.2,y:160,w:740,h:551.6});
+  if(R.camp)contain(R.camp,B.camp);
+  if(R.brand)contain(R.brand,B.brand);
+  piece("logo",859.6,0,1);piece("rib",344.5,713.6,kr);piece("rem",40.2,952.4,ki);piece("ico",672.8,944.8,ki);
+  ctx.drawImage(IMG.cal,44.55,984.2,31.7,35.5);
+  modelText(S,B.model,35);
+  drawBadge(S,B.badge.x,B.badge.y,1);
+  campText(S,519,714.1+32.4*kr,35,B.ribbon.w-64*kr);
+  drawTag(S,B.tag,0.8);
+  dateText(S,B.date,25);
+}
+
+/* ---- Story 1080x1920 (artboards 10 / 27 / 28 / 29-34): Feed artwork, no 425 logo, top 267 px and bottom 337 px kept clear ---- */
+const BOXST={
+  camp:{x:50,y:266.9,w:150,h:110},brand:{x:296.4,y:266.9,w:486.2,h:109.9},model:{x:240.5,y:393.7,w:600,h:55},
+  prod:{x:50.6,y:477.3,w:980,h:700},ribbon:{x:346.9,y:1203.2,w:386.3,h:64.8},tag:{x:40,y:1293.1,w:1000,h:190},
+  date:{x:87.7,y:1547.5,w:550,h:33},icons:{x:705.3,y:1510.2,w:323.7,h:73.2},badge:{x:50.1,y:1101.3,w:200,h:204}
+};
+function renderST(S,R){
+  const B=BOXST;
+  ctx.fillStyle="#b5b5b5";ctx.fillRect(0,0,1080,1920);
+  if(R.bg)cover(R.bg,1080,1920);
+  grad(S,0,1236,1080,1920);
+  shadowAt(540,1484,1,1);
+  if(R.prod)contain(R.prod,B.prod);
+  if(R.camp)contain(R.camp,B.camp);
+  if(R.brand)contain(R.brand,B.brand);
+  piece("rib",333,1202.6,1);piece("rem",44,1512,1);piece("ico",700,1504.6,1);
+  ctx.drawImage(IMG.cal,47,1545.5,33,37);
+  modelText(S,B.model,35);
+  drawBadge(S,B.badge.x,B.badge.y,1);
+  campText(S,540,1203.2+32.4,42,B.ribbon.w-64);
+  drawTag(S,B.tag,1);
+  dateText(S,B.date,25);
+}
+
+/* ---- Landscape 1200x628 (artboards 25 / 35 / 36 / 46, tags 37-42, badges 43-45) ---- */
+const BOXL={
+  camp:{x:314.5,y:22.8,w:120,h:88},brand:{x:839.1,y:66.2,w:271.8,h:61.5},model:{x:807.8,y:137.1,w:335.5,h:30.8},
+  prod:{x:30.8,y:110.8,w:688.3,h:491.6},ribbon:{x:729.7,y:193.1,w:40.5,h:241.7},tag:{x:777.6,y:188.6,w:395.3,h:267.1},
+  date:{x:777,y:496.9,w:395.9,h:23.8},icons:{x:864.2,y:551.8,w:224,h:50.8},badge:{x:28.6,y:18.7,w:160,h:163.2},panel:{x:750,y:0,w:450,h:628}
+};
+/* Landscape Price Tag: word on top, number below, all centred on the 395.3 px box; shrink 1 pt at a time to fit */
+function tagL(S){
+  const T=BOXL.tag,cx=T.w/2,L=S.layout;if(!L)return;
+  const v=String(S["v"+L]??"").trim();if(!v)warn("Price Tag ยังไม่มีตัวเลข");
+  ctx.save();ctx.translate(T.x,T.y);
+  if(L===5&&!S.limitOn)ctx.translate(0,30); // Code-Nolimit: Landscape tag sits 30 px lower (Feed / Square / Story unchanged)
+  const head=(word,size,base,chip,cw,ch,cy,gap)=>{ // chip + word, centred together
+    const ws=fit(word,700,size,1,s=>cw+gap+W(word,700,s)<=T.w);const x=cx-(cw+gap+W(word,700,ws))/2;
+    ctx.drawImage(chip,x,cy,cw,ch);text(word,700,ws,x+cw+gap,base,"#000000");
+  };
+  const price=(n,size,base)=>{ // number + ".-", centred
+    const ps=fit(n,700,size,1,s=>W(n,700,s)+W(".-",700,s*65/151.8)<=T.w);const ds=ps*65/151.8;
+    const wn=W(n,700,ps),x=cx-(wn+W(".-",700,ds))/2;
+    text(n,700,ps,x,base,"#ff0000");text(".-",700,ds,x+wn,base,"#ff0000");
+  };
+  if(L===1||L===2){
+    head(L===1?"ลดสูงสุด":"ส่วนลด",66,75.3,IMG.cpct,22.7,48.7,26.7,8.7);
+    const t=v+"%",ps=fit(t,700,180,1,s=>{const q=ink(t,700,s);return q.l+q.r<=T.w});
+    text(t,700,ps,cx,240.4,"#ff0000","center");
+  } else if(L===3||L===6){
+    head(L===3?"เริ่มต้น":"เพียง",66,91.2,IMG.cbaht,22.7,48.7,42.5,8.6);
+    price(money(v),151.8,224.6);
+  } else if(L===4){
+    head("พิเศษ",71,79.3,IMG.cbaht,24.5,52.6,26.8,12.4);
+    price(money(v),151.8,208.2);
+    const reg=money(S.reg4);if(!S.reg4)warn("Price Tag ราคาพิเศษ ยังไม่มีราคาปกติ");
+    const rl="จากปกติ ",w0=W(rl,400,29),w1=W(reg,400,29),rx=cx-(w0+w1)/2;
+    text(rl+reg,400,29,rx,250.5,"#000000");line(rx+w0-1.5,rx+w0+w1+2.2,239.7,3,"#ff0000");
+  } else {
+    ctx.drawImage(IMG.t5left,11.8,31.9,180*0.775,96*0.775);
+    ctx.drawImage(IMG.t5code,15.5,123.1,364.8,65);
+    const t=v+"%",room=T.w-158,c5=158+room/2;
+    const ps=fit(t,800,112,1,s=>{const q=ink(t,800,s);return q.l+q.r<=room});
+    const q=ink(t,800,ps);text(t,800,ps,c5-(q.l+q.r)/2+q.l,103.1,"#ff0000");
+    const code=String(S.code||"");if(!code)warn("Price Tag แบบ Code ยังไม่มีโค้ด");
+    const cs=fit(code,800,40,1,s=>{const q=ink(code,800,s);return q.l+q.r<=229});
+    const k=ink(code,800,cs);text(code,800,cs,255.8-(k.l+k.r)/2+k.l,155.6+(k.a-k.d)/2,"#000000");
+    const cond=String(S.cond||""),ds=fit(cond,500,15,1,s=>W(cond,500,s)<=375);
+    text(cond,500,ds,cx,211.3,"#231f20","center");
+    if(S.limitOn){const a="คูปอง",b="มีจำนวนจำกัด",wa=W(a,700,25),x=cx-(wa+W(b,700,25))/2;text(a,700,25,x,245.7,"#000000");text(b,700,25,x+wa,245.7,"#ff0000")}
+  }
+  ctx.restore();
+}
+function renderL(S,R){
+  const B=BOXL,kr=0.6256;
+  ctx.fillStyle="#b5b5b5";ctx.fillRect(0,0,1200,628);
+  if(R.bg)cover(R.bg,1200,628);
+  grad(S,B.panel.x,0,B.panel.w,628);
+  shadowAt(968.5,173.7,0.5,kr);shadowAt(968.5,477.7,0.5,kr);
+  if(R.prod)contain(R.prod,B.prod);
+  if(R.camp)contain(R.camp,B.camp);
+  /* no Product name: brand box moves down 10 px (y 76.2) and may grow down to 40 px above the Price Tag box (188.6 - 40 = 148.6) */
+  if(R.brand)contain(R.brand,String(S.model||"").trim()?B.brand:{x:839.1,y:76.2,w:271.8,h:B.tag.y-40-76.2});
+  piece("logo",1099.6,0,0.558);piece("rem",901.2,515.4,kr);piece("ico",860.5,547.9,0.692);
+  ctx.save();ctx.translate(749.95,314);ctx.rotate(-Math.PI/2);ctx.drawImage(IMG.overlay,PC.rib[0]*2,PC.rib[1]*2,PC.rib[2]*2,PC.rib[3]*2,-207*kr,-33*kr,414*kr,66*kr);
+  const c=String(S.camp||""),cs=fit(c,800,26,1,s=>{const q=ink(c,800,s);return q.l+q.r<=B.ribbon.h-64*kr});
+  text(c,800,cs,0,0.319*cs,"#ffffff","center");ctx.restore();
+  ctx.drawImage(IMG.cal,965.4,469.8,33*kr,37*kr);
+  modelText(S,B.model,20,"#000000"); // Landscape keeps black
+  drawBadge(S,B.badge.x,B.badge.y,0.8);
+  tagL(S);
+  dateText(S,B.date,15,"center");
+}
+
+/* Size key -> canvas + renderer. `file` is the suffix in the file name; `box` feeds the colour-box check overlay */
+const SIZES={
+  feed:{w:1080,h:1350,label:"Feed 1080×1350",file:"feed",draw:render45,box:{...BOX45,icons:{x:705.3,y:1255.6,w:323.7,h:73.2},badge:{x:50.1,y:839,w:200,h:204}}},
+  square:{w:1040,h:1040,label:"Square 1040×1040",file:"square",draw:renderSQ,box:BOXSQ},
+  story:{w:1080,h:1920,label:"Story 1080×1920",file:"story",draw:renderST,box:BOXST},
+  landscape:{w:1200,h:628,label:"Landscape 1200×628",file:"landscape",draw:renderL,box:BOXL}
+};
+const SIZE_KEYS=Object.keys(SIZES);
+
+/* brand logos load on demand */
+const BRAND_JOB={};
+function needBrand(id,t){const k="brand_"+id+"_"+t;if(IMG[k])return Promise.resolve(IMG[k]);
+  return BRAND_JOB[k]??=urlImg(`logos/brand/${t==="w"?"white":"black"}/${id}.svg`).then(i=>IMG[k]=i).catch(()=>{delete BRAND_JOB[k];return null})}
+
+/* JPEG export settings: Quality Maximum (1.0) · 72 ppi · embedded ICC sRGB IEC61966-2.1 */
+const ICC_SRGB=Uint8Array.from(atob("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"),c=>c.charCodeAt(0));
+async function finishJpeg(blob){
+  const a=new Uint8Array(await blob.arrayBuffer());
+  if(a[0]!==0xFF||a[1]!==0xD8)return blob;
+  let p=2;const keep=[];
+  while(p+4<=a.length&&a[p]===0xFF){const m=a[p+1];if(m===0xDA||m===0xD9)break;
+    const len=(a[p+2]<<8)|a[p+3];
+    const icc=m===0xE2&&String.fromCharCode(...a.subarray(p+4,p+15))==="ICC_PROFILE";
+    if(m!==0xE0&&!icc)keep.push(a.subarray(p,p+2+len));p+=2+len}
+  const app0=new Uint8Array([0xFF,0xE0,0,16,0x4A,0x46,0x49,0x46,0,1,1,1,0,72,0,72,0,0]);
+  const n=2+14+ICC_SRGB.length,app2=new Uint8Array(2+n);
+  app2.set([0xFF,0xE2,n>>8,n&255]);app2.set([...("ICC_PROFILE")].map(c=>c.charCodeAt(0)),4);app2[15]=0;app2[16]=1;app2[17]=1;app2.set(ICC_SRGB,18);
+  return new Blob([a.subarray(0,2),app0,app2,...keep,a.subarray(p)],{type:"image/jpeg"});
+}
+async function renderOne(S,size){
+  const Z=SIZES[size];
+  const cv=document.createElement("canvas");cv.width=Z.w;cv.height=Z.h;ctx=cv.getContext("2d");
+  notes=[...S.notes];
+  const prod=prodFor(S);
+  const R={prod:prod&&prod.img,bg:(FILES.find(f=>f.name===SET.bg)||{}).img,camp:(FILES.find(f=>f.name===SET.camp)||{}).img,brand:S.brand?await needBrand(S.brand,size==="landscape"&&SET.landFlip?(S.tone==="w"?"b":"w"):S.tone):null};
+  ctx=cv.getContext("2d");ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
+  if(!R.prod)notes.push("ยังไม่มีรูปสินค้า");
+  if(S.brand&&!R.brand)notes.push("โหลดโลโก้แบรนด์ไม่สำเร็จ ลองกดรีเฟรช");
+  if(!S.done)notes.push(`สถานะ MKT: ${S.mktS||"-"}`);
+  Z.draw(S,R);
+  const blob=await finishJpeg(await new Promise(r=>cv.toBlob(r,"image/jpeg",1)));
+  return {blob,notes};
+}
+/* Folder: Campaign Name (every word capitalised) · File: aw-no_Logo brand_size.jpg (e.g. Double Day/aw01_tomtoc_feed.jpg) */
+const safe=t=>String(t||"").replace(/[\\/:*?"<>|\u0000-\u001f]+/g,"").replace(/\s+/g," ").trim();
+const titleCase=t=>String(t).replace(/(^|\s)(\S)/g,(m,a,b)=>a+b.toUpperCase());
+const campName=S=>titleCase(safe(S.campRaw))||"Campaign";
+const setName=S=>`aw${pad2(S.aw)}_${safe(S.brandRaw)||S.brand||"brand"}`;
+const fileName=(S,size)=>`${setName(S)}_${SIZES[size].file}.jpg`;
+
+/* ---------------- cards + batch render ---------------- */
+let gen=0,renderT,CARDS=[];
+/* Re-render one size only (used by the Landscape logo toggle) */
+async function reRenderSize(size){ // size: one key or an array of keys
+  if(!STARTED)return;
+  if(!$("prog").hidden){renderAll();return} // full render still running: restart it with the new setting
+  const sizes=[].concat(size),my=gen,list=CARDS.filter(c=>sizes.includes(c.size));if(!list.length)return;
+  const lab=sizes.map(k=>SIZES[k].label.split(" ")[0]).join(" · ");
+  for(let i=0;i<list.length;i++){
+    if(my!==gen)return;
+    const c=list[i];say(`กำลังอัปเดต ${lab} (${i+1}/${list.length})`);
+    const r=await renderOne(c.S,c.size);if(my!==gen)return;
+    const old=OUT[c.key];if(old)URL.revokeObjectURL(old.url);
+    const url=URL.createObjectURL(r.blob);OUT[c.key]={blob:r.blob,url,S:c.S,size:c.size};c.img.src=url;
+    c.w.innerHTML="";r.notes.forEach(t=>c.w.append(el("li",{textContent:t})));
+    await new Promise(r=>setTimeout(r,0));
+  }
+  say(`อัปเดต ${lab} แล้ว ${list.length} ไฟล์`);
+}
+function renderAll(){clearTimeout(renderT);renderT=setTimeout(doRenderAll,200)}
+async function doRenderAll(){
+  if(!A)return;
+  saveSoon();
+  const my=++gen;
+  syncImgUI();
+  const pick=parsePick(SET.pick);
+  const rows=pick?ROWS.filter(r=>pick.has(r.aw)):ROWS.filter(r=>!SET.onlyDone||r.done);
+  stepStatus(rows);DLG.length=0;
+  const missing=pick?[...pick].filter(n=>!ROWS.some(r=>r.aw===n)):[];
+  const box=$("cards");box.innerHTML="";CARDS=[];
+  Object.keys(OUT).forEach(k=>{URL.revokeObjectURL(OUT[k].url);delete OUT[k]});
+  if(CLEARED){box.append(el("div",{className:"empty",textContent:String(CLEARED)}));$("zipBtn").disabled=true;$("prog").hidden=true;return}
+  if(!ROWS.length){box.append(restoreBox());$("zipBtn").disabled=true;say("พร้อมใช้งาน");return}
+  if(pick&&!rows.length){box.append(el("div",{className:"empty",textContent:`ไม่พบ AW ${[...pick].join(", ")} ในข้อมูลที่วาง ลองวางข้อมูลจาก Sheet ใหม่`}));$("zipBtn").disabled=true;say("");return}
+  if(!rows.length){box.append(el("div",{className:"empty",textContent:`พบ ${ROWS.length} AW แต่ยังไม่มีแถวไหนที่ MKT Status เป็น Done พิมพ์เลข AW ในช่อง "เลือก AW ที่จะเรนเดอร์" เพื่อเรนเดอร์แถวที่ยังไม่ Done`}));$("zipBtn").disabled=true;say("");return}
+  if(!STARTED){box.append(el("div",{className:"empty",textContent:`พบ ${rows.length} AW · ตรวจขั้นที่ 1–3 แล้วกด ✓ Generate preview ในขั้นที่ 3 เพื่อเริ่ม Preview`}));$("zipBtn").disabled=true;$("prog").hidden=true;say("รอกด Generate preview");return}
+  /* One row per AW: Feed · Square · Story · Landscape side by side, all at the same height.
+     A size not asked for in the Sheet "Size" column leaves an empty slot so the columns stay aligned. */
+  const cards=[];
+  for(const S of rows){
+    const cur=prodFor(S);
+    const st=el("span",{className:"rowst"});
+    const dl=el("button",{className:"btn dlbtn dl",type:"button",textContent:"Download",title:`ดาวน์โหลดเฉพาะ AW${pad2(S.aw)} (ทุกไซซ์ของ AW นี้)`,disabled:true});
+    dl.onclick=()=>zipSave(Object.values(OUT).filter(o=>o.S.aw===S.aw),`${campName(S)}_${setName(S)}.zip`);
+    const head=el("div",{className:"awhead"},el("h3",{},el("b",{textContent:`AW${pad2(S.aw)}`}),el("span",{textContent:" "+(S.brandRaw||S.brand||"ไม่มี Logo brand")}),el("small",{textContent:S.model?" · "+S.model:""})),st,dl,
+      cur?"":el("p",{className:"hint2",textContent:"ยังไม่มีรูปสินค้า · ลากรูปมาวางที่แถวนี้ได้เลย"}));
+    const set=el("div",{className:"set"});
+    const sec=el("section",{className:"awrow"},head,set);box.append(sec);
+    dropRow(sec,S);
+    const row={S,st,n:0,warn:0,sec,dl};
+    for(const size of SIZE_KEYS){
+      const Z=SIZES[size];
+      if(!S.sizes.includes(size)){set.append(el("div",{className:"card skip",style:`--ar:${Z.w}/${Z.h}`},el("div",{className:"thumb"},el("span",{textContent:"ไม่ได้ขอไซซ์นี้"})),el("div",{className:"meta"},el("div",{className:"lab",textContent:Z.label}))));continue}
+      const key=S.aw+"|"+size;
+      const img=el("img",{alt:`AW${pad2(S.aw)} ${Z.label}`});
+      const th=el("button",{className:"thumb",type:"button",title:"ดูขนาดใหญ่"},img);
+      th.onclick=()=>showBig(key);DLG.push(key);
+      const w=el("ul",{className:"warn"});
+      const one=el("button",{className:"btn dlbtn dl1",type:"button",textContent:"Download",title:`ดาวน์โหลดเฉพาะ ${Z.label}`});
+      one.onclick=()=>{const o=OUT[key];if(o)saveFile(fileName(o.S,o.size),o.blob,key);else say("รูปนี้ยังเรนเดอร์ไม่เสร็จ")};
+      set.append(el("article",{className:"card",style:`--ar:${Z.w}/${Z.h}`},th,el("div",{className:"meta"},el("div",{className:"mrow"},el("div",{className:"lab",textContent:Z.label}),one),w)));
+      cards.push({S,size,key,img,w,row});row.n++;
+    }
+  }
+  CARDS=cards;
+  $("zipBtn").disabled=true;$("prog").hidden=false;$("prog").max=cards.length;$("prog").value=0;
+  let warnN=0;
+  for(let i=0;i<cards.length;i++){
+    if(my!==gen)return;
+    const c=cards[i];say(`กำลังเรนเดอร์ AW${pad2(c.S.aw)} ${SIZES[c.size].label} (${i+1}/${cards.length})`);
+    const r=await renderOne(c.S,c.size);if(my!==gen)return;
+    const url=URL.createObjectURL(r.blob);OUT[c.key]={blob:r.blob,url,S:c.S,size:c.size};c.img.src=url;
+    if(r.notes.length){warnN++;c.row.warn++;r.notes.forEach(t=>c.w.append(el("li",{textContent:t})))}
+    c.row.st.textContent=c.row.warn?`ควรตรวจ ${c.row.warn} ไฟล์`:"✓ พร้อมใช้";c.row.st.className="rowst"+(c.row.warn?" bad":"");
+    c.row.sec.classList.toggle("ok",!c.row.warn);if(--c.row.n===0)c.row.dl.disabled=false;
+    $("prog").value=i+1;
+    await new Promise(r=>setTimeout(r,0));
+  }
+  $("prog").hidden=true;$("zipBtn").disabled=false;
+  {const nr=new Set(cards.filter(c=>c.row.warn).map(c=>c.row)).size;$("onlyWarn").textContent=nr?`Needs review (${nr})`:"Needs review";$("onlyWarn").disabled=!nr}
+  say(`เรนเดอร์ครบ ${rows.length} AW · ${cards.length} ไฟล์${warnN?` · มี ${warnN} ไฟล์ที่ควรตรวจ (ดูข้อความสีส้มใต้รูป)`:""}${missing.length?` · ไม่พบ AW ${missing.join(", ")} ในข้อมูลที่วาง`:""}`);
+}
+
+/* ---------------- ZIP (store, no compression: JPEGs are already compressed) ---------------- */
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u){let c=0xffffffff;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return (c^0xffffffff)>>>0}
+async function makeZip(files){
+  const parts=[],central=[];let off=0;const enc=new TextEncoder();
+  const d=new Date(),dt=((d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1))&0xffff,dd=(((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate())&0xffff;
+  for(const f of files){
+    const data=new Uint8Array(await f.blob.arrayBuffer()),name=enc.encode(f.name),crc=crc32(data);
+    const h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);h.setUint16(10,dt,true);h.setUint16(12,dd,true);
+    h.setUint32(14,crc,true);h.setUint32(18,data.length,true);h.setUint32(22,data.length,true);h.setUint16(26,name.length,true);h.setUint16(28,0,true);
+    parts.push(h.buffer,name,data);
+    const c=new DataView(new ArrayBuffer(46));
+    c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(10,0,true);c.setUint16(12,dt,true);c.setUint16(14,dd,true);
+    c.setUint32(16,crc,true);c.setUint32(20,data.length,true);c.setUint32(24,data.length,true);c.setUint16(28,name.length,true);c.setUint32(42,off,true);
+    central.push(c.buffer,name);
+    off+=30+name.length+data.length;
+  }
+  const csize=central.reduce((s,p)=>s+(p.byteLength??p.length),0);
+  const e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,csize,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...central,e.buffer],{type:"application/zip"});
+}
+async function saveFile(name,blob,key){
+  const dl=window.claude&&await window.claude.use("downloads").catch(()=>null);
+  if(dl){
+    try{await dl.save({filename:name,data:blob});say("บันทึก "+name+" แล้ว")}
+    catch(e){const c=e&&e.code;if(c==="declined")say("ยกเลิกการบันทึกแล้ว");else if(c==="rate_limited")say("มีหน้าต่างบันทึกเปิดอยู่ รอสักครู่แล้วกดใหม่");else noDownload(key)}
+    return;
+  }
+  if(!window.claude){ // opened as a normal website (GitHub Pages): the browser saves the file directly
+    const a=el("a",{href:URL.createObjectURL(blob),download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);say("บันทึก "+name+" แล้ว");return;
+  }
+  noDownload(key);
+}
+/* Free accounts outside the owner's organization cannot use the download button: open the full-size image instead,
+   so the viewer can save it with the browser's own "Save image as" and type the file name shown under it */
+let NO_DL=false;
+function noDownload(key){
+  NO_DL=true;
+  const k=key&&OUT[key]?key:DLG.find(x=>OUT[x]);
+  if($("dlg").open&&dlgAt>=0&&OUT[DLG[dlgAt]])showBig(DLG[dlgAt]);else if(k)showBig(k);
+  say("บัญชีนี้ดาวน์โหลดผ่านปุ่มไม่ได้ · เปิดรูปขนาดเต็มให้แล้ว คลิกขวาที่รูป › Save image as แล้วตั้งชื่อตามช่องใต้รูป · ใช้ ← → ไปรูปถัดไป",true);
+}
+$("dlgCopy").onclick=()=>{const i=$("dlgName");(navigator.clipboard?navigator.clipboard.writeText(i.value):Promise.reject()).then(()=>say("คัดลอกชื่อไฟล์แล้ว: "+i.value)).catch(()=>{i.focus();i.select();say("เลือกชื่อไฟล์ให้แล้ว กด Ctrl+C (Mac: ⌘+C) เพื่อคัดลอก")})};
+$("dlgName").onfocus=e=>e.target.select();
+async function zipSave(outs,zipName){
+  const list=outs.sort((a,b)=>a.S.aw-b.S.aw||SIZE_KEYS.indexOf(a.size)-SIZE_KEYS.indexOf(b.size))
+    .map(o=>({name:`${campName(o.S)}/${fileName(o.S,o.size)}`,blob:o.blob}));
+  if(!list.length)return;
+  say("กำลังรวมไฟล์ ZIP…");
+  await saveFile(zipName,await makeZip(list),outs[0].S.aw+"|"+outs[0].size);
+}
+$("zipBtn").onclick=()=>{const o=Object.values(OUT);if(o.length)zipSave(o,`${campName(o[0].S)}.zip`)};
+
+/* ---------------- UX helpers ---------------- */
+/* Step status: ✓ when the step is complete, otherwise what is missing */
+function stepStatus(rows){
+  const s1=$("st1"),s2=$("st2");
+  if(!ROWS.length){s1.textContent="รอข้อมูล";s1.className="stat"}
+  else{s1.textContent=`✓ ${rows.length} AW`;s1.className="stat"+(rows.length?" ok":"")}
+  const need=rows.length,have=rows.filter(r=>prodFor(r)).length;
+  if(!need){s2.textContent=FILES.length?`${FILES.length} รูป`:"รอรูป";s2.className="stat"}
+  else{s2.textContent=have===need?`✓ รูปครบ ${have}/${need}`:`รูปสินค้า ${have}/${need}`;s2.className="stat"+(have===need?" ok":"")}
+}
+/* Help dialog (rules) */
+$("goBtn").onclick=()=>{STARTED=true;CLEARED=false;$("st3").textContent="✓";$("st3").className="stat ok";$("goBtn").textContent="↻ Generate again";clearTimeout(renderT);doRenderAll()};
+$("helpBtn").onclick=()=>$("help").showModal();$("helpClose").onclick=()=>$("help").close();
+["help","ask"].forEach(id=>$(id).addEventListener("click",e=>{if(e.target===$(id))$(id).close()}));
+/* Show only rows that need checking */
+$("onlyWarn").onclick=e=>{const on=e.currentTarget.getAttribute("aria-pressed")!=="true";e.currentTarget.setAttribute("aria-pressed",on);document.body.classList.toggle("onlywarn",on)};
+/* Large view: ← → move through every rendered image in preview order */
+const DLG=[];let dlgAt=-1;
+function showBig(key){
+  const o=OUT[key];if(!o)return;dlgAt=DLG.indexOf(key);
+  const nm=fileName(o.S,o.size);$("dlgImg").src=o.url;$("dlgImg").alt=nm;$("dlgCap").textContent=`${nm}  (${dlgAt+1}/${DLG.length})`;
+  $("dlgName").value=nm;$("dlgTip").hidden=!NO_DL;
+  $("dlgSave").onclick=()=>saveFile(nm,o.blob,key);if(!$("dlg").open)$("dlg").showModal();
+}
+const stepBig=d=>{if(!DLG.length)return;let i=dlgAt;for(let n=0;n<DLG.length;n++){i=(i+d+DLG.length)%DLG.length;if(OUT[DLG[i]])return showBig(DLG[i])}};
+$("dlgPrev").onclick=()=>stepBig(-1);$("dlgNext").onclick=()=>stepBig(1);
+$("dlg").addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){e.preventDefault();stepBig(-1)}if(e.key==="ArrowRight"){e.preventDefault();stepBig(1)}});
+/* Drop a product image straight onto an AW row: it becomes that AW's product image */
+function dropRow(sec,S){
+  sec.addEventListener("dragover",e=>{e.preventDefault();e.stopPropagation();sec.classList.add("over")});
+  sec.addEventListener("dragleave",e=>{if(!sec.contains(e.relatedTarget))sec.classList.remove("over")});
+  sec.addEventListener("drop",async e=>{
+    e.preventDefault();e.stopPropagation();sec.classList.remove("over");
+    const f=[...e.dataTransfer.files].find(f=>/^image\//.test(f.type)||/\.(png|jpe?g|webp|svg)$/i.test(f.name));if(!f)return;
+    const url=URL.createObjectURL(f);
+    try{const img=await urlImg(url);const old=FILES.findIndex(x=>x.name===f.name);const rec={name:f.name,img,url,kind:"prod",file:f};
+      if(old>=0)FILES[old]=rec;else FILES.push(rec);OVR[S.aw]=f.name;CLEARED=false;say(`ใช้ ${f.name} เป็นรูปสินค้า AW${pad2(S.aw)} แล้ว`);renderAll()}
+    catch(err){say("เปิดรูป "+f.name+" ไม่ได้",true)}
+  });
+}
+$("dlgClose").onclick=()=>$("dlg").close();
+$("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))$("dlg").close()});
+
+/* sample: AW1-4 from the guideline sheet, with sample product/campaign images */
+const loadSample=async()=>{ // old sample-data loader, no longer on a button
+  const S=[["","1","","Done","Done","Brand day","tomtoc","Terra-T34","฿ ราคาพิเศษ","","2,500","5,000","% ลดสูงสุด","50","","","","","ตั้งแต่วันที่ 7 - 10 ธ.ค. 2569 นี้เท่านั้น","Black"],
+           ["","2","","Done","Done","Brand day","tomtoc","iFace BeBling2","% ลดสูงสุด","50","","","฿ เริ่มต้น","","1200","","","","ตั้งแต่วันที่ 7 - 10 ธ.ค. 2569 นี้เท่านั้น","Black"],
+           ["","3","","Done","Done","Brand day","tomtoc","Tomtoc Essence-A34","% ส่วนลด","50","","","฿ ราคาพิเศษ","","2500","5000","","","ตั้งแต่วันที่ 7 - 10 ธ.ค. 2569 นี้เท่านั้น","Black"],
+           ["","4","","Done","Done","Brand day","tomtoc","NEO Nomad Sling Bag N1L","ไม่ใช้","","","","Code-Limit","50","","","425DIS50","ซื้อขั้นต่ำ 1,500.- ลดสูงสุด 400.- *เฉพาะสินค้าที่ร่วมรายการ","ตั้งแต่วันที่ 7 - 10 ธ.ค. 2569 นี้เท่านั้น","Black"]];
+  S.unshift(["MKT","AW No.","SKU","MKT Status","GP Status","Campaign Name","Logo Brand","Product Name","Badge","","","","Layout Price Tag","","","","Code","เงื่อนไข","Date","Logo Color"],
+            ["","","","","","","","","ตัวเลือก","ตัวเลข %","ราคาพิเศษ","ราคาปกติ","ตัวเลือก","ตัวเลข %","ราคาพิเศษ","ราคาปกติ","","","",""]);
+  $("paste").value=S.map(r=>r.join("\t")).join("\n");
+  if(!FILES.some(f=>f.name==="AW01_sample.webp")){FILES.push({name:"AW01_sample.webp",img:IMG.sProd,kind:"prod"});FILES.push({name:"Logo_campaign_sample.webp",img:IMG.sCamp,kind:"camp"});if(!SET.camp)SET.camp="Logo_campaign_sample.webp"}
+  setData(S,"ตัวอย่าง");
+};
+
+/* ---------------- Restore Files: autosave of the last job ----------------
+   Saved in this browser only (IndexedDB), one slot, overwritten on every change.
+   An empty job is never saved, so the previous job stays restorable until new data or images are added. */
+let LAST_GRID=null,LAST_LABEL="",FRESH=true,PENDING=null,saveT,SAVED=new Map();
+let dbP=null;
+const IDB=()=>dbP??=new Promise((ok,no)=>{try{const r=indexedDB.open("adsbatch_last",1);
+  r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore("meta");d.createObjectStore("files")};
+  r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}}).catch(()=>null);
+const reqP=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const txDone=t=>new Promise((ok,no)=>{t.oncomplete=ok;t.onerror=t.onabort=()=>no(t.error)});
+function saveSoon(){clearTimeout(saveT);saveT=setTimeout(saveNow,700)}
+async function saveNow(){
+  const files=FILES.filter(f=>f.file);
+  if(!LAST_GRID&&!files.length)return; // nothing in this job yet: keep the previous save
+  if(PENDING){PENDING=null;updateRestoreBox()} // new work replaces the old save
+  const db=await IDB();if(!db)return;
+  try{
+    const t=db.transaction(["meta","files"],"readwrite"),fs=t.objectStore("files");
+    if(FRESH){fs.clear();SAVED=new Map();FRESH=false}
+    files.forEach(f=>{if(SAVED.get(f.name)!==f.file){fs.put({name:f.name,kind:f.kind,blob:f.file},f.name);SAVED.set(f.name,f.file)}});
+    [...SAVED.keys()].forEach(n=>{if(!files.some(f=>f.name===n)){fs.delete(n);SAVED.delete(n)}});
+    t.objectStore("meta").put({t:Date.now(),grid:LAST_GRID,label:LAST_LABEL,src:SRC,paste:$("paste").value,url:$("sheetUrl").value,
+      set:{gBot:SET.gBot,pick:SET.pick,bg:SET.bg,camp:SET.camp,landFlip:!!SET.landFlip,pnFlip:!!SET.pnFlip},
+      ovr:{...OVR},started:STARTED,aws:ROWS.length,nfiles:files.length},"last");
+    await txDone(t);
+  }catch(e){SAVED=new Map();FRESH=true} // next save rewrites everything
+}
+const when=t=>new Date(t).toLocaleString("th-TH",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+/* Empty state of the Preview: the Restore Files button sits here, in place of the old "ใส่ข้อมูล…" text */
+function restoreBox(){
+  const m=PENDING,b=el("button",{className:"btn rold",type:"button",id:"restoreBtn",disabled:!m,onclick:doRestore});
+  b.append("Restore Files ",el("small",{textContent:"กู้คืนงานล่าสุด"}));
+  return el("div",{className:"empty restore",id:"restoreBox"},
+    el("b",{textContent:m?"มีงานล่าสุดที่บันทึกไว้":"ยังไม่มีงานที่บันทึกไว้ในเบราว์เซอร์นี้"}),
+    el("span",{className:"rinfo",textContent:m?`บันทึกเมื่อ ${when(m.t)} · ${m.aws} AW · ${m.nfiles} รูป · เก็บไว้ในเบราว์เซอร์นี้เท่านั้น`:"ระบบจะบันทึกงานให้อัตโนมัติเมื่อเริ่มใส่ข้อมูล"}),
+    b,el("span",{className:"rhint",textContent:"หรือใส่ข้อมูลจาก Google Sheet ในขั้นที่ 1 เพื่อเริ่มงานใหม่"}));
+}
+function updateRestoreBox(){const o=$("restoreBox");if(o)o.replaceWith(restoreBox())}
+async function checkSaved(){
+  const db=await IDB();if(!db)return;
+  try{const m=await reqP(db.transaction("meta").objectStore("meta").get("last"));if(m&&!ROWS.length){PENDING=m;updateRestoreBox()}}catch(e){}
+}
+async function doRestore(){
+  const m=PENDING;if(!m)return;
+  $("restoreBtn").disabled=true;say("กำลังกู้คืนงานล่าสุด…");
+  const db=await IDB();let recs=[];
+  try{recs=await reqP(db.transaction("files").objectStore("files").getAll())}catch(e){}
+  gen++;clearTimeout(renderT);
+  FILES.forEach(f=>{if(f.url)URL.revokeObjectURL(f.url)});FILES.length=0;Object.keys(OVR).forEach(k=>delete OVR[k]);
+  SAVED=new Map();let bad=0;
+  for(const r of recs){try{const url=URL.createObjectURL(r.blob);const img=await urlImg(url);FILES.push({name:r.name,img,url,kind:r.kind,file:r.blob});SAVED.set(r.name,r.blob)}catch(e){bad++}}
+  FRESH=false;PENDING=null;
+  Object.assign(OVR,m.ovr||{});Object.assign(SET,m.set||{});
+  SRC=m.src||"";$("paste").value=m.paste||"";$("sheetUrl").value=m.url||"";
+  $("srcTabs").querySelector(`[data-v="${SRC==="link"||SRC==="csv"?SRC:"paste"}"]`).click();
+  $("awPick").value=SET.pick||"";$("gBot").value=$("gBotHex").value=SET.gBot;
+  $("landFlip").setAttribute("aria-pressed",String(!!SET.landFlip));$("pnFlip").setAttribute("aria-pressed",String(!!SET.pnFlip));
+  CLEARED=false;STARTED=false;
+  if(m.grid){setData(m.grid,`งานล่าสุด (${m.label||"ข้อมูลเดิม"} · บันทึก ${when(m.t)})`);if(m.started)$("goBtn").onclick()}
+  else{LAST_GRID=null;syncImgUI();renderAll()}
+  if(!m.started||!m.grid)say(`กู้คืนงานล่าสุดแล้ว · ${m.aws} AW · ${FILES.length} รูป`+(bad?` · เปิดรูปไม่ได้ ${bad} ไฟล์`:""));
+}
+
+/* ---------------- Export to Google Drive: send all artwork to Google Drive (viewer's own Google connection) ----------------
+   Free accounts cannot use the download button (claude.ai limits downloads to the owner's organization).
+   This sends the same JPEG files into a Drive folder instead: <parent folder>/<Campaign Name>/aw01_brand_feed.jpg … */
+const DRV="Google Drive";
+const drvLog=(t,err)=>{const p=el("div",{textContent:t});if(err)p.style.color="#e5484d";$("drvLog").append(p);$("drvLog").scrollTop=1e9};
+const drvParse=p=>{if(typeof p==="string"){try{return JSON.parse(p)}catch(e){return p}}return p};
+function drvFindId(p){p=drvParse(p);if(!p||typeof p!=="object")return null;if(typeof p.id==="string")return p.id;
+  for(const v of Object.values(p)){const r=Array.isArray(v)?v.map(drvFindId).find(Boolean):drvFindId(v);if(r)return r}return null}
+function drvFiles(p){p=drvParse(p);if(!p||typeof p!=="object")return[];if(Array.isArray(p.files))return p.files;
+  for(const v of Object.values(p)){if(v&&typeof v==="object"){const r=drvFiles(v);if(r.length)return r}}return[]}
+const drvParent=u=>{u=String(u||"").trim();if(!u)return"root";const m=u.match(/\/folders\/([\w-]+)/)||u.match(/[?&]id=([\w-]+)/);return m?m[1]:(/^[\w-]{10,}$/.test(u)?u:null)};
+const drvQ=s=>String(s).replace(/\\/g,"\\\\").replace(/'/g,"\\'");
+const b64=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]);r.onerror=()=>no(r.error);r.readAsDataURL(blob)});
+const drvErr=e=>{const c=e&&e.code;return c==="server_not_connected"?"บัญชีนี้ยังไม่ได้เชื่อม Google Drive กับ Claude (ตั้งค่าได้ที่ claude.ai › Settings › Connectors)":
+  c==="not_granted"||c==="declined"?"ไม่ได้รับอนุญาตให้ใช้ Google Drive":c==="unavailable"?"หน้านี้ใช้ Google Drive ไม่ได้ในบัญชีนี้":
+  `ไม่สำเร็จ (${c||"error"}${e&&e.message?": "+e.message:""})`};
+$("drvBtn").onclick=()=>{
+  if(!Object.keys(OUT).length){say("ยังไม่มีรูป · กด Generate preview ก่อน",true);return}
+  try{$("drvUrl").value=localStorage.getItem("adsbatch_drive")||""}catch(e){}
+  $("drvLog").textContent="";$("drvGo").disabled=false;$("drv").showModal();
+};
+$("drvClose").onclick=()=>$("drv").close();
+$("drvGo").onclick=async()=>{
+  const pid=drvParent($("drvUrl").value);
+  if(!pid){drvLog("ลิงก์โฟลเดอร์ไม่ถูกต้อง ต้องเป็นลิงก์ drive.google.com/drive/folders/…",true);return}
+  try{localStorage.setItem("adsbatch_drive",$("drvUrl").value.trim())}catch(e){}
+  $("drvGo").disabled=true;$("drvLog").textContent="";
+  const mcp=window.claude&&await window.claude.use("mcp").catch(()=>null);
+  if(!mcp){drvLog(drvErr({code:"unavailable"}),true);$("drvGo").disabled=false;return}
+  const outs=Object.values(OUT).sort((a,b)=>a.S.aw-b.S.aw||SIZE_KEYS.indexOf(a.size)-SIZE_KEYS.indexOf(b.size));
+  const groups={};outs.forEach(o=>(groups[campName(o.S)]??=[]).push(o));
+  let ok=0,bad=0;const links=[];
+  for(const [camp,list] of Object.entries(groups)){
+    let fid=null;
+    try{
+      drvLog(`หาโฟลเดอร์ "${camp}"…`);
+      const r=await mcp.callTool(DRV,"search_files",{query:`title = '${drvQ(camp)}' and mimeType = 'application/vnd.google-apps.folder' and parentId = '${pid}' and trashed = false`,excludeContentSnippets:true,pageSize:5},{cache:false});
+      fid=(drvFiles(r.payload)[0]||{}).id||null;
+      if(!fid){const c=await mcp.callTool(DRV,"create_file",{title:camp,contentMimeType:"application/vnd.google-apps.folder",parentId:pid});fid=drvFindId(c.payload);drvLog(`สร้างโฟลเดอร์ "${camp}" แล้ว`)}
+      else drvLog(`ใช้โฟลเดอร์ "${camp}" ที่มีอยู่แล้ว`);
+      if(!fid)throw {code:"shape",message:"อ่าน id โฟลเดอร์ไม่ได้"};
+      links.push([camp,fid]);
+    }catch(e){drvLog(`โฟลเดอร์ "${camp}": ${drvErr(e)}`,true);bad+=list.length;continue}
+    for(const o of list){
+      const nm=fileName(o.S,o.size);
+      try{
+        await mcp.callTool(DRV,"create_file",{title:nm,parentId:fid,base64Content:await b64(o.blob),contentMimeType:"image/jpeg",disableConversionToGoogleType:true});
+        ok++;drvLog(`✓ ${camp}/${nm}`);
+      }catch(e){bad++;drvLog(`✗ ${nm}: ${drvErr(e)}`,true);if(e&&(e.code==="server_not_connected"||e.code==="not_granted"||e.code==="declined"))break}
+    }
+  }
+  drvLog(`เสร็จแล้ว · อัปโหลด ${ok} ไฟล์`+(bad?` · ไม่สำเร็จ ${bad} ไฟล์`:""),!!bad);
+  links.forEach(([c,id])=>{const a=el("a",{href:"https://drive.google.com/drive/folders/"+encodeURIComponent(id),target:"_blank",rel:"noopener",textContent:`เปิดโฟลเดอร์ ${c} ใน Drive ↗`});const d=el("div");d.append(a);$("drvLog").append(d)});
+  say(`ส่งเข้า Google Drive ${ok} ไฟล์`+(bad?` · ไม่สำเร็จ ${bad}`:""),!!bad);
+  $("drvGo").disabled=false;
+};
+
+/* ---------------- boot ---------------- */
+(async function(){
+  try{const [a,m]=await Promise.all([fetch("assets.json").then(r=>r.json()),fetch("manifest.json").then(r=>r.json())]);A=a;A.brands=m.brands.map(b=>({id:b.id,name:b.name}))}
+  catch(e){say("โหลดชิ้นงาน (assets.json / manifest.json) ไม่สำเร็จ ลองรีเฟรชหน้า");return}
+  const FW={400:"Regular",500:"Medium",600:"SemiBold",700:"Bold",800:"ExtraBold"};
+  await Promise.all(Object.entries(FW).map(([w,n])=>new FontFace("FC Iconic",`url(fonts/FCIconic-${n}.otf)`,{weight:w}).load().then(f=>document.fonts.add(f)).catch(()=>{})));
+  const jobs=Object.entries(A.svg).map(([k,s])=>(s.startsWith("data:")?urlImg(s):svgImg(s)).then(i=>IMG[k]=i));
+  jobs.push(urlImg(A.img.sample_product).then(i=>IMG.sProd=i),urlImg(A.img.sample_campaign).then(i=>IMG.sCamp=i));
+  await Promise.allSettled(jobs);
+  SET.onlyDone=true;SET.showGrad=true; // fixed since the step 3 checkboxes were removed
+  $("awPick").value=SET.pick||"";$("gBot").value=$("gBotHex").value=SET.gBot;
+  syncImgUI();
+  if(!window.claude){$("drvBtn").hidden=true;const lk=$("srcTabs").querySelector('[data-v="link"]');if(lk)lk.hidden=true} // website: no claude.ai connectors
+  doRenderAll();checkSaved();
+})();
+</script>
+
+</body></html>
