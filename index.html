@@ -125,17 +125,17 @@ body.onlywarn .awrow.ok{display:none}
 </style>
 
 <div class="wrap">
-<header><h1>Ads Set Batch <span class="ver" title="เวอร์ชันของเครื่องมือ · ถ้าไม่ตรงกับที่ประกาศในทีม ให้กด Ctrl+Shift+R (Mac: ⌘+Shift+R)">v2026.12.08f</span></h1><button class="btn ghost help-btn" id="helpBtn" type="button" aria-haspopup="dialog">? วิธีใช้</button><span class="spec">เรนเดอร์ Ads 4 ไซซ์ (Feed · Square · Story · Landscape) ทีละหลาย AW จาก Google Sheet · ทำงานในเบราว์เซอร์ทั้งหมด</span></header>
+<header><h1>Ads Set Batch <span class="ver" title="เวอร์ชันของเครื่องมือ · ถ้าไม่ตรงกับที่ประกาศในทีม ให้กด Ctrl+Shift+R (Mac: ⌘+Shift+R)">v2026.12.10</span></h1><button class="btn ghost help-btn" id="helpBtn" type="button" aria-haspopup="dialog">? วิธีใช้</button><span class="spec">เรนเดอร์ Ads 4 ไซซ์ (Feed · Square · Story · Landscape) ทีละหลาย AW จาก Google Sheet · ทำงานในเบราว์เซอร์ทั้งหมด</span></header>
 <dialog id="help" class="help" aria-labelledby="helpT"><h2 id="helpT">วิธีใช้ Ads Set Batch</h2>
 <ol>
-<li><b>หน้าเว็บอ่านคอลัมน์จากชื่อหัวตาราง ไม่ใช่ตัวอักษร A-Z</b> สลับหรือย้ายคอลัมน์ใน Sheet ได้ แต่ห้ามเปลี่ยนชื่อหัวตารางเหล่านี้: AW No., MKT Status, Campaign Name, Logo Brand, Product Name, Layout Price Tag, Badge, Date, Logo Color และหัวย่อยใต้ Price Tag / Badge: ตัวเลือก, ตัวเลข %, ราคาพิเศษ, ราคาปกติ, Code, เงื่อนไข</li>
+<li><b>หน้าเว็บอ่านคอลัมน์จากชื่อหัวตาราง ไม่ใช่ตัวอักษร A-Z</b> สลับหรือย้ายคอลัมน์ใน Sheet ได้ แต่ห้ามเปลี่ยนชื่อหัวตารางเหล่านี้: AW No., Graphic, MKT Status, Campaign Name, Logo Brand, Product Name, Layout Price Tag, Badge, Date, Logo Color และหัวย่อยใต้ Price Tag / Badge: ตัวเลือก, ตัวเลข %, ราคาพิเศษ, ราคาปกติ, Code, เงื่อนไข</li>
 <li><b>คัดลอกรวมหัวตารางเสมอ</b> (คลิกมุมซ้ายบนของ Sheet เพื่อเลือกทั้งชีต) ถ้าไม่มีหัวตาราง หน้าเว็บจะเดาลำดับคอลัมน์และขึ้นข้อความสีส้มเตือน</li>
 <li>ถ้าใต้ช่องข้อมูลขึ้น <b>"ไม่พบคอลัมน์: …"</b> ให้ตรวจชื่อหัวตารางใน Sheet ว่าสะกดตรงกับข้อ 1</li>
 <li>ตั้งชื่อไฟล์รูป: สินค้า <code>aw-1</code> · พื้นหลัง <code>bg-payday</code> · โลโก้แคมเปญ <code>logo-payday</code></li>
 <li><b>1 AW = 1 ชุด 4 ไซซ์</b> ใช้ข้อมูล รูปสินค้า พื้นหลัง และโลโก้แคมเปญชุดเดียวกัน · คอลัมน์ <b>Size</b> = <code>All-Size</code> (หรือเว้นว่าง) ออกครบ 4 ไซซ์ ถ้าใส่ชื่อไซซ์ เช่น <code>Feed</code> หรือ <code>Story, Square</code> จะออกเฉพาะไซซ์นั้น</li>
 <li><b>Export all</b> ได้ ZIP แยกโฟลเดอร์ตามแคมเปญ แล้วแยกโฟลเดอร์ย่อยตาม AW: <code>Double Day/aw01/</code> (ชื่อแคมเปญขึ้นต้นตัวพิมพ์ใหญ่ทุกคำ) ข้างในมี <code>aw01_tomtoc_feed.jpg</code> <code>…_square.jpg</code> <code>…_story.jpg</code> <code>…_landscape.jpg</code> · <b>Download Set</b> ได้ ZIP ที่มีโฟลเดอร์ <code>aw01/</code> โฟลเดอร์เดียว (ไม่มีโฟลเดอร์แคมเปญ)</li>
 <li><b>Restore Files</b> ระบบบันทึกงานล่าสุดไว้ในเบราว์เซอร์นี้ให้อัตโนมัติ (ข้อมูล Sheet รูป และการตั้งค่า) เปิดหน้าใหม่แล้วกดปุ่ม Restore Files ในกรอบ Preview เพื่อทำต่อ · เก็บได้ 1 งานล่าสุด · ถ้าไม่กู้คืนแต่ใส่ข้อมูลงานใหม่ งานเดิมจะถูกแทนที่ · อยากเริ่มงานใหม่ให้รีเฟรชหน้า · เปิดจากเครื่องหรือเบราว์เซอร์อื่นจะไม่มีงานนี้</li>
-<li>ถ้าไม่ได้พิมพ์เลข AW จะเรนเดอร์เฉพาะแถวที่ MKT และ GP เป็น Done</li>
+<li>ขั้นที่ 1 เลือกชื่อกราฟิกของตัวเอง ระบบจะเรนเดอร์ทุก AW ที่คอลัมน์ <b>Graphic</b> ใน Sheet เป็นชื่อนั้น (รวมแถวที่ MKT ยังไม่ Done ซึ่งจะขึ้นเตือนสีส้ม) · เลือก <b>ทุกคน</b> = ทุกแถวที่ MKT Status เป็น Done</li>
 <li>แก้ Sheet แล้วกด <b>↻ Reload sheet</b> (ถ้าใช้วิธีวาง ต้องคัดลอกมาวางใหม่ก่อน)</li>
 <li>รูปสินค้าตั้งชื่อไม่ตรง ลากรูปไปวางที่แถว AW นั้นได้เลย</li>
 <li>กดรูปเพื่อดูขนาดใหญ่ ใช้ปุ่ม ← → หรือลูกศรบนคีย์บอร์ดเลื่อนดูรูปถัดไป · ปุ่ม <b>Download Set</b> ที่หัวแถวโหลดเฉพาะ AW นั้น · ปุ่ม <b>Download</b> ใต้รูปโหลดทีละรูป · ปุ่ม <b>Export all</b> ด้านบนโหลดทุก AW</li>
@@ -162,7 +162,7 @@ body.onlywarn .awrow.ok{display:none}
 <div class="row"><div class="f"><input type="text" id="sheetUrl" aria-label="ลิงก์ Google Sheet" placeholder="https://docs.google.com/spreadsheets/d/…"></div><button class="btn soft" type="button" id="loadLink" title="โหลดข้อมูลจากลิงก์ Sheet">Load</button></div>
 </div>
 <p class="hint" id="dataInfo"></p>
-<div class="f"><label for="awPick"><b style="color:var(--fg)">เลือก AW ที่จะเรนเดอร์</b></label><input type="text" id="awPick" placeholder="เช่น 1, 3-4 · เว้นว่าง = ทุกแถวที่ Done" inputmode="numeric" autocomplete="off"></div>
+<div class="f"><label for="gfxPick"><b style="color:var(--fg)">เลือกชื่อกราฟิก</b> (อ่านจากคอลัมน์ Graphic ใน Sheet)</label><select id="gfxPick"><option value="">ทุกคน · เฉพาะแถวที่ MKT Done</option></select></div>
 <div class="row" style="margin-top:4px"><button class="btn soft" id="refresh" type="button" title="อ่านข้อมูลจากลิงก์ Sheet ใหม่ แล้วเรนเดอร์ใหม่ทั้งหมด">↻ Reload sheet</button></div>
 </section>
 
@@ -216,7 +216,7 @@ const FILES=[];            // {name, img, url, kind:'prod'|'bg'|'camp'}
 let ROWS=[];               // parsed AW rows
 const OUT={};              // aw -> {blob,url,notes}
 const OVR={};              // aw -> chosen product file name (manual override)
-const SET={size:"1080x1350",onlyDone:true,showGrad:true,gBot:"#c4acea",bg:"",camp:"",pick:""};
+const SET={size:"1080x1350",onlyDone:true,showGrad:true,gBot:"#c4acea",bg:"",camp:"",gfx:""};
 function parsePick(t){const set=new Set();String(t||"").split(/[,\s]+/).forEach(p=>{const m=p.match(/^(?:aw)?0*(\d+)(?:-(?:aw)?0*(\d+))?$/i);if(!m)return;let a=+m[1],b=m[2]?+m[2]:a;if(b<a)[a,b]=[b,a];for(let i=a;i<=b&&i-a<500;i++)set.add(i)});return set.size?set:null}
 
 /* ---------------- helpers ---------------- */
@@ -233,7 +233,7 @@ const el=(tag,props={},...kids)=>{const e=document.createElement(tag);Object.ass
    header row 2 holds the sub-names under each group (ตัวเลือก, ตัวเลข %, ราคาพิเศษ, ราคาปกติ, Code, เงื่อนไข). */
 const nh=s=>String(s||"").normalize("NFKC").toLowerCase().replace(/[\s\n]+/g,"");
 const HEAD=[ // [key, test on the column's own name]
-  ["mktS",h=>h==="mktstatus"],["gpS",h=>h==="gpstatus"],["mkt",h=>h==="mkt"],["aw",h=>/^aw(no\.?)?$/.test(h)],["sku",h=>h==="sku"],
+  ["mktS",h=>h==="mktstatus"],["gpS",h=>h==="gpstatus"],["mkt",h=>h==="mkt"],["aw",h=>/^aw(no\.?)?$/.test(h)],["sku",h=>h==="sku"],["gfx",h=>h==="graphic"||h==="กราฟิก"],
   ["camp",h=>/^campaign(name)?$/.test(h)],["brand",h=>/^logobrand$|^brand$/.test(h)],["model",h=>/^productname$|^product$/.test(h)],
   ["date",h=>/^date$|^วันที่/.test(h)],["tone",h=>/^logocolou?r$/.test(h)],["hex",h=>/^#?hex|gradient/.test(h)],["campLogo",h=>/^logocampaign$/.test(h)],
   ["code",h=>h==="code"],["cond",h=>h==="เงื่อนไข"],["size",h=>h==="size"||h==="ขนาด"]
@@ -295,7 +295,7 @@ function toRows(grid){
     if(COLINFO.how!=="header"&&!/^\d+$/.test(r[C.aw]||"")&&/^\d+$/.test(r[0]||"")&&(r[2]==="Done"||r[2]==="Wait"||r.length===20))r=[""].concat(r);
     const aw=r[C.aw]||"";if(!/^\d+$/.test(aw))continue; // header or empty row
     const g=k=>C[k]===undefined?"":(r[C[k]]??"");
-    const notes=[];const S={aw:Number(aw),sku:g("sku"),mktS:g("mktS"),gpS:g("gpS")};
+    const notes=[];const S={aw:Number(aw),sku:g("sku"),gfx:g("gfx"),mktS:g("mktS"),gpS:g("gpS")};
     S.done=(S.mktS==="Done"); // GP Status is no longer read
     S.campRaw=g("camp");S.camp=S.campRaw.toUpperCase();
     /* Size: All-Size or empty = all 4; otherwise only the sizes named (Feed, Square, Story, Landscape; several allowed) */
@@ -331,7 +331,7 @@ function toRows(grid){
 function setData(grid,src){
   CLEARED=false;LAST_GRID=grid;LAST_LABEL=src;
   const d=detectCols(grid);C=d.map;COLINFO=d.info;
-  ROWS=toRows(grid);
+  ROWS=toRows(grid);syncGfx();
   {const hx=(ROWS.find(r=>r.hex)||{}).hex,nd=new Set(ROWS.map(r=>r.hex).filter(Boolean)).size; // one colour for every AW: first row with a #HEX
    if(hx){SET.gBot=hx;$("gBot").value=$("gBotHex").value=hx;gPend(false)}
    $("gSrc").hidden=!hx;$("gSrc").textContent=hx?`สีจาก Sheet: ${hx} (แถวแรกที่มีค่า #HEX) · ใช้กับทุก AW`+(nd>1?` · Sheet มี ${nd} สี ใช้สีแรกเท่านั้น`:""):"";}
@@ -380,8 +380,8 @@ $("loadLink").onclick=loadFromLink;
 $("askNo").onclick=()=>$("ask").close();
 $("askYes").onclick=()=>{
   $("ask").close();gen++;clearTimeout(renderT);
-  SRC="";SET.pick="";ROWS=[];LAST_GRID=null;FRESH=true;
-  $("paste").value="";$("csvFile").value="";$("sheetUrl").value="";$("awPick").value="";$("dataInfo").textContent="";$("dataInfo").style.color="";
+  SRC="";SET.gfx="";ROWS=[];LAST_GRID=null;FRESH=true;
+  $("paste").value="";$("csvFile").value="";$("sheetUrl").value="";syncGfx();$("dataInfo").textContent="";$("dataInfo").style.color="";
   try{localStorage.removeItem("adsbatch_url")}catch(e){}
   STARTED=false;$("st3").textContent="";$("st3").className="stat";$("onlyWarn").setAttribute("aria-pressed","false");document.body.classList.remove("onlywarn");
   removeFile(null);saveLocal();CLEARED=false;doRenderAll();say("เริ่มงานใหม่แล้ว ใส่ข้อมูลจาก Sheet ในขั้นที่ 1");checkSaved();
@@ -466,7 +466,19 @@ document.addEventListener("dragover",e=>e.preventDefault());
 document.addEventListener("drop",e=>{e.preventDefault();if(e.target!==drop&&e.dataTransfer.files.length)addFiles(e.dataTransfer.files)});
 
 /* ---------------- settings ---------------- */
-let pickT;$("awPick").addEventListener("input",e=>{SET.pick=e.target.value;clearTimeout(pickT);pickT=setTimeout(()=>{saveLocal();renderAll()},350)});
+/* Graphic dropdown (step 1): pick a team member's name instead of typing AW numbers.
+   Names = the team list below + any other name found in the Sheet's "Graphic" column. Matching ignores case, spaces and ' ’ */
+const GFX=["P'Tong","Top","Sia","Maprang","Yuen"];
+const gk=s=>String(s||"").normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu,"");
+const gfxOf=S=>String(S.gfx||"").split(/[,/&+\n]/).map(gk).filter(Boolean); // a cell may hold 2 names: "Top, Sia"
+function syncGfx(){
+  const sel=$("gfxPick"),cur=SET.gfx||"",names=[...GFX];
+  ROWS.forEach(r=>String(r.gfx||"").split(/[,/&+\n]/).map(t=>t.trim()).filter(Boolean).forEach(n=>{if(!names.some(x=>gk(x)===gk(n)))names.push(n)}));
+  if(cur&&!names.some(x=>gk(x)===gk(cur)))names.push(cur);
+  sel.innerHTML="";sel.append(el("option",{value:"",textContent:"ทุกคน · เฉพาะแถวที่ MKT Done"}));
+  names.forEach(n=>{const k=ROWS.filter(r=>gfxOf(r).includes(gk(n))).length;sel.append(el("option",{value:n,textContent:`${n} · ${k?k+" AW":"ไม่มี AW"}`,selected:gk(n)===gk(cur)}))});
+}
+$("gfxPick").onchange=e=>{SET.gfx=e.target.value;saveLocal();renderAll()};
 /* HEX colour: picking a colour only marks it pending; ✓ ใช้สีนี้ re-renders (many AW = slow) */
 const gPend=on=>{$("gApply").classList.toggle("pend",on);$("gHint").hidden=!on};
 $("gBot").oninput=e=>{$("gSrc").hidden=true;SET.gBot=e.target.value;$("gBotHex").value=SET.gBot;saveLocal();gPend(true)};
@@ -477,7 +489,7 @@ $("gApply").onclick=()=>{gPend(false);renderAll()};
 $("landFlip").onclick=()=>{SET.landFlip=!SET.landFlip;$("landFlip").setAttribute("aria-pressed",String(SET.landFlip));saveSoon();reRenderSize("landscape")};
 /* Product name colour: flip black<->white for every AW, re-render Feed / Square / Story only */
 $("pnFlip").onclick=()=>{SET.pnFlip=!SET.pnFlip;$("pnFlip").setAttribute("aria-pressed",String(SET.pnFlip));saveSoon();reRenderSize(["feed","square","story"])};
-function saveLocal(){saveSoon();try{localStorage.setItem("adsbatch",JSON.stringify({SET:{onlyDone:SET.onlyDone,showGrad:SET.showGrad,gBot:SET.gBot,pick:SET.pick},paste:$("paste").value}))}catch(e){}}
+function saveLocal(){saveSoon();try{localStorage.setItem("adsbatch",JSON.stringify({SET:{onlyDone:SET.onlyDone,showGrad:SET.showGrad,gBot:SET.gBot,gfx:SET.gfx},paste:$("paste").value}))}catch(e){}}
 
 /* ================= RENDER ENGINE =================
    Each size is a layout config. Add a new key to SIZES (box geometry + draw function) to support more sizes. */
@@ -832,16 +844,15 @@ async function doRenderAll(){
   saveSoon();
   const my=++gen;
   syncImgUI();
-  const pick=parsePick(SET.pick);
-  const rows=pick?ROWS.filter(r=>pick.has(r.aw)):ROWS.filter(r=>!SET.onlyDone||r.done);
+  const who=SET.gfx?gk(SET.gfx):""; // a Graphic name: every AW of that person, Done or not (not Done = orange warning)
+  const rows=who?ROWS.filter(r=>gfxOf(r).includes(who)):ROWS.filter(r=>!SET.onlyDone||r.done);
   stepStatus(rows);DLG.length=0;
-  const missing=pick?[...pick].filter(n=>!ROWS.some(r=>r.aw===n)):[];
   const box=$("cards");box.innerHTML="";CARDS=[];
   Object.keys(OUT).forEach(k=>{URL.revokeObjectURL(OUT[k].url);delete OUT[k]});
   if(CLEARED){box.append(el("div",{className:"empty",textContent:String(CLEARED)}));$("zipBtn").disabled=true;$("prog").hidden=true;return}
   if(!ROWS.length){box.append(restoreBox());$("zipBtn").disabled=true;say("พร้อมใช้งาน");return}
-  if(pick&&!rows.length){box.append(el("div",{className:"empty",textContent:`ไม่พบ AW ${[...pick].join(", ")} ในข้อมูลที่วาง ลองวางข้อมูลจาก Sheet ใหม่`}));$("zipBtn").disabled=true;say("");return}
-  if(!rows.length){box.append(el("div",{className:"empty",textContent:`พบ ${ROWS.length} AW แต่ยังไม่มีแถวไหนที่ MKT Status เป็น Done พิมพ์เลข AW ในช่อง "เลือก AW ที่จะเรนเดอร์" เพื่อเรนเดอร์แถวที่ยังไม่ Done`}));$("zipBtn").disabled=true;say("");return}
+  if(who&&!rows.length){box.append(el("div",{className:"empty",textContent:C.gfx===undefined?`ไม่พบคอลัมน์ Graphic ในข้อมูลที่วาง · คัดลอกจาก Sheet ให้รวมหัวตาราง หรือเลือก "ทุกคน"`:`ยังไม่มี AW ที่คอลัมน์ Graphic เป็น ${SET.gfx} · ตรวจชื่อใน Sheet แล้ววางข้อมูลใหม่`}));$("zipBtn").disabled=true;say("");return}
+  if(!rows.length){box.append(el("div",{className:"empty",textContent:`พบ ${ROWS.length} AW แต่ยังไม่มีแถวไหนที่ MKT Status เป็น Done เลือกชื่อกราฟิกในขั้นที่ 1 เพื่อเรนเดอร์ AW ของตัวเองที่ยังไม่ Done`}));$("zipBtn").disabled=true;say("");return}
   if(!STARTED){box.append(el("div",{className:"empty",textContent:`พบ ${rows.length} AW · ตรวจขั้นที่ 1–3 แล้วกด ✓ Generate preview ในขั้นที่ 3 เพื่อเริ่ม Preview`}));$("zipBtn").disabled=true;$("prog").hidden=true;say("รอกด Generate preview");return}
   /* One row per AW: Feed · Square · Story · Landscape side by side, all at the same height.
      A size not asked for in the Sheet "Size" column leaves an empty slot so the columns stay aligned. */
@@ -887,7 +898,7 @@ async function doRenderAll(){
   }
   $("prog").hidden=true;$("zipBtn").disabled=false;
   {const nr=new Set(cards.filter(c=>c.row.warn).map(c=>c.row)).size;$("onlyWarn").textContent=nr?`Needs review (${nr})`:"Needs review";$("onlyWarn").disabled=!nr}
-  say(`เรนเดอร์ครบ ${rows.length} AW · ${cards.length} ไฟล์${warnN?` · มี ${warnN} ไฟล์ที่ควรตรวจ (ดูข้อความสีส้มใต้รูป)`:""}${missing.length?` · ไม่พบ AW ${missing.join(", ")} ในข้อมูลที่วาง`:""}`);
+  say(`เรนเดอร์ครบ ${rows.length} AW · ${cards.length} ไฟล์${warnN?` · มี ${warnN} ไฟล์ที่ควรตรวจ (ดูข้อความสีส้มใต้รูป)`:""}${who?` · ของ ${SET.gfx}`:""}`);
 }
 
 /* ---------------- ZIP (store, no compression: JPEGs are already compressed) ---------------- */
@@ -1011,7 +1022,7 @@ async function saveNow(){
     files.forEach(f=>{if(SAVED.get(f.name)!==f.file){fs.put({name:f.name,kind:f.kind,blob:f.file},f.name);SAVED.set(f.name,f.file)}});
     [...SAVED.keys()].forEach(n=>{if(!files.some(f=>f.name===n)){fs.delete(n);SAVED.delete(n)}});
     t.objectStore("meta").put({t:Date.now(),grid:LAST_GRID,label:LAST_LABEL,src:SRC,paste:$("paste").value,url:$("sheetUrl").value,
-      set:{gBot:SET.gBot,pick:SET.pick,bg:SET.bg,camp:SET.camp,landFlip:!!SET.landFlip,pnFlip:!!SET.pnFlip},
+      set:{gBot:SET.gBot,gfx:SET.gfx,bg:SET.bg,camp:SET.camp,landFlip:!!SET.landFlip,pnFlip:!!SET.pnFlip},
       ovr:{...OVR},started:STARTED,aws:ROWS.length,nfiles:files.length},"last");
     await txDone(t);
   }catch(e){SAVED=new Map();FRESH=true} // next save rewrites everything
@@ -1044,7 +1055,7 @@ async function doRestore(){
   Object.assign(OVR,m.ovr||{});Object.assign(SET,m.set||{});
   SRC=m.src||"";$("paste").value=m.paste||"";$("sheetUrl").value=m.url||"";
   $("srcTabs").querySelector(`[data-v="${SRC==="link"||SRC==="csv"?SRC:"paste"}"]`).click();
-  $("awPick").value=SET.pick||"";$("gBot").value=$("gBotHex").value=SET.gBot;
+  $("gBot").value=$("gBotHex").value=SET.gBot;syncGfx();
   $("landFlip").setAttribute("aria-pressed",String(!!SET.landFlip));$("pnFlip").setAttribute("aria-pressed",String(!!SET.pnFlip));
   CLEARED=false;STARTED=false;
   if(m.grid){setData(m.grid,`งานล่าสุด (${m.label||"ข้อมูลเดิม"} · บันทึก ${when(m.t)})`);if(m.started)$("goBtn").onclick()}
@@ -1062,7 +1073,7 @@ async function doRestore(){
   jobs.push(urlImg(A.img.sample_product).then(i=>IMG.sProd=i),urlImg(A.img.sample_campaign).then(i=>IMG.sCamp=i));
   await Promise.allSettled(jobs);
   SET.onlyDone=true;SET.showGrad=true; // fixed since the step 3 checkboxes were removed
-  $("awPick").value=SET.pick||"";$("gBot").value=$("gBotHex").value=SET.gBot;
+  syncGfx();$("gBot").value=$("gBotHex").value=SET.gBot;
   syncImgUI();
   if(!window.claude){const lk=$("srcTabs").querySelector('[data-v="link"]');if(lk)lk.hidden=true} // website: no claude.ai connectors
   doRenderAll();checkSaved();
