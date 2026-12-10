@@ -125,7 +125,7 @@ body.onlywarn .awrow.ok{display:none}
 </style>
 
 <div class="wrap">
-<header><h1>Ads Set Batch <span class="ver" title="เวอร์ชันของเครื่องมือ · ถ้าไม่ตรงกับที่ประกาศในทีม ให้กด Ctrl+Shift+R (Mac: ⌘+Shift+R)">v2026.12.10b</span></h1><button class="btn ghost help-btn" id="helpBtn" type="button" aria-haspopup="dialog">? วิธีใช้</button><span class="spec">เรนเดอร์ Ads 4 ไซซ์ (Feed · Square · Story · Landscape) ทีละหลาย AW จาก Google Sheet · ทำงานในเบราว์เซอร์ทั้งหมด</span></header>
+<header><h1>Ads Set Batch <span class="ver" title="เวอร์ชันของเครื่องมือ · ถ้าไม่ตรงกับที่ประกาศในทีม ให้กด Ctrl+Shift+R (Mac: ⌘+Shift+R)">v2026.12.10c</span></h1><button class="btn ghost help-btn" id="helpBtn" type="button" aria-haspopup="dialog">? วิธีใช้</button><span class="spec">เรนเดอร์ Ads 4 ไซซ์ (Feed · Square · Story · Landscape) ทีละหลาย AW จาก Google Sheet · ทำงานในเบราว์เซอร์ทั้งหมด</span></header>
 <dialog id="help" class="help" aria-labelledby="helpT"><h2 id="helpT">วิธีใช้ Ads Set Batch</h2>
 <ol>
 <li><b>หน้าเว็บอ่านคอลัมน์จากชื่อหัวตาราง ไม่ใช่ตัวอักษร A-Z</b> สลับหรือย้ายคอลัมน์ใน Sheet ได้ แต่ห้ามเปลี่ยนชื่อหัวตารางเหล่านี้: AW No., Graphic, MKT Status, Campaign Name, Logo Brand, Product Name, Layout Price Tag, Badge, Date, Logo Color และหัวย่อยใต้ Price Tag / Badge: ตัวเลือก, ตัวเลข %, ราคาพิเศษ, ราคาปกติ, Code, เงื่อนไข</li>
@@ -135,7 +135,7 @@ body.onlywarn .awrow.ok{display:none}
 <li><b>1 AW = 1 ชุด 4 ไซซ์</b> ใช้ข้อมูล รูปสินค้า พื้นหลัง และโลโก้แคมเปญชุดเดียวกัน · คอลัมน์ <b>Size</b> = <code>All-Size</code> (หรือเว้นว่าง) ออกครบ 4 ไซซ์ ถ้าใส่ชื่อไซซ์ เช่น <code>Feed</code> หรือ <code>Story, Square</code> จะออกเฉพาะไซซ์นั้น</li>
 <li><b>Export all</b> ได้ ZIP แยกโฟลเดอร์ตามแคมเปญ แล้วแยกโฟลเดอร์ย่อยตาม AW: <code>Double Day/aw01/</code> (ชื่อแคมเปญขึ้นต้นตัวพิมพ์ใหญ่ทุกคำ) ข้างในมี <code>aw01_tomtoc_feed.jpg</code> <code>…_square.jpg</code> <code>…_story.jpg</code> <code>…_landscape.jpg</code> · <b>Download Set</b> ได้ ZIP ที่มีโฟลเดอร์ <code>aw01/</code> โฟลเดอร์เดียว (ไม่มีโฟลเดอร์แคมเปญ)</li>
 <li><b>Restore Files</b> ระบบบันทึกงานล่าสุดไว้ในเบราว์เซอร์นี้ให้อัตโนมัติ (ข้อมูล Sheet รูป และการตั้งค่า) เปิดหน้าใหม่แล้วกดปุ่ม Restore Files ในกรอบ Preview เพื่อทำต่อ · เก็บได้ 1 งานล่าสุด · ถ้าไม่กู้คืนแต่ใส่ข้อมูลงานใหม่ งานเดิมจะถูกแทนที่ · อยากเริ่มงานใหม่ให้รีเฟรชหน้า · เปิดจากเครื่องหรือเบราว์เซอร์อื่นจะไม่มีงานนี้</li>
-<li>ขั้นที่ 1 ช่อง <b>Graphic Name</b> เลือกชื่อตัวเอง ระบบจะเรนเดอร์ทุก AW ที่คอลัมน์ <b>Graphic</b> ใน Sheet เป็นชื่อนั้น (รวมแถวที่ MKT ยังไม่ Done ซึ่งจะขึ้นเตือนสีส้ม) · เลือก <b>ทุกคน</b> = ทุกแถวที่ MKT Status เป็น Done</li>
+<li>ขั้นที่ 1 เลือกชื่อกราฟิกของตัวเอง ระบบจะเรนเดอร์ทุก AW ที่คอลัมน์ <b>Graphic</b> ใน Sheet เป็นชื่อนั้น (รวมแถวที่ MKT ยังไม่ Done ซึ่งจะขึ้นเตือนสีส้ม) · ถ้ายังไม่เลือกชื่อ (ช่องขึ้นว่า <b>Graphic Name</b>) = ทุกแถวที่ MKT Status เป็น Done</li>
 <li>แก้ Sheet แล้วกด <b>↻ Reload sheet</b> (ถ้าใช้วิธีวาง ต้องคัดลอกมาวางใหม่ก่อน)</li>
 <li>รูปสินค้าตั้งชื่อไม่ตรง ลากรูปไปวางที่แถว AW นั้นได้เลย</li>
 <li>กดรูปเพื่อดูขนาดใหญ่ ใช้ปุ่ม ← → หรือลูกศรบนคีย์บอร์ดเลื่อนดูรูปถัดไป · ปุ่ม <b>Download Set</b> ที่หัวแถวโหลดเฉพาะ AW นั้น · ปุ่ม <b>Download</b> ใต้รูปโหลดทีละรูป · ปุ่ม <b>Export all</b> ด้านบนโหลดทุก AW</li>
@@ -162,7 +162,7 @@ body.onlywarn .awrow.ok{display:none}
 <div class="row"><div class="f"><input type="text" id="sheetUrl" aria-label="ลิงก์ Google Sheet" placeholder="https://docs.google.com/spreadsheets/d/…"></div><button class="btn soft" type="button" id="loadLink" title="โหลดข้อมูลจากลิงก์ Sheet">Load</button></div>
 </div>
 <p class="hint" id="dataInfo"></p>
-<div class="f"><label for="gfxPick"><b style="color:var(--fg)">Graphic Name</b> (อ่านจากคอลัมน์ Graphic ใน Sheet)</label><select id="gfxPick"><option value="">ทุกคน · เฉพาะแถวที่ MKT Done</option></select></div>
+<div class="f"><label for="gfxPick"><b style="color:var(--fg)">เลือกชื่อกราฟิก</b> (อ่านจากคอลัมน์ Graphic ใน Sheet)</label><select id="gfxPick"><option value="">Graphic Name</option></select></div>
 <div class="row" style="margin-top:4px"><button class="btn soft" id="refresh" type="button" title="อ่านข้อมูลจากลิงก์ Sheet ใหม่ แล้วเรนเดอร์ใหม่ทั้งหมด">↻ Reload sheet</button></div>
 </section>
 
@@ -475,7 +475,7 @@ function syncGfx(){
   const sel=$("gfxPick"),cur=SET.gfx||"",names=[...GFX];
   ROWS.forEach(r=>String(r.gfx||"").split(/[,/&+\n]/).map(t=>t.trim()).filter(Boolean).forEach(n=>{if(!names.some(x=>gk(x)===gk(n)))names.push(n)}));
   if(cur&&!names.some(x=>gk(x)===gk(cur)))names.push(cur);
-  sel.innerHTML="";sel.append(el("option",{value:"",textContent:"ทุกคน · เฉพาะแถวที่ MKT Done"}));
+  sel.innerHTML="";sel.append(el("option",{value:"",textContent:"Graphic Name"}));
   names.forEach(n=>{const k=ROWS.filter(r=>gfxOf(r).includes(gk(n))).length;sel.append(el("option",{value:n,textContent:`${n} · ${k?k+" AW":"ไม่มี AW"}`,selected:gk(n)===gk(cur)}))});
 }
 $("gfxPick").onchange=e=>{SET.gfx=e.target.value;saveLocal();renderAll()};
@@ -851,8 +851,8 @@ async function doRenderAll(){
   Object.keys(OUT).forEach(k=>{URL.revokeObjectURL(OUT[k].url);delete OUT[k]});
   if(CLEARED){box.append(el("div",{className:"empty",textContent:String(CLEARED)}));$("zipBtn").disabled=true;$("prog").hidden=true;return}
   if(!ROWS.length){box.append(restoreBox());$("zipBtn").disabled=true;say("พร้อมใช้งาน");return}
-  if(who&&!rows.length){box.append(el("div",{className:"empty",textContent:C.gfx===undefined?`ไม่พบคอลัมน์ Graphic ในข้อมูลที่วาง · คัดลอกจาก Sheet ให้รวมหัวตาราง หรือเลือก "ทุกคน"`:`ยังไม่มี AW ที่คอลัมน์ Graphic เป็น ${SET.gfx} · ตรวจชื่อใน Sheet แล้ววางข้อมูลใหม่`}));$("zipBtn").disabled=true;say("");return}
-  if(!rows.length){box.append(el("div",{className:"empty",textContent:`พบ ${ROWS.length} AW แต่ยังไม่มีแถวไหนที่ MKT Status เป็น Done เลือกชื่อในช่อง Graphic Name ขั้นที่ 1 เพื่อเรนเดอร์ AW ของตัวเองที่ยังไม่ Done`}));$("zipBtn").disabled=true;say("");return}
+  if(who&&!rows.length){box.append(el("div",{className:"empty",textContent:C.gfx===undefined?`ไม่พบคอลัมน์ Graphic ในข้อมูลที่วาง · คัดลอกจาก Sheet ให้รวมหัวตาราง หรือกลับไปเลือก "Graphic Name" เพื่อดูทุกแถวที่ Done`:`ยังไม่มี AW ที่คอลัมน์ Graphic เป็น ${SET.gfx} · ตรวจชื่อใน Sheet แล้ววางข้อมูลใหม่`}));$("zipBtn").disabled=true;say("");return}
+  if(!rows.length){box.append(el("div",{className:"empty",textContent:`พบ ${ROWS.length} AW แต่ยังไม่มีแถวไหนที่ MKT Status เป็น Done เลือกชื่อกราฟิกในขั้นที่ 1 เพื่อเรนเดอร์ AW ของตัวเองที่ยังไม่ Done`}));$("zipBtn").disabled=true;say("");return}
   if(!STARTED){box.append(el("div",{className:"empty",textContent:`พบ ${rows.length} AW · ตรวจขั้นที่ 1–3 แล้วกด ✓ Generate preview ในขั้นที่ 3 เพื่อเริ่ม Preview`}));$("zipBtn").disabled=true;$("prog").hidden=true;say("รอกด Generate preview");return}
   /* One row per AW: Feed · Square · Story · Landscape side by side, all at the same height.
      A size not asked for in the Sheet "Size" column leaves an empty slot so the columns stay aligned. */
