@@ -125,7 +125,7 @@ body.onlywarn .awrow.ok{display:none}
 </style>
 
 <div class="wrap">
-<header><h1>Ads Set Batch <span class="ver" title="เวอร์ชันของเครื่องมือ · ถ้าไม่ตรงกับที่ประกาศในทีม ให้กด Ctrl+Shift+R (Mac: ⌘+Shift+R)">v2026.12.10c</span></h1><button class="btn ghost help-btn" id="helpBtn" type="button" aria-haspopup="dialog">? วิธีใช้</button><span class="spec">เรนเดอร์ Ads 4 ไซซ์ (Feed · Square · Story · Landscape) ทีละหลาย AW จาก Google Sheet · ทำงานในเบราว์เซอร์ทั้งหมด</span></header>
+<header><h1>Ads Set Batch <span class="ver" title="เวอร์ชันของเครื่องมือ · ถ้าไม่ตรงกับที่ประกาศในทีม ให้กด Ctrl+Shift+R (Mac: ⌘+Shift+R)">v2026.12.10d</span></h1><button class="btn ghost help-btn" id="helpBtn" type="button" aria-haspopup="dialog">? วิธีใช้</button><span class="spec">เรนเดอร์ Ads 4 ไซซ์ (Feed · Square · Story · Landscape) ทีละหลาย AW จาก Google Sheet · ทำงานในเบราว์เซอร์ทั้งหมด</span></header>
 <dialog id="help" class="help" aria-labelledby="helpT"><h2 id="helpT">วิธีใช้ Ads Set Batch</h2>
 <ol>
 <li><b>หน้าเว็บอ่านคอลัมน์จากชื่อหัวตาราง ไม่ใช่ตัวอักษร A-Z</b> สลับหรือย้ายคอลัมน์ใน Sheet ได้ แต่ห้ามเปลี่ยนชื่อหัวตารางเหล่านี้: AW No., Graphic, MKT Status, Campaign Name, Logo Brand, Product Name, Layout Price Tag, Badge, Date, Logo Color และหัวย่อยใต้ Price Tag / Badge: ตัวเลือก, ตัวเลข %, ราคาพิเศษ, ราคาปกติ, Code, เงื่อนไข</li>
@@ -133,7 +133,7 @@ body.onlywarn .awrow.ok{display:none}
 <li>ถ้าใต้ช่องข้อมูลขึ้น <b>"ไม่พบคอลัมน์: …"</b> ให้ตรวจชื่อหัวตารางใน Sheet ว่าสะกดตรงกับข้อ 1</li>
 <li>ตั้งชื่อไฟล์รูป: สินค้า <code>aw-1</code> · พื้นหลัง <code>bg-payday</code> · โลโก้แคมเปญ <code>logo-payday</code></li>
 <li><b>1 AW = 1 ชุด 4 ไซซ์</b> ใช้ข้อมูล รูปสินค้า พื้นหลัง และโลโก้แคมเปญชุดเดียวกัน · คอลัมน์ <b>Size</b> = <code>All-Size</code> (หรือเว้นว่าง) ออกครบ 4 ไซซ์ ถ้าใส่ชื่อไซซ์ เช่น <code>Feed</code> หรือ <code>Story, Square</code> จะออกเฉพาะไซซ์นั้น</li>
-<li><b>Export all</b> ได้ ZIP แยกโฟลเดอร์ตามแคมเปญ แล้วแยกโฟลเดอร์ย่อยตาม AW: <code>Double Day/aw01/</code> (ชื่อแคมเปญขึ้นต้นตัวพิมพ์ใหญ่ทุกคำ) ข้างในมี <code>aw01_tomtoc_feed.jpg</code> <code>…_square.jpg</code> <code>…_story.jpg</code> <code>…_landscape.jpg</code> · <b>Download Set</b> ได้ ZIP ที่มีโฟลเดอร์ <code>aw01/</code> โฟลเดอร์เดียว (ไม่มีโฟลเดอร์แคมเปญ)</li>
+<li><b>Export all</b> ได้ ZIP แยกโฟลเดอร์ตามแคมเปญ แล้วแยกโฟลเดอร์ย่อยตาม AW: <code>Double Day/aw01_tomtoc/</code> (ชื่อแคมเปญขึ้นต้นตัวพิมพ์ใหญ่ทุกคำ) ข้างในมี <code>aw01_tomtoc_feed.jpg</code> <code>…_square.jpg</code> <code>…_story.jpg</code> <code>…_landscape.jpg</code> · <b>Download Set</b> ได้ ZIP ที่มีโฟลเดอร์ <code>aw01_tomtoc/</code> โฟลเดอร์เดียว (ไม่มีโฟลเดอร์แคมเปญ)</li>
 <li><b>Restore Files</b> ระบบบันทึกงานล่าสุดไว้ในเบราว์เซอร์นี้ให้อัตโนมัติ (ข้อมูล Sheet รูป และการตั้งค่า) เปิดหน้าใหม่แล้วกดปุ่ม Restore Files ในกรอบ Preview เพื่อทำต่อ · เก็บได้ 1 งานล่าสุด · ถ้าไม่กู้คืนแต่ใส่ข้อมูลงานใหม่ งานเดิมจะถูกแทนที่ · อยากเริ่มงานใหม่ให้รีเฟรชหน้า · เปิดจากเครื่องหรือเบราว์เซอร์อื่นจะไม่มีงานนี้</li>
 <li>ขั้นที่ 1 เลือกชื่อกราฟิกของตัวเอง ระบบจะเรนเดอร์ทุก AW ที่คอลัมน์ <b>Graphic</b> ใน Sheet เป็นชื่อนั้น (รวมแถวที่ MKT ยังไม่ Done ซึ่งจะขึ้นเตือนสีส้ม) · ถ้ายังไม่เลือกชื่อ (ช่องขึ้นว่า <b>Graphic Name</b>) = ทุกแถวที่ MKT Status เป็น Done</li>
 <li>แก้ Sheet แล้วกด <b>↻ Reload sheet</b> (ถ้าใช้วิธีวาง ต้องคัดลอกมาวางใหม่ก่อน)</li>
@@ -816,7 +816,7 @@ const safe=t=>String(t||"").replace(/[\\/:*?"<>|\u0000-\u001f]+/g,"").replace(/\
 const titleCase=t=>String(t).replace(/(^|\s)(\S)/g,(m,a,b)=>a+b.toUpperCase());
 const campName=S=>titleCase(safe(S.campRaw))||"Campaign";
 const setName=S=>`aw${pad2(S.aw)}_${safe(S.brandRaw)||S.brand||"brand"}`;
-const awDir=S=>`aw${pad2(S.aw)}`;
+const awDir=S=>setName(S); // AW folder = aw-no_Logo brand (e.g. aw18_Aulumu), same start as the file names
 const fileName=(S,size)=>`${setName(S)}_${SIZES[size].file}.jpg`;
 
 /* ---------------- cards + batch render ---------------- */
