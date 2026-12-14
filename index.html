@@ -125,7 +125,7 @@ body.onlywarn .awrow.ok{display:none}
 </style>
 
 <div class="wrap">
-<header><h1>Ads Set Batch <span class="ver" title="เวอร์ชันของเครื่องมือ · ถ้าไม่ตรงกับที่ประกาศในทีม ให้กด Ctrl+Shift+R (Mac: ⌘+Shift+R)">v2026.12.10d</span></h1><button class="btn ghost help-btn" id="helpBtn" type="button" aria-haspopup="dialog">? วิธีใช้</button><span class="spec">เรนเดอร์ Ads 4 ไซซ์ (Feed · Square · Story · Landscape) ทีละหลาย AW จาก Google Sheet · ทำงานในเบราว์เซอร์ทั้งหมด</span></header>
+<header><h1>Ads Set Batch <span class="ver" title="เวอร์ชันของเครื่องมือ · ถ้าไม่ตรงกับที่ประกาศในทีม ให้กด Ctrl+Shift+R (Mac: ⌘+Shift+R)">v2026.12.14</span></h1><button class="btn ghost help-btn" id="helpBtn" type="button" aria-haspopup="dialog">? วิธีใช้</button><span class="spec">เรนเดอร์ Ads 4 ไซซ์ (Feed · Square · Story · Landscape) ทีละหลาย AW จาก Google Sheet · ทำงานในเบราว์เซอร์ทั้งหมด</span></header>
 <dialog id="help" class="help" aria-labelledby="helpT"><h2 id="helpT">วิธีใช้ Ads Set Batch</h2>
 <ol>
 <li><b>หน้าเว็บอ่านคอลัมน์จากชื่อหัวตาราง ไม่ใช่ตัวอักษร A-Z</b> สลับหรือย้ายคอลัมน์ใน Sheet ได้ แต่ห้ามเปลี่ยนชื่อหัวตารางเหล่านี้: AW No., Graphic, MKT Status, Campaign Name, Logo Brand, Product Name, Layout Price Tag, Badge, Date, Logo Color และหัวย่อยใต้ Price Tag / Badge: ตัวเลือก, ตัวเลข %, ราคาพิเศษ, ราคาปกติ, Code, เงื่อนไข</li>
@@ -674,26 +674,27 @@ function renderSQ(S,R){
   dateText(S,B.date,25);
 }
 
-/* ---- Story 1080x1920 (artboards 10 / 27 / 28 / 29-34): Feed artwork, no 425 logo, top 267 px and bottom 337 px kept clear ---- */
+/* ---- Story 1080x1920 (artboards 10 / 27 / 28 / 29-34): Feed artwork, no 425 logo.
+   .ai update 2026-12-14: every element moved up 118.7 px (top clear 148 px, gradient from y 1117 to the bottom) ---- */
 const BOXST={
-  camp:{x:50,y:266.9,w:150,h:110},brand:{x:296.4,y:266.9,w:486.2,h:109.9},model:{x:240.5,y:393.7,w:600,h:55},
-  prod:{x:50.6,y:477.3,w:980,h:700},ribbon:{x:346.9,y:1203.2,w:386.3,h:64.8},tag:{x:40,y:1293.1,w:1000,h:190},
-  date:{x:87.7,y:1547.5,w:550,h:33},icons:{x:705.3,y:1510.2,w:323.7,h:73.2},badge:{x:50.1,y:1101.3,w:200,h:204}
+  camp:{x:50,y:148.2,w:150,h:110},brand:{x:296.4,y:148.2,w:486.2,h:109.9},model:{x:240.5,y:275.1,w:600,h:55},
+  prod:{x:50.6,y:358.6,w:980,h:700},ribbon:{x:346.9,y:1084.5,w:386.3,h:64.8},tag:{x:40,y:1174.4,w:1000,h:190},
+  date:{x:87.7,y:1428.8,w:550,h:33},icons:{x:705.3,y:1391.5,w:323.7,h:73.2},badge:{x:50.1,y:982.6,w:200,h:204}
 };
 function renderST(S,R){
   const B=BOXST;
   ctx.fillStyle="#b5b5b5";ctx.fillRect(0,0,1080,1920);
   if(R.bg)cover(R.bg,1080,1920);
-  grad(S,0,1236,1080,1920);
-  shadowAt(540,1484,1,1);
+  grad(S,0,1117.3,1080,1920);
+  shadowAt(540,1365.3,1,1);
   if(R.prod)contain(R.prod,B.prod);
   if(R.camp)contain(R.camp,B.camp);
   if(R.brand)contain(R.brand,B.brand);
-  piece("rib",333,1202.6,1);piece("rem",44,1512,1);piece("ico",700,1504.6,1);
-  ctx.drawImage(IMG.cal,47,1545.5,33,37);
+  piece("rib",333,1083.9,1);piece("rem",44,1393.3,1);piece("ico",700,1385.9,1);
+  ctx.drawImage(IMG.cal,47,1426.8,33,37);
   modelText(S,B.model,35);
   drawBadge(S,B.badge.x,B.badge.y,1);
-  campText(S,540,1203.2+32.4,42,B.ribbon.w-64);
+  campText(S,540,B.ribbon.y+32.4,42,B.ribbon.w-64);
   drawTag(S,B.tag,1);
   dateText(S,B.date,25);
 }
@@ -750,7 +751,8 @@ function tagL(S){
 function renderL(S,R){
   const B=BOXL,kr=0.6256;
   ctx.fillStyle="#b5b5b5";ctx.fillRect(0,0,1200,628);
-  if(R.bg)cover(R.bg,1200,628);
+  /* .ai update 2026-12-14: BG fills only the area left of the gradient panel (0-750), so the photo centres on x 375 */
+  if(R.bg){ctx.save();ctx.beginPath();ctx.rect(0,0,B.panel.x,628);ctx.clip();cover(R.bg,B.panel.x,628);ctx.restore()}
   grad(S,B.panel.x,0,B.panel.w,628);
   shadowAt(968.5,173.7,0.5,kr);shadowAt(968.5,477.7,0.5,kr);
   if(R.prod)contain(R.prod,B.prod);
