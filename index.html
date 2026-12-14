@@ -59,6 +59,7 @@ input[type=file]{font:inherit;font-size:13px;max-width:100%;color:var(--mut)}
 .chip{display:inline-flex;align-items:center;gap:2px;padding-right:3px}.chip>span{overflow:hidden;text-overflow:ellipsis}
 .chip .rm{font:inherit;font-size:16px;line-height:1;border:0;background:none;color:var(--mut);cursor:pointer;padding:2px 6px;border-radius:999px;flex:none}
 .chip .rm:hover,.chip .rm:focus-visible{color:#fff;background:var(--warn)}
+.ptrow{display:flex;gap:6px;align-items:center;margin-top:6px}.ptrow .ptup{flex:1 1 55%;min-width:0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;padding:6px 10px}.ptrow .ptup.has{border-color:var(--ok);color:var(--ok);font-weight:600}.ptrow input{flex:1 1 30%;min-width:0}.ptrow .ptbtn{flex:none;width:44px;padding:0;font-size:20px}
 .imgs .clr{font:inherit;font-size:12px;border:1px solid var(--line);background:none;color:var(--warn);border-radius:999px;padding:2px 10px;cursor:pointer}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:14px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:5}
 .bar .grow{flex:1}
@@ -125,7 +126,7 @@ body.onlywarn .awrow.ok{display:none}
 </style>
 
 <div class="wrap">
-<header><h1>Ads Set Batch <span class="ver" title="เวอร์ชันของเครื่องมือ · ถ้าไม่ตรงกับที่ประกาศในทีม ให้กด Ctrl+Shift+R (Mac: ⌘+Shift+R)">v2026.12.14</span></h1><button class="btn ghost help-btn" id="helpBtn" type="button" aria-haspopup="dialog">? วิธีใช้</button><span class="spec">เรนเดอร์ Ads 4 ไซซ์ (Feed · Square · Story · Landscape) ทีละหลาย AW จาก Google Sheet · ทำงานในเบราว์เซอร์ทั้งหมด</span></header>
+<header><h1>Ads Set Batch <span class="ver" title="เวอร์ชันของเครื่องมือ · ถ้าไม่ตรงกับที่ประกาศในทีม ให้กด Ctrl+Shift+R (Mac: ⌘+Shift+R)">v2026.12.14b</span></h1><button class="btn ghost help-btn" id="helpBtn" type="button" aria-haspopup="dialog">? วิธีใช้</button><span class="spec">เรนเดอร์ Ads 4 ไซซ์ (Feed · Square · Story · Landscape) ทีละหลาย AW จาก Google Sheet · ทำงานในเบราว์เซอร์ทั้งหมด</span></header>
 <dialog id="help" class="help" aria-labelledby="helpT"><h2 id="helpT">วิธีใช้ Ads Set Batch</h2>
 <ol>
 <li><b>หน้าเว็บอ่านคอลัมน์จากชื่อหัวตาราง ไม่ใช่ตัวอักษร A-Z</b> สลับหรือย้ายคอลัมน์ใน Sheet ได้ แต่ห้ามเปลี่ยนชื่อหัวตารางเหล่านี้: AW No., Graphic, MKT Status, Campaign Name, Logo Brand, Product Name, Layout Price Tag, Badge, Date, Logo Color และหัวย่อยใต้ Price Tag / Badge: ตัวเลือก, ตัวเลข %, ราคาพิเศษ, ราคาปกติ, Code, เงื่อนไข</li>
@@ -138,6 +139,7 @@ body.onlywarn .awrow.ok{display:none}
 <li>ขั้นที่ 1 เลือกชื่อกราฟิกของตัวเอง ระบบจะเรนเดอร์ทุก AW ที่คอลัมน์ <b>Graphic</b> ใน Sheet เป็นชื่อนั้น (รวมแถวที่ MKT ยังไม่ Done ซึ่งจะขึ้นเตือนสีส้ม) · ถ้ายังไม่เลือกชื่อ (ช่องขึ้นว่า <b>Graphic Name</b>) = ทุกแถวที่ MKT Status เป็น Done</li>
 <li>แก้ Sheet แล้วกด <b>↻ Reload sheet</b> (ถ้าใช้วิธีวาง ต้องคัดลอกมาวางใหม่ก่อน)</li>
 <li>รูปสินค้าตั้งชื่อไม่ตรง ลากรูปไปวางที่แถว AW นั้นได้เลย</li>
+<li><b>Upload Price Tag</b> (ขั้นที่ 2) สำหรับ AW ที่ Layout Price Tag เป็น No-Need หรือว่าง: กดปุ่มแล้วเลือกรูป Price Tag 1–2 รูป (Feed · Square · Story <code>1000×190</code> · Landscape <code>395×267</code>) แล้วพิมพ์เลข AW ในช่อง Add Aw No. เช่น <code>3, 5-7</code> · รูปนี้ใช้เฉพาะ AW ที่พิมพ์ไว้ · มีหลายแบบกด + เพิ่มแถว · AW ที่ Sheet มี Layout Price Tag อยู่แล้วจะใช้ของ Sheet</li>
 <li>กดรูปเพื่อดูขนาดใหญ่ ใช้ปุ่ม ← → หรือลูกศรบนคีย์บอร์ดเลื่อนดูรูปถัดไป · ปุ่ม <b>Download Set</b> ที่หัวแถวโหลดเฉพาะ AW นั้น · ปุ่ม <b>Download</b> ใต้รูปโหลดทีละรูป · ปุ่ม <b>Export all</b> ด้านบนโหลดทุก AW</li>
 </ol>
 <div class="x"><span></span><button class="btn" id="helpClose" type="button">ปิด</button></div></dialog>
@@ -175,6 +177,8 @@ body.onlywarn .awrow.ok{display:none}
 <div class="f"><label for="bgSel">พื้นหลัง (ทุก AW)</label><select id="bgSel"></select></div>
 <div class="f"><label for="campSel">โลโก้แคมเปญ (ทุก AW)</label><select id="campSel"></select></div>
 </div>
+<div class="f"><span class="lab">Upload Price Tag · ใช้กับ AW ที่ Layout Price Tag เป็น No-Need หรือว่าง</span><div id="ptRows"></div><p class="hint" style="margin-bottom:0">ใส่ได้แถวละ 2 รูป: Feed · Square · Story <code>1000×190</code> และ Landscape <code>395×267</code> (PNG พื้นใส) ระบบแยกไซซ์จากสัดส่วนรูปให้เอง · กด + เพิ่มแถวเมื่อมี Price Tag หลายแบบ</p></div>
+<input type="file" id="ptFile" accept="image/*" multiple hidden>
 <div class="imgs" id="imgList"></div>
 </section>
 
@@ -433,28 +437,65 @@ let CLEARED=false; // true after Reset Files: preview stays empty until new imag
 function removeFile(name){ // name=null removes all images
   for(let i=FILES.length-1;i>=0;i--){const f=FILES[i];if(name!==null&&f.name!==name)continue;if(f.url)URL.revokeObjectURL(f.url);FILES.splice(i,1)}
   Object.keys(OVR).forEach(k=>{if(name===null||OVR[k]===name)delete OVR[k]});
+  if(name===null){PTAG=[{id:1,aws:"",feed:"",land:""}];ptSeq=1}else PTAG.forEach(r=>{if(r.feed===name)r.feed="";if(r.land===name)r.land=""});ptRowsUI();
   if(!FILES.some(f=>f.name===SET.bg)){const b=FILES.find(f=>f.kind==="bg");SET.bg=b?b.name:""}
   if(!FILES.some(f=>f.name===SET.camp)){const c=FILES.find(f=>f.kind==="camp");SET.camp=c?c.name:""}
   say(name===null?"ล้างรูปทั้งหมดแล้ว":"ลบ "+name+" แล้ว");
   syncImgUI();renderAll();
 }
 function syncImgUI(){
-  const opt=(sel,cur)=>{sel.innerHTML="";sel.append(el("option",{value:"",textContent:"— เลือกรูป —"}));FILES.forEach(f=>sel.append(el("option",{value:f.name,textContent:f.name,selected:f.name===cur})))};
+  const opt=(sel,cur)=>{sel.innerHTML="";sel.append(el("option",{value:"",textContent:"— เลือกรูป —"}));FILES.filter(f=>f.kind!=="tag").forEach(f=>sel.append(el("option",{value:f.name,textContent:f.name,selected:f.name===cur})))};
   opt($("bgSel"),SET.bg);opt($("campSel"),SET.camp);
-  const used=new Set(ROWS.map(prodFor).filter(Boolean).map(f=>f.name));used.add(SET.bg);used.add(SET.camp);
+  const used=new Set(ROWS.map(prodFor).filter(Boolean).map(f=>f.name));used.add(SET.bg);used.add(SET.camp);PTAG.forEach(r=>{if(parsePick(r.aws)){used.add(r.feed);used.add(r.land)}});
   $("imgList").innerHTML="";
   const chip=f=>{
     const rm=el("button",{type:"button",className:"rm",textContent:"×",title:"ลบรูปนี้"});rm.setAttribute("aria-label","ลบรูป "+f.name);rm.onclick=()=>removeFile(f.name);
     return el("span",{className:"chip"+(used.has(f.name)?"":" u"),title:used.has(f.name)?"ใช้แล้ว":"ยังไม่ได้จับคู่กับ AW ใด"},el("span",{textContent:f.name}),rm);
   };
   const nat=(a,b)=>{const x=awOf(a.name),y=awOf(b.name);if(x!==y)return (x??1e9)-(y??1e9);return a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:"base"})};
-  [["bg","พื้นหลัง (BG)"],["camp","โลโก้แคมเปญ"],["prod","รูปสินค้า (AW)"]].forEach(([k,label])=>{
+  [["bg","พื้นหลัง (BG)"],["camp","โลโก้แคมเปญ"],["prod","รูปสินค้า (AW)"],["tag","Price Tag (อัปโหลดเอง)"]].forEach(([k,label])=>{
     const list=FILES.filter(f=>f.kind===k).sort(nat);if(!list.length)return;
     $("imgList").append(el("div",{className:"grp"},el("b",{textContent:`${label} · ${list.length} ไฟล์`}),...list.map(chip)));
   });
 }
 $("bgSel").onchange=e=>{SET.bg=e.target.value;renderAll()};
 $("campSel").onchange=e=>{SET.camp=e.target.value;renderAll()};
+/* Upload Price Tag (step 2): a ready-made Price Tag image for AWs whose Layout Price Tag is No-Need or empty.
+   One row = up to 2 images + the AW numbers it is for ("Add Aw No."). The wider image goes to the Feed / Square / Story box (1000x190),
+   the other to the Landscape box (395x267). Images live in FILES (kind "tag") so Restore Files keeps them. + adds a row, × removes one. */
+let PTAG=[{id:1,aws:"",feed:"",land:""}],ptSeq=1,ptAt=null;
+function ptFor(S){for(const r of PTAG){const p=parsePick(r.aws);if(p&&p.has(S.aw)&&(r.feed||r.land))return r}return null} // first row listing this AW
+const ptImg=n=>n?(FILES.find(f=>f.name===n)||{}).img:null;
+function ptDrop(r){[r.feed,r.land].forEach(n=>{const i=n?FILES.findIndex(f=>f.name===n):-1;if(i>=0){if(FILES[i].url)URL.revokeObjectURL(FILES[i].url);FILES.splice(i,1)}});r.feed=r.land=""}
+async function ptAdd(r,list){
+  const fs=[...list].filter(f=>/^image\//.test(f.type)||/\.(png|jpe?g|webp|svg)$/i.test(f.name)).slice(0,2);if(!fs.length)return;
+  const got=[];
+  for(const f of fs){const url=URL.createObjectURL(f);try{got.push({f,url,img:await urlImg(url)})}catch(e){say("เปิดรูป "+f.name+" ไม่ได้",true)}}
+  if(!got.length)return;
+  ptDrop(r);CLEARED=false;
+  got.sort((a,b)=>b.img.width/b.img.height-a.img.width/a.img.height); // widest first
+  got.forEach((g,i)=>{const slot=got.length===2?(i?"land":"feed"):(g.img.width/g.img.height>=3?"feed":"land");
+    const name=`pricetag${r.id}_${slot}_${g.f.name}`;FILES.push({name,img:g.img,url:g.url,kind:"tag",file:g.f});r[slot]=name});
+  say("เพิ่มรูป Price Tag แล้ว"+(parsePick(r.aws)?"":" · พิมพ์เลข AW ในช่อง Add Aw No. ด้วย"));
+  ptRowsUI();syncImgUI();renderAll();
+}
+function ptRowsUI(){
+  const box=$("ptRows");box.innerHTML="";
+  PTAG.forEach((r,i)=>{
+    const has=[r.feed&&"Feed · Square · Story",r.land&&"Landscape"].filter(Boolean);
+    const up=el("button",{type:"button",className:"btn ghost ptup"+(has.length?" has":""),textContent:has.length?"✓ "+has.join(" + "):"Upload Price Tag",title:"เลือกรูป Price Tag 1–2 รูป หรือลากรูปมาวางที่ปุ่มนี้ · กดอีกครั้งเพื่อเปลี่ยนรูป"});
+    up.onclick=()=>{ptAt=r;$("ptFile").click()};
+    up.addEventListener("dragover",e=>{e.preventDefault();e.stopPropagation()});
+    up.addEventListener("drop",e=>{e.preventDefault();e.stopPropagation();ptAdd(r,e.dataTransfer.files)});
+    const aw=el("input",{type:"text",placeholder:"Add Aw No.",value:r.aws,inputMode:"numeric",autocomplete:"off"});aw.setAttribute("aria-label","เลข AW ที่ใช้ Price Tag แถวนี้ เช่น 3, 5-7");
+    let t;aw.oninput=()=>{r.aws=aw.value;clearTimeout(t);t=setTimeout(()=>{saveSoon();syncImgUI();renderAll()},400)};
+    const last=i===PTAG.length-1;
+    const b=el("button",{type:"button",className:"btn ghost ptbtn",textContent:last?"+":"×",title:last?"เพิ่มแถว Upload Price Tag":"ลบแถวนี้"});
+    b.onclick=last?()=>{PTAG.push({id:++ptSeq,aws:"",feed:"",land:""});ptRowsUI()}:()=>{ptDrop(r);PTAG.splice(PTAG.indexOf(r),1);ptRowsUI();saveSoon();syncImgUI();renderAll()};
+    box.append(el("div",{className:"ptrow"},up,aw,b));
+  });
+}
+$("ptFile").onchange=e=>{if(ptAt)ptAdd(ptAt,e.target.files);e.target.value=""};
 const drop=$("drop");
 drop.onclick=()=>$("imgFiles").click();
 drop.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("imgFiles").click()}};
@@ -548,6 +589,7 @@ function tag5(S,pct,code,cond){
 }
 /* Price Tag for Feed / Square / Story: same 1000x190 artwork, Square is drawn at k=0.8 (800x152) */
 function drawTag(S,box=BOX45.tag,k=1){
+  {const pt=!S.layout&&ptFor(S);if(pt){if(!pt.feed)warn("Price Tag ที่อัปโหลดไม่มีรูป Feed · Square · Story (1000×190) จึงใช้รูป Landscape แทน");contain(ptImg(pt.feed)||ptImg(pt.land),{x:box.x,y:box.y,w:1000*k,h:190*k});return}} // uploaded Price Tag
   if(!S.layout)return;
   ctx.save();ctx.translate(box.x,box.y);ctx.scale(k,k);
   let g;const v=String(S["v"+S.layout]??"").trim();
@@ -707,7 +749,9 @@ const BOXL={
 };
 /* Landscape Price Tag: word on top, number below, all centred on the 395.3 px box; shrink 1 pt at a time to fit */
 function tagL(S){
-  const T=BOXL.tag,cx=T.w/2,L=S.layout;if(!L)return;
+  const T=BOXL.tag,cx=T.w/2,L=S.layout;
+  {const pt=!L&&ptFor(S);if(pt){if(!pt.land)warn("Price Tag ที่อัปโหลดไม่มีรูป Landscape (395×267) จึงใช้รูป Feed แทน");contain(ptImg(pt.land)||ptImg(pt.feed),T);return}} // uploaded Price Tag
+  if(!L)return;
   const v=String(S["v"+L]??"").trim();if(!v)warn("Price Tag ยังไม่มีตัวเลข");
   ctx.save();ctx.translate(T.x,T.y);
   if(L===5&&!S.limitOn)ctx.translate(0,30); // Code-Nolimit: Landscape tag sits 30 px lower (Feed / Square / Story unchanged)
@@ -803,6 +847,7 @@ async function renderOne(S,size){
   const Z=SIZES[size];
   const cv=document.createElement("canvas");cv.width=Z.w;cv.height=Z.h;ctx=cv.getContext("2d");
   notes=[...S.notes];
+  {const pt=ptFor(S);if(pt&&!S.layout)notes=notes.filter(t=>t!=="ยังไม่ได้เลือก Layout Price Tag");else if(pt)notes.push("AW นี้มี Layout Price Tag ใน Sheet แล้ว จึงไม่ได้ใช้รูป Price Tag ที่อัปโหลด")}
   const prod=prodFor(S);
   const R={prod:prod&&prod.img,bg:(FILES.find(f=>f.name===SET.bg)||{}).img,camp:(FILES.find(f=>f.name===SET.camp)||{}).img,brand:S.brand?await needBrand(S.brand,size==="landscape"&&SET.landFlip?(S.tone==="w"?"b":"w"):S.tone):null};
   ctx=cv.getContext("2d");ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
@@ -1025,7 +1070,7 @@ async function saveNow(){
     [...SAVED.keys()].forEach(n=>{if(!files.some(f=>f.name===n)){fs.delete(n);SAVED.delete(n)}});
     t.objectStore("meta").put({t:Date.now(),grid:LAST_GRID,label:LAST_LABEL,src:SRC,paste:$("paste").value,url:$("sheetUrl").value,
       set:{gBot:SET.gBot,gfx:SET.gfx,bg:SET.bg,camp:SET.camp,landFlip:!!SET.landFlip,pnFlip:!!SET.pnFlip},
-      ovr:{...OVR},started:STARTED,aws:ROWS.length,nfiles:files.length},"last");
+      ovr:{...OVR},ptag:PTAG.map(r=>({...r})),started:STARTED,aws:ROWS.length,nfiles:files.length},"last");
     await txDone(t);
   }catch(e){SAVED=new Map();FRESH=true} // next save rewrites everything
 }
@@ -1054,6 +1099,7 @@ async function doRestore(){
   SAVED=new Map();let bad=0;
   for(const r of recs){try{const url=URL.createObjectURL(r.blob);const img=await urlImg(url);FILES.push({name:r.name,img,url,kind:r.kind,file:r.blob});SAVED.set(r.name,r.blob)}catch(e){bad++}}
   FRESH=false;PENDING=null;
+  PTAG=m.ptag&&m.ptag.length?m.ptag:[{id:1,aws:"",feed:"",land:""}];ptSeq=Math.max(...PTAG.map(r=>r.id));ptRowsUI();
   Object.assign(OVR,m.ovr||{});Object.assign(SET,m.set||{});
   SRC=m.src||"";$("paste").value=m.paste||"";$("sheetUrl").value=m.url||"";
   $("srcTabs").querySelector(`[data-v="${SRC==="link"||SRC==="csv"?SRC:"paste"}"]`).click();
@@ -1076,7 +1122,7 @@ async function doRestore(){
   await Promise.allSettled(jobs);
   SET.onlyDone=true;SET.showGrad=true; // fixed since the step 3 checkboxes were removed
   syncGfx();$("gBot").value=$("gBotHex").value=SET.gBot;
-  syncImgUI();
+  syncImgUI();ptRowsUI();
   if(!window.claude){const lk=$("srcTabs").querySelector('[data-v="link"]');if(lk)lk.hidden=true} // website: no claude.ai connectors
   doRenderAll();checkSaved();
 })();
