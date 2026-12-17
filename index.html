@@ -126,7 +126,7 @@ body.onlywarn .awrow.ok{display:none}
 </style>
 
 <div class="wrap">
-<header><h1>Ads Set Batch <span class="ver" title="เวอร์ชันของเครื่องมือ · ถ้าไม่ตรงกับที่ประกาศในทีม ให้กด Ctrl+Shift+R (Mac: ⌘+Shift+R)">v2026.12.14c</span></h1><button class="btn ghost help-btn" id="helpBtn" type="button" aria-haspopup="dialog">? วิธีใช้</button><span class="spec">เรนเดอร์ Ads 4 ไซซ์ (Feed · Square · Story · Landscape) ทีละหลาย AW จาก Google Sheet · ทำงานในเบราว์เซอร์ทั้งหมด</span></header>
+<header><h1>Ads Set Batch <span class="ver" title="เวอร์ชันของเครื่องมือ · ถ้าไม่ตรงกับที่ประกาศในทีม ให้กด Ctrl+Shift+R (Mac: ⌘+Shift+R)">v2026.12.17a</span></h1><button class="btn ghost help-btn" id="helpBtn" type="button" aria-haspopup="dialog">? วิธีใช้</button><span class="spec">เรนเดอร์ Ads 4 ไซซ์ (Feed · Square · Story · Landscape) ทีละหลาย AW จาก Google Sheet · ทำงานในเบราว์เซอร์ทั้งหมด</span></header>
 <dialog id="help" class="help" aria-labelledby="helpT"><h2 id="helpT">วิธีใช้ Ads Set Batch</h2>
 <ol>
 <li><b>หน้าเว็บอ่านคอลัมน์จากชื่อหัวตาราง ไม่ใช่ตัวอักษร A-Z</b> สลับหรือย้ายคอลัมน์ใน Sheet ได้ แต่ห้ามเปลี่ยนชื่อหัวตารางเหล่านี้: AW No., Graphic, MKT Status, Campaign Name, Logo Brand, Product Name, Layout Price Tag, Badge, Date, Logo Color และหัวย่อยใต้ Price Tag / Badge: ตัวเลือก, ตัวเลข %, ราคาพิเศษ, ราคาปกติ, Code, เงื่อนไข</li>
@@ -982,7 +982,7 @@ async function saveFile(name,blob,key){
   if(!window.claude){ // opened as a normal website (GitHub Pages): the browser saves the file directly
     const a=el("a",{href:URL.createObjectURL(blob),download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);say("บันทึก "+name+" แล้ว");return;
   }
-  say("บัญชีนี้ดาวน์โหลดจากหน้านี้ไม่ได้ · ใช้เว็บของทีม gp-425.github.io/ads-set-batch แทน",true);
+  say("บัญชีนี้ดาวน์โหลดจากหน้านี้ไม่ได้ · ใช้เว็บของทีม thna-s.github.io/ads-set-batch แทน",true);
 }
 async function zipSave(outs,zipName,withCamp=true){ // withCamp=false (Download Set): no campaign folder
   const list=outs.sort((a,b)=>a.S.aw-b.S.aw||SIZE_KEYS.indexOf(a.size)-SIZE_KEYS.indexOf(b.size))
