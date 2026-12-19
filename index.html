@@ -126,7 +126,7 @@ body.onlywarn .awrow.ok{display:none}
 </style>
 
 <div class="wrap">
-<header><h1>Ads Set Batch <span class="ver" title="เวอร์ชันของเครื่องมือ · ถ้าไม่ตรงกับที่ประกาศในทีม ให้กด Ctrl+Shift+R (Mac: ⌘+Shift+R)">v2026.12.17a</span></h1><button class="btn ghost help-btn" id="helpBtn" type="button" aria-haspopup="dialog">? วิธีใช้</button><span class="spec">เรนเดอร์ Ads 4 ไซซ์ (Feed · Square · Story · Landscape) ทีละหลาย AW จาก Google Sheet · ทำงานในเบราว์เซอร์ทั้งหมด</span></header>
+<header><h1>Ads Set Batch <span class="ver" title="เวอร์ชันของเครื่องมือ · ถ้าไม่ตรงกับที่ประกาศในทีม ให้กด Ctrl+Shift+R (Mac: ⌘+Shift+R)">v2026.12.19b</span></h1><button class="btn ghost help-btn" id="helpBtn" type="button" aria-haspopup="dialog">? วิธีใช้</button><span class="spec">เรนเดอร์ Ads 4 ไซซ์ (Feed · Square · Story · Landscape) ทีละหลาย AW จาก Google Sheet · ทำงานในเบราว์เซอร์ทั้งหมด</span></header>
 <dialog id="help" class="help" aria-labelledby="helpT"><h2 id="helpT">วิธีใช้ Ads Set Batch</h2>
 <ol>
 <li><b>หน้าเว็บอ่านคอลัมน์จากชื่อหัวตาราง ไม่ใช่ตัวอักษร A-Z</b> สลับหรือย้ายคอลัมน์ใน Sheet ได้ แต่ห้ามเปลี่ยนชื่อหัวตารางเหล่านี้: AW No., Graphic, MKT Status, Campaign Name, Logo Brand, Product Name, Layout Price Tag, Badge, Date, Logo Color และหัวย่อยใต้ Price Tag / Badge: ตัวเลือก, ตัวเลข %, ราคาพิเศษ, ราคาปกติ, Code, เงื่อนไข</li>
@@ -141,6 +141,7 @@ body.onlywarn .awrow.ok{display:none}
 <li>แก้ Sheet แล้วกด <b>↻ Reload sheet</b> (ถ้าใช้วิธีวาง ต้องคัดลอกมาวางใหม่ก่อน)</li>
 <li>รูปสินค้าตั้งชื่อไม่ตรง ลากรูปไปวางที่แถว AW นั้นได้เลย</li>
 <li><b>Upload Price Tag</b> (ขั้นที่ 2) สำหรับ AW ที่ Layout Price Tag เป็น No-Need หรือว่าง: กดปุ่มแล้วเลือกรูป Price Tag 1–2 รูป (Feed · Square · Story <code>1000×190</code> · Landscape <code>395×267</code>) แล้วพิมพ์เลข AW ในช่อง Add Aw No. เช่น <code>3, 5-7</code> · รูปนี้ใช้เฉพาะ AW ที่พิมพ์ไว้ · มีหลายแบบกด + เพิ่มแถว · AW ที่ Sheet มี Layout Price Tag อยู่แล้วจะใช้ของ Sheet</li>
+<li><b>Upload Logo Brand</b> (ขั้นที่ 2 ใต้ Upload Price Tag) สำหรับแบรนด์ที่ยังไม่มีในระบบ หรืออยากใช้โลโก้อื่น: กดปุ่มแล้วเลือกโลโก้ 1–2 รูป (สีขาว + สีดำ · PNG พื้นใส หรือ SVG) แล้วพิมพ์เลข AW ในช่อง Add Aw No. · รูปนี้ใช้แทนโลโก้แบรนด์ของ Sheet เฉพาะ AW ที่พิมพ์ไว้ · สีที่ใช้ตามคอลัมน์ Logo Color และปุ่ม ⇄ Logo Color ของ Landscape · มีหลายแบรนด์กด + เพิ่มแถว</li>
 <li>กดรูปเพื่อดูขนาดใหญ่ ใช้ปุ่ม ← → หรือลูกศรบนคีย์บอร์ดเลื่อนดูรูปถัดไป · ปุ่ม <b>Download Set</b> ที่หัวแถวโหลดเฉพาะ AW นั้น · ปุ่ม <b>Download</b> ใต้รูปโหลดทีละรูป · ปุ่ม <b>Export all</b> ด้านบนโหลดทุก AW</li>
 </ol>
 <div class="x"><span></span><button class="btn" id="helpClose" type="button">ปิด</button></div></dialog>
@@ -178,8 +179,10 @@ body.onlywarn .awrow.ok{display:none}
 <div class="f"><label for="bgSel">พื้นหลัง (ทุก AW)</label><select id="bgSel"></select></div>
 <div class="f"><label for="campSel">โลโก้แคมเปญ (ทุก AW)</label><select id="campSel"></select></div>
 </div>
-<div class="f"><span class="lab">Upload Price Tag · ใช้กับ AW ที่ Layout Price Tag เป็น No-Need หรือว่าง</span><div id="ptRows"></div><p class="hint" style="margin-bottom:0">ใส่ได้แถวละ 2 รูป: Feed · Square · Story <code>1000×190</code> และ Landscape <code>395×267</code> (PNG พื้นใส) ระบบแยกไซซ์จากสัดส่วนรูปให้เอง · กด + เพิ่มแถวเมื่อมี Price Tag หลายแบบ</p></div>
+<div class="f"><span class="lab">Upload Price Tag · ใช้กับ AW ที่ Layout Price Tag เป็น No-Need หรือว่าง</span><div id="ptRows"></div></div>
 <input type="file" id="ptFile" accept="image/*" multiple hidden>
+<div class="f"><span class="lab">Upload Logo Brand · ใช้แทนโลโก้แบรนด์จาก Sheet สำหรับ AW ที่พิมพ์ไว้</span><div id="lgRows"></div></div>
+<input type="file" id="lgFile" accept="image/*" multiple hidden>
 <div class="imgs" id="imgList"></div>
 </section>
 
@@ -439,22 +442,23 @@ function removeFile(name){ // name=null removes all images
   for(let i=FILES.length-1;i>=0;i--){const f=FILES[i];if(name!==null&&f.name!==name)continue;if(f.url)URL.revokeObjectURL(f.url);FILES.splice(i,1)}
   Object.keys(OVR).forEach(k=>{if(name===null||OVR[k]===name)delete OVR[k]});
   if(name===null){PTAG=[{id:1,aws:"",feed:"",land:""}];ptSeq=1}else PTAG.forEach(r=>{if(r.feed===name)r.feed="";if(r.land===name)r.land=""});ptRowsUI();
+  if(name===null){LGTAG=[{id:1,aws:"",w:"",b:""}];lgSeq=1}else LGTAG.forEach(r=>{if(r.w===name)r.w="";if(r.b===name)r.b=""});lgRowsUI();
   if(!FILES.some(f=>f.name===SET.bg)){const b=FILES.find(f=>f.kind==="bg");SET.bg=b?b.name:""}
   if(!FILES.some(f=>f.name===SET.camp)){const c=FILES.find(f=>f.kind==="camp");SET.camp=c?c.name:""}
   say(name===null?"ล้างรูปทั้งหมดแล้ว":"ลบ "+name+" แล้ว");
   syncImgUI();renderAll();
 }
 function syncImgUI(){
-  const opt=(sel,cur)=>{sel.innerHTML="";sel.append(el("option",{value:"",textContent:"— เลือกรูป —"}));FILES.filter(f=>f.kind!=="tag").forEach(f=>sel.append(el("option",{value:f.name,textContent:f.name,selected:f.name===cur})))};
+  const opt=(sel,cur)=>{sel.innerHTML="";sel.append(el("option",{value:"",textContent:"— เลือกรูป —"}));FILES.filter(f=>f.kind!=="tag"&&f.kind!=="logo").forEach(f=>sel.append(el("option",{value:f.name,textContent:f.name,selected:f.name===cur})))};
   opt($("bgSel"),SET.bg);opt($("campSel"),SET.camp);
-  const used=new Set(ROWS.map(prodFor).filter(Boolean).map(f=>f.name));used.add(SET.bg);used.add(SET.camp);PTAG.forEach(r=>{if(parsePick(r.aws)){used.add(r.feed);used.add(r.land)}});
+  const used=new Set(ROWS.map(prodFor).filter(Boolean).map(f=>f.name));used.add(SET.bg);used.add(SET.camp);PTAG.forEach(r=>{if(parsePick(r.aws)){used.add(r.feed);used.add(r.land)}});LGTAG.forEach(r=>{if(parsePick(r.aws)){used.add(r.w);used.add(r.b)}});
   $("imgList").innerHTML="";
   const chip=f=>{
     const rm=el("button",{type:"button",className:"rm",textContent:"×",title:"ลบรูปนี้"});rm.setAttribute("aria-label","ลบรูป "+f.name);rm.onclick=()=>removeFile(f.name);
     return el("span",{className:"chip"+(used.has(f.name)?"":" u"),title:used.has(f.name)?"ใช้แล้ว":"ยังไม่ได้จับคู่กับ AW ใด"},el("span",{textContent:f.name}),rm);
   };
   const nat=(a,b)=>{const x=awOf(a.name),y=awOf(b.name);if(x!==y)return (x??1e9)-(y??1e9);return a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:"base"})};
-  [["bg","พื้นหลัง (BG)"],["camp","โลโก้แคมเปญ"],["prod","รูปสินค้า (AW)"],["tag","Price Tag (อัปโหลดเอง)"]].forEach(([k,label])=>{
+  [["bg","พื้นหลัง (BG)"],["camp","โลโก้แคมเปญ"],["prod","รูปสินค้า (AW)"],["tag","Price Tag (อัปโหลดเอง)"],["logo","Logo Brand (อัปโหลดเอง)"]].forEach(([k,label])=>{
     const list=FILES.filter(f=>f.kind===k).sort(nat);if(!list.length)return;
     $("imgList").append(el("div",{className:"grp"},el("b",{textContent:`${label} · ${list.length} ไฟล์`}),...list.map(chip)));
   });
@@ -497,6 +501,48 @@ function ptRowsUI(){
   });
 }
 $("ptFile").onchange=e=>{if(ptAt)ptAdd(ptAt,e.target.files);e.target.value=""};
+/* Upload Logo Brand (step 2, under Upload Price Tag): a brand logo image for the AWs typed in "Add Aw No.", used instead of the Sheet's Logo Brand.
+   One row = up to 2 images, white (w) and black (b) versions, told apart by how bright their visible pixels are.
+   The tone from Logo Color (and the Landscape ⇄ Logo Color flip) picks the version; with one image it is used for both. Images live in FILES (kind "logo"). */
+let LGTAG=[{id:1,aws:"",w:"",b:""}],lgSeq=1,lgAt=null;
+function lgFor(S){for(const r of LGTAG){const p=parsePick(r.aws);if(p&&p.has(S.aw)&&(r.w||r.b))return r}return null}
+const lgImg=(r,t)=>ptImg(r[t])||ptImg(r[t==="w"?"b":"w"]);
+function lum(img){ // mean luminance 0-255 of non-transparent pixels
+  const c=document.createElement("canvas");c.width=c.height=64;const x=c.getContext("2d",{willReadFrequently:true});
+  try{x.drawImage(img,0,0,64,64);const d=x.getImageData(0,0,64,64).data;let s=0,n=0;
+    for(let i=0;i<d.length;i+=4){const a=d[i+3];if(a<128)continue;s+=0.299*d[i]+0.587*d[i+1]+0.114*d[i+2];n++}
+    return n?s/n:128}catch(e){return 128}
+}
+function lgDrop(r){[r.w,r.b].forEach(n=>{const i=n?FILES.findIndex(f=>f.name===n):-1;if(i>=0){if(FILES[i].url)URL.revokeObjectURL(FILES[i].url);FILES.splice(i,1)}});r.w=r.b=""}
+async function lgAdd(r,list){
+  const fs=[...list].filter(f=>/^image\//.test(f.type)||/\.(png|jpe?g|webp|svg)$/i.test(f.name)).slice(0,2);if(!fs.length)return;
+  const got=[];
+  for(const f of fs){const url=URL.createObjectURL(f);try{const img=await urlImg(url);got.push({f,url,img,l:lum(img)})}catch(e){say("เปิดรูป "+f.name+" ไม่ได้",true)}}
+  if(!got.length)return;
+  lgDrop(r);CLEARED=false;
+  got.sort((a,b)=>b.l-a.l); // brightest first = white logo
+  got.forEach((g,i)=>{const slot=got.length===2?(i?"b":"w"):(g.l>=128?"w":"b");
+    const name=`logobrand${r.id}_${slot==="w"?"white":"black"}_${g.f.name}`;FILES.push({name,img:g.img,url:g.url,kind:"logo",file:g.f});r[slot]=name});
+  say("เพิ่มรูป Logo Brand แล้ว"+(parsePick(r.aws)?"":" · พิมพ์เลข AW ในช่อง Add Aw No. ด้วย"));
+  lgRowsUI();syncImgUI();renderAll();
+}
+function lgRowsUI(){
+  const box=$("lgRows");box.innerHTML="";
+  LGTAG.forEach((r,i)=>{
+    const has=[r.w&&"สีขาว",r.b&&"สีดำ"].filter(Boolean);
+    const up=el("button",{type:"button",className:"btn ghost ptup"+(has.length?" has":""),textContent:has.length?"✓ โลโก้"+has.join(" + "):"Upload Logo Brand",title:"เลือกโลโก้ 1–2 รูป (สีขาว + สีดำ) หรือลากรูปมาวางที่ปุ่มนี้ · กดอีกครั้งเพื่อเปลี่ยนรูป"});
+    up.onclick=()=>{lgAt=r;$("lgFile").click()};
+    up.addEventListener("dragover",e=>{e.preventDefault();e.stopPropagation()});
+    up.addEventListener("drop",e=>{e.preventDefault();e.stopPropagation();lgAdd(r,e.dataTransfer.files)});
+    const aw=el("input",{type:"text",placeholder:"Add Aw No.",value:r.aws,inputMode:"numeric",autocomplete:"off"});aw.setAttribute("aria-label","เลข AW ที่ใช้ Logo Brand แถวนี้ เช่น 3, 5-7");
+    let t;aw.oninput=()=>{r.aws=aw.value;clearTimeout(t);t=setTimeout(()=>{saveSoon();syncImgUI();renderAll()},400)};
+    const last=i===LGTAG.length-1;
+    const b=el("button",{type:"button",className:"btn ghost ptbtn",textContent:last?"+":"×",title:last?"เพิ่มแถว Upload Logo Brand":"ลบแถวนี้"});
+    b.onclick=last?()=>{LGTAG.push({id:++lgSeq,aws:"",w:"",b:""});lgRowsUI()}:()=>{lgDrop(r);LGTAG.splice(LGTAG.indexOf(r),1);lgRowsUI();saveSoon();syncImgUI();renderAll()};
+    box.append(el("div",{className:"ptrow"},up,aw,b));
+  });
+}
+$("lgFile").onchange=e=>{if(lgAt)lgAdd(lgAt,e.target.files);e.target.value=""};
 const drop=$("drop");
 drop.onclick=()=>$("imgFiles").click();
 drop.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("imgFiles").click()}};
@@ -849,11 +895,12 @@ async function renderOne(S,size){
   const cv=document.createElement("canvas");cv.width=Z.w;cv.height=Z.h;ctx=cv.getContext("2d");
   notes=[...S.notes];
   {const pt=ptFor(S);if(pt&&!S.layout)notes=notes.filter(t=>t!=="ยังไม่ได้เลือก Layout Price Tag");else if(pt)notes.push("AW นี้มี Layout Price Tag ใน Sheet แล้ว จึงไม่ได้ใช้รูป Price Tag ที่อัปโหลด")}
-  const prod=prodFor(S);
-  const R={prod:prod&&prod.img,bg:(FILES.find(f=>f.name===SET.bg)||{}).img,camp:(FILES.find(f=>f.name===SET.camp)||{}).img,brand:S.brand?await needBrand(S.brand,size==="landscape"&&SET.landFlip?(S.tone==="w"?"b":"w"):S.tone):null};
+  const lg=lgFor(S);if(lg)notes=notes.filter(t=>!/^ไม่พบโลโก้แบรนด์ |^ยังไม่ได้ใส่ Logo Brand$/.test(t));
+  const prod=prodFor(S),tone=size==="landscape"&&SET.landFlip?(S.tone==="w"?"b":"w"):S.tone;
+  const R={prod:prod&&prod.img,bg:(FILES.find(f=>f.name===SET.bg)||{}).img,camp:(FILES.find(f=>f.name===SET.camp)||{}).img,brand:lg?lgImg(lg,tone):S.brand?await needBrand(S.brand,tone):null};
   ctx=cv.getContext("2d");ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
   if(!R.prod)notes.push("ยังไม่มีรูปสินค้า");
-  if(S.brand&&!R.brand)notes.push("โหลดโลโก้แบรนด์ไม่สำเร็จ ลองกดรีเฟรช");
+  if(!lg&&S.brand&&!R.brand)notes.push("โหลดโลโก้แบรนด์ไม่สำเร็จ ลองกดรีเฟรช");
   if(!S.done)notes.push(`สถานะ MKT: ${S.mktS||"-"}`);
   Z.draw(S,R);
   const blob=await finishJpeg(await new Promise(r=>cv.toBlob(r,"image/jpeg",1)));
@@ -1071,7 +1118,7 @@ async function saveNow(){
     [...SAVED.keys()].forEach(n=>{if(!files.some(f=>f.name===n)){fs.delete(n);SAVED.delete(n)}});
     t.objectStore("meta").put({t:Date.now(),grid:LAST_GRID,label:LAST_LABEL,src:SRC,paste:$("paste").value,url:$("sheetUrl").value,
       set:{gBot:SET.gBot,gfx:SET.gfx,bg:SET.bg,camp:SET.camp,landFlip:!!SET.landFlip,pnFlip:!!SET.pnFlip},
-      ovr:{...OVR},ptag:PTAG.map(r=>({...r})),started:STARTED,aws:ROWS.length,nfiles:files.length},"last");
+      ovr:{...OVR},ptag:PTAG.map(r=>({...r})),lgtag:LGTAG.map(r=>({...r})),started:STARTED,aws:ROWS.length,nfiles:files.length},"last");
     await txDone(t);
   }catch(e){SAVED=new Map();FRESH=true} // next save rewrites everything
 }
@@ -1101,6 +1148,7 @@ async function doRestore(){
   for(const r of recs){try{const url=URL.createObjectURL(r.blob);const img=await urlImg(url);FILES.push({name:r.name,img,url,kind:r.kind,file:r.blob});SAVED.set(r.name,r.blob)}catch(e){bad++}}
   FRESH=false;PENDING=null;
   PTAG=m.ptag&&m.ptag.length?m.ptag:[{id:1,aws:"",feed:"",land:""}];ptSeq=Math.max(...PTAG.map(r=>r.id));ptRowsUI();
+  LGTAG=m.lgtag&&m.lgtag.length?m.lgtag:[{id:1,aws:"",w:"",b:""}];lgSeq=Math.max(...LGTAG.map(r=>r.id));lgRowsUI();
   Object.assign(OVR,m.ovr||{});Object.assign(SET,m.set||{});
   SRC=m.src||"";$("paste").value=m.paste||"";$("sheetUrl").value=m.url||"";
   $("srcTabs").querySelector(`[data-v="${SRC==="link"||SRC==="csv"?SRC:"paste"}"]`).click();
@@ -1123,7 +1171,7 @@ async function doRestore(){
   await Promise.allSettled(jobs);
   SET.onlyDone=true;SET.showGrad=true; // fixed since the step 3 checkboxes were removed
   syncGfx();$("gBot").value=$("gBotHex").value=SET.gBot;
-  syncImgUI();ptRowsUI();
+  syncImgUI();ptRowsUI();lgRowsUI();
   if(!window.claude){const lk=$("srcTabs").querySelector('[data-v="link"]');if(lk)lk.hidden=true} // website: no claude.ai connectors
   doRenderAll();checkSaved();
 })();
