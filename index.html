@@ -126,7 +126,7 @@ body.onlywarn .awrow.ok{display:none}
 </style>
 
 <div class="wrap">
-<header><h1>Ads Set Batch <span class="ver" title="เวอร์ชันของเครื่องมือ · ถ้าไม่ตรงกับที่ประกาศในทีม ให้กด Ctrl+Shift+R (Mac: ⌘+Shift+R)">v2026.12.19a</span></h1><button class="btn ghost help-btn" id="helpBtn" type="button" aria-haspopup="dialog">? วิธีใช้</button><span class="spec">เรนเดอร์ Ads 4 ไซซ์ (Feed · Square · Story · Landscape) ทีละหลาย AW จาก Google Sheet · ทำงานในเบราว์เซอร์ทั้งหมด</span></header>
+<header><h1>Ads Set Batch <span class="ver" title="เวอร์ชันของเครื่องมือ · ถ้าไม่ตรงกับที่ประกาศในทีม ให้กด Ctrl+Shift+R (Mac: ⌘+Shift+R)">v2026.12.19b</span></h1><button class="btn ghost help-btn" id="helpBtn" type="button" aria-haspopup="dialog">? วิธีใช้</button><span class="spec">เรนเดอร์ Ads 4 ไซซ์ (Feed · Square · Story · Landscape) ทีละหลาย AW จาก Google Sheet · ทำงานในเบราว์เซอร์ทั้งหมด</span></header>
 <dialog id="help" class="help" aria-labelledby="helpT"><h2 id="helpT">วิธีใช้ Ads Set Batch</h2>
 <ol>
 <li><b>หน้าเว็บอ่านคอลัมน์จากชื่อหัวตาราง ไม่ใช่ตัวอักษร A-Z</b> สลับหรือย้ายคอลัมน์ใน Sheet ได้ แต่ห้ามเปลี่ยนชื่อหัวตารางเหล่านี้: AW No., Graphic, MKT Status, Campaign Name, Logo Brand, Product Name, Layout Price Tag, Badge, Date, Logo Color และหัวย่อยใต้ Price Tag / Badge: ตัวเลือก, ตัวเลข %, ราคาพิเศษ, ราคาปกติ, Code, เงื่อนไข</li>
@@ -179,9 +179,9 @@ body.onlywarn .awrow.ok{display:none}
 <div class="f"><label for="bgSel">พื้นหลัง (ทุก AW)</label><select id="bgSel"></select></div>
 <div class="f"><label for="campSel">โลโก้แคมเปญ (ทุก AW)</label><select id="campSel"></select></div>
 </div>
-<div class="f"><span class="lab">Upload Price Tag · ใช้กับ AW ที่ Layout Price Tag เป็น No-Need หรือว่าง</span><div id="ptRows"></div><p class="hint" style="margin-bottom:0">ใส่ได้แถวละ 2 รูป: Feed · Square · Story <code>1000×190</code> และ Landscape <code>395×267</code> (PNG พื้นใส) ระบบแยกไซซ์จากสัดส่วนรูปให้เอง · กด + เพิ่มแถวเมื่อมี Price Tag หลายแบบ</p></div>
+<div class="f"><span class="lab">Upload Price Tag · ใช้กับ AW ที่ Layout Price Tag เป็น No-Need หรือว่าง</span><div id="ptRows"></div></div>
 <input type="file" id="ptFile" accept="image/*" multiple hidden>
-<div class="f"><span class="lab">Upload Logo Brand · ใช้แทนโลโก้แบรนด์จาก Sheet สำหรับ AW ที่พิมพ์ไว้</span><div id="lgRows"></div><p class="hint" style="margin-bottom:0">ใส่ได้แถวละ 2 รูป: โลโก้สีขาว และโลโก้สีดำ (PNG พื้นใส หรือ SVG) ระบบแยกสีจากความสว่างของรูปให้เอง และเลือกสีตามคอลัมน์ Logo Color · มีรูปเดียวใช้รูปนั้นทุกสี · กด + เพิ่มแถวเมื่อมีหลายแบรนด์</p></div>
+<div class="f"><span class="lab">Upload Logo Brand · ใช้แทนโลโก้แบรนด์จาก Sheet สำหรับ AW ที่พิมพ์ไว้</span><div id="lgRows"></div></div>
 <input type="file" id="lgFile" accept="image/*" multiple hidden>
 <div class="imgs" id="imgList"></div>
 </section>
