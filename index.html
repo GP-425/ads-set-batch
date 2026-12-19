@@ -126,7 +126,7 @@ body.onlywarn .awrow.ok{display:none}
 </style>
 
 <div class="wrap">
-<header><h1>Ads Set Batch <span class="ver" title="เวอร์ชันของเครื่องมือ · ถ้าไม่ตรงกับที่ประกาศในทีม ให้กด Ctrl+Shift+R (Mac: ⌘+Shift+R)">v2026.12.19b</span></h1><button class="btn ghost help-btn" id="helpBtn" type="button" aria-haspopup="dialog">? วิธีใช้</button><span class="spec">เรนเดอร์ Ads 4 ไซซ์ (Feed · Square · Story · Landscape) ทีละหลาย AW จาก Google Sheet · ทำงานในเบราว์เซอร์ทั้งหมด</span></header>
+<header><h1>Ads Set Batch <span class="ver" title="เวอร์ชันของเครื่องมือ · ถ้าไม่ตรงกับที่ประกาศในทีม ให้กด Ctrl+Shift+R (Mac: ⌘+Shift+R)">v2026.12.19c</span></h1><button class="btn ghost help-btn" id="helpBtn" type="button" aria-haspopup="dialog">? วิธีใช้</button><span class="spec">เรนเดอร์ Ads 4 ไซซ์ (Feed · Square · Story · Landscape) ทีละหลาย AW จาก Google Sheet · ทำงานในเบราว์เซอร์ทั้งหมด</span></header>
 <dialog id="help" class="help" aria-labelledby="helpT"><h2 id="helpT">วิธีใช้ Ads Set Batch</h2>
 <ol>
 <li><b>หน้าเว็บอ่านคอลัมน์จากชื่อหัวตาราง ไม่ใช่ตัวอักษร A-Z</b> สลับหรือย้ายคอลัมน์ใน Sheet ได้ แต่ห้ามเปลี่ยนชื่อหัวตารางเหล่านี้: AW No., Graphic, MKT Status, Campaign Name, Logo Brand, Product Name, Layout Price Tag, Badge, Date, Logo Color และหัวย่อยใต้ Price Tag / Badge: ตัวเลือก, ตัวเลข %, ราคาพิเศษ, ราคาปกติ, Code, เงื่อนไข</li>
@@ -190,8 +190,10 @@ body.onlywarn .awrow.ok{display:none}
 <h2 id="h3d"><span class="n">3</span>Settings<span class="stat" id="st3"></span></h2>
 
 <div class="f"><label for="gBot">สีจุดล่าง Gradient (อ่านจากคอลัมน์ #HEX ใน Sheet ให้อัตโนมัติ · ใช้กับทุก AW)</label><div class="pick"><input type="color" id="gBot" value="#c4acea"><input type="text" id="gBotHex" value="#c4acea" maxlength="7" aria-label="รหัสสีจุดล่าง"><button class="btn ghost" id="gApply" type="button" title="อัปเดต Preview ด้วยสีนี้">✓ ใช้สีนี้</button></div><p class="hint" id="gSrc" hidden></p><p class="hint" id="gHint" hidden>เปลี่ยนสีแล้ว กด ✓ ใช้สีนี้ เพื่ออัปเดต Preview</p></div>
+<div class="row">
 <div class="f"><span class="lab">โลโก้แบรนด์ · ไซซ์ Landscape (ทุก AW)</span><button class="btn ghost" id="landFlip" type="button" aria-pressed="false" title="สลับโลโก้แบรนด์ขาว↔ดำ ทุก AW · ปุ่มทึบ = สลับอยู่">⇄ Logo Color</button></div>
 <div class="f"><span class="lab">Product name · ไซซ์ Feed · Square · Story (ทุก AW)</span><button class="btn ghost" id="pnFlip" type="button" aria-pressed="false" title="สลับสี Product name ดำ↔ขาว ทุก AW · ปุ่มทึบ = สลับอยู่">⇄ Name Color</button></div>
+</div>
 <button class="btn go" id="goBtn" type="button">✓ Generate preview</button>
 <p class="hint" id="goHint">ตรวจขั้นที่ 1–3 แล้วกดปุ่มนี้เพื่อเริ่ม Preview · หลังจากนั้นแก้อะไร Preview จะอัปเดตเอง (ยกเว้นสี HEX ต้องกด ✓ ใช้สีนี้)</p>
 </section>
